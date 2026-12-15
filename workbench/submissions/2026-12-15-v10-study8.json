@@ -1,0 +1,60 @@
+[
+  {
+    "id": "s8-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "date": "2026-12-15",
+    "title": "山海渲染器 03 · 动态对测",
+    "summary": "六秒跟拍走过浅滩和树影，按空格停住，再按 3 拖动对照。双路线对测可以比较 02 与 03 的帧间隔和 GPU 分项。",
+    "ask": "哪些位置还能看到人物边缘残影、逆光跳变或镜头卡顿？",
+    "cover": "work/engine3/frames/path-B.jpg",
+    "links": [
+      {
+        "label": "六秒跟拍",
+        "path": "outputs/Shanhai-Render-III.html#run"
+      },
+      {
+        "label": "双路线对测",
+        "path": "outputs/Shanhai-Render-III.html"
+      },
+      {
+        "label": "跟拍视频",
+        "path": "outputs/Shanhai-Render-III-River.mp4"
+      },
+      {
+        "label": "独立开发包",
+        "path": "outputs/Shanhai-Renderer-III-SDK.zip"
+      }
+    ]
+  },
+  {
+    "id": "s8-environment",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "date": "2026-12-15",
+    "title": "渲染 03 · 叶片透光与湿岸",
+    "summary": "同场景对照薄叶背光、近景投影和积水亮部。山门和洄水滩使用同一套渲染器，实拍图左为 02，右为 03。",
+    "ask": "近景暗部、树叶透光和远山层次，哪一处变化最自然，哪一处最影响真实感？",
+    "cover": "work/engine3/frames/gate-B.jpg",
+    "links": [
+      {
+        "label": "雨后山门",
+        "path": "outputs/Shanhai-Render-III.html#gate"
+      },
+      {
+        "label": "湿石阶",
+        "path": "outputs/Shanhai-Render-III.html#stone"
+      },
+      {
+        "label": "实拍图集",
+        "path": "work/engine3/frames/compare.jpg"
+      },
+      {
+        "label": "六组数据",
+        "path": "work/engine3/check/measurements.md"
+      }
+    ]
+  }
+]

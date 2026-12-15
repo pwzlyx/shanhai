@@ -2,7 +2,7 @@
 // adapts to the scene without a CPU readback. Its 1x1 history also fits RGBA8.
 import * as T from 'three'
 import {vs} from '../../engine1/atmosphere.mjs'
-export function makeFilm(renderer,hdr){
+export function makeFilm(renderer,hdr,stage=(_,draw)=>draw()){
  const target=(w,h,float=false)=>new T.WebGLRenderTarget(w,h,{
   type:float&&hdr?T.HalfFloatType:T.UnsignedByteType,depthBuffer:false})
  const light=target(32,32),tiles=target(4,4),adapt=[target(1,1),target(1,1)]
@@ -94,24 +94,24 @@ export function makeFilm(renderer,hdr){
   u.src.value=input;quad.material=mat;renderer.setRenderTarget(out);renderer.render(scene,ortho)
  }
  function render(image,w,h,{ev,auto,clarity},dt,debug){
-  if(auto&&!debug&&(!ready||dt>0)){
+  if(auto&&!debug&&(!ready||dt>0))stage('测光与适应',()=>{
    draw(meter,image,light);draw(sum,light.texture,tiles)
    u.delta.value=ready?Math.min(.12,dt):-1
    u.history.value=ready?adapt[1-next].texture:tiles.texture
    draw(exposure,tiles.texture,adapt[next])
    ready=true;next=1-next
-  }
+  })
   u.history.value=ready?adapt[1-next].texture:tiles.texture
   u.automatic.value=auto;u.ev.value=ev;u.debug.value=debug;u.clarity.value=clarity
-  if(!debug){
+  if(!debug)stage('高光扩散',()=>{
    let a=w,b=h,input=image
    for(const [k,rt] of bloom.entries()){
     u.first.value=+(k===0);u.pixel.value.set(1/a,1/b)
     a=Math.max(1,a>>1);b=Math.max(1,b>>1);rt.setSize(a,b)
     draw(down,input,rt);input=rt.texture
    }
-  }
-  u.pixel.value.set(1/w,1/h);draw(print,image,null)
+  })
+  u.pixel.value.set(1/w,1/h);stage('最终合成',()=>draw(print,image,null))
  }
  function dispose(){
   for(const resource of [light,tiles,...adapt,...bloom,...programs,quad.geometry])resource.dispose()

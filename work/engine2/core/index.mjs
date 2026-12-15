@@ -52,23 +52,26 @@ function variants(scene,layers){
  return {register,apply,dispose(){apply(2);table.clear()}}
 }
 
-export function createEngine(renderer,scene,options={}){
+export function createEngine(renderer,scene,options={},plugin=null){
  if(!scene?.isScene||!renderer?.isWebGLRenderer)throw TypeError('Expected WebGLRenderer and Scene')
  const {staticRoots=scene.children,volumes=[],dynamic=[],reference,metrics=true,lighting={},span=40,center=[0,0,0],density=1}=options
  const sun=options.sun??scene.children.find(o=>o.isDirectionalLight)
  if(!sun?.isDirectionalLight)throw TypeError('Supply a primary directional light')
  const dir=sun.getWorldPosition(new T.Vector3()).sub(sun.target.getWorldPosition(new T.Vector3())).normalize()
  if(dir.lengthSq()<.9||!Number.isFinite(span)||span<=0||span>70)throw RangeError('Invalid light or capture volume')
- const cfg={...defaults},size=new T.Vector2(),sceneCopy=Object.create(scene)
+ const schema=plugin?.defaults??defaults
+ const cfg={...schema},size=new T.Vector2(),sceneCopy=Object.create(scene)
  sceneCopy.children=staticRoots.filter(o=>!dynamic.includes(o))
  const solar=makeSunCache(sceneCopy,dir,{soft:true,span,center})
  const gi=makeIrradiance(sceneCopy),ibl=makeProbes(sceneCopy,dir,volumes)
  const hdr=renderer.extensions.has('EXT_color_buffer_float')
  const depth=new T.DepthTexture(1,1,T.UnsignedIntType)
  const source=new T.WebGLRenderTarget(1,1,{type:hdr?T.HalfFloatType:T.UnsignedByteType,depthTexture:depth})
- const ao=makeIndirect(renderer,hdr),air=makeAtmosphere(renderer,hdr,solar,dir,density)
- const motion=makeMotion(renderer,hdr),film=makeFilm(renderer,hdr),meter=makeMeter(renderer,{enabled:metrics})
- const stats={hdr,sun:solar.stats,irradiance:gi.stats,probes:ibl.stats,motion:motion.stats,samples:0}
+ const meter=makeMeter(renderer,{enabled:metrics,separate:!!plugin?.separateTimers})
+ const ext=plugin?.connect({renderer,scene,hdr,dir,solar,density,options,cfg,meter})
+ const ao=makeIndirect(renderer,hdr),air=ext?.air??makeAtmosphere(renderer,hdr,solar,dir,density)
+ const motion=ext?.motion??makeMotion(renderer,hdr),film=ext?.film??makeFilm(renderer,hdr)
+ const stats={...ext?.stats,hdr,sun:solar.stats,irradiance:gi.stats,probes:ibl.stats,motion:motion.stats,samples:0}
  const sky=options.sky?makeSky(dir):null
  if(sky)scene.add(sky.mesh)
  // Estimate the variation of the final shading normal, including procedural
@@ -87,8 +90,8 @@ export function createEngine(renderer,scene,options={}){
   }
  }}
  const plane=makePlanar(scene,hdr)
- const materials=variants(scene,[gi,ibl,plane,surface,solar])
- for(const obj of dynamic)motion.track(obj)
+ const materials=variants(scene,[gi,ibl,plane,surface,solar,...(ext?.layers??[])])
+ for(const obj of dynamic){motion.track(obj);ext?.track(obj)}
  const lights=[['sun',sun],['hemi',options.hemi],['fill',options.fill]].filter(([,l])=>l)
   .map(([name,l])=>[l,l.intensity,lighting[name]??l.intensity])
  const fog=scene.fog,originalDensity=fog?.density
@@ -102,7 +105,7 @@ export function createEngine(renderer,scene,options={}){
  }
  function set(settings){
   for(const [k,v] of Object.entries(settings)){
-   if(!Object.hasOwn(defaults,k)||typeof v!==typeof defaults[k])throw TypeError('Invalid render option '+k)
+   if(!Object.hasOwn(schema,k)||typeof v!==typeof schema[k])throw TypeError('Invalid render option '+k)
    if((k==='version'&&!['A','B'].includes(v))||(k==='debug'&&!['','sun','ao','velocity'].includes(v))||
     (typeof v==='number'&&!Number.isFinite(v)))throw RangeError('Invalid '+k)
   }
@@ -134,6 +137,7 @@ export function createEngine(renderer,scene,options={}){
    const on=cfg.version==='B'
    bind(on)
    if(on)meter.pass('日照缓存',()=>solar.prepare(renderer,cfg.sun||cfg.debug==='sun',true))
+   ext?.prepare(on)
   }catch(error){finish();throw error}
  }
  function render(world,camera,...args){
@@ -155,10 +159,12 @@ export function createEngine(renderer,scene,options={}){
    if((cfg.ao&&!debug)||debug==='ao')rgb=meter.pass('近场遮蔽',()=>ao.render(rgb,depth,camera,w,h,high,debug==='ao'))
    if((cfg.air&&!debug)||debug==='sun')rgb=meter.pass('大气散射',()=>air.render(rgb,depth,camera,w,h,high,temporal?index:0,debug==='sun'))
    if(temporal){
-    rgb=meter.pass('运动与时域',()=>motion.resolve(rgb,depth,camera,w,h,dt>0,debug==='velocity'))
+    const resolve=()=>motion.resolve(rgb,depth,camera,w,h,dt>0,debug==='velocity')
+    rgb=ext?.motion?resolve():meter.pass('运动与时域',resolve)
     index=(index+1)%8;stats.samples=motion.stats.history
    }else stats.samples=1
-   meter.pass('曝光与成像',()=>film.render(rgb,w,h,cfg,dt,!!debug))
+   const print=()=>film.render(rgb,w,h,cfg,dt,!!debug)
+   if(ext?.film)print();else meter.pass('曝光与成像',print)
   }finally{
    if(stable){camera.projectionMatrix.copy(stable);camera.projectionMatrixInverse.copy(stable).invert()}
    renderer.setRenderTarget(prior);finish()
@@ -168,10 +174,15 @@ export function createEngine(renderer,scene,options={}){
   if(!size.x||size.x!==renderer.domElement.width||size.y!==renderer.domElement.height)resize(high)
   prepare(camera,frame);render(scene,camera)
  }
- function track(root){materials.register(root);reset();return motion.track(root)}
+ function track(root){
+  materials.register(root);reset()
+  const off=motion.track(root),unhook=ext?.track(root)
+  return ()=>{off();unhook?.()}
+ }
  function dispose(){
   if(disposed)return
   finish();bind(false);disposed=true
+  ext?.dispose()
   if(sky){scene.remove(sky.mesh);sky.dispose()}
   for(const item of [materials,plane,ao,air,motion,film,source,solar,gi,ibl,meter])item.dispose()
  }

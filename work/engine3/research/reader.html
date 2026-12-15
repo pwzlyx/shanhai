@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海行 · 研究手记 04 · 镜头动起来之后</title>
+<style>
+{{BASE}}
+#frame{width:100%;display:block;border-radius:5px;aspect-ratio:16/9}
+#series{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+#series button{padding:6px 3px;font-variant-numeric:tabular-nums}
+#stamp{color:var(--gold);white-space:nowrap}
+#chart{display:grid;gap:10px;margin:1em 0;padding:20px 0}
+#chart div{display:grid;gap:12px;grid-template-columns:103px minmax(0,1fr) 76px;align-items:center}
+#chart em{background:#aa7b50;width:var(--w);height:18px;border-radius:0 2px 2px 0}
+#chart .new{background:#26705e}#chart span,#chart b{font-size:14px}
+#chart div:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:16px}
+@media(max-width:620px){#series{grid-template-columns:repeat(3,1fr)}nav a{font-size:13px}.brand{font-size:16px}#chart div{grid-template-columns:88px minmax(0,1fr) 63px;gap:6px}}
+</style></head>
+<body>
+<header><div><div class="brand">山海行 <b>研肆</b></div><nav><a href="#technology">跟拍实帧</a><a href="#quality">实测</a><a href="#sources">源码笔记</a></nav></div></header>
+<main><section id="technology" class="hero"><div class="wrap">
+<div class="head"><div><div class="small">技术研究组　 /　研究手记 04　 /　2026.12.15</div>
+<h1>镜头动起来之后</h1></div><div class="small">洄水滩　 /　31.33 米　 /　6 秒</div></div>
+<div class="feature"><figure><img id="frame" alt="洄水滩连续录制的单帧">
+<div id="series"><button>起步</button><button>踏水</button><button>转向</button><button>逆光</button><button>疾跑</button><button>瀑布</button></div>
+<figcaption><strong id="stamp"></strong><span>从同一段 180 帧录制中选取，未额外调色。</span></figcaption></figure>
+<aside><div class="small">渲染 03　 /　运动中的光</div><h2>跑过树荫，踏进浅湾</h2>
+<p><strong>先看脚下。</strong> 观察脚离地时的投影，检查阴影是否随着手臂、衣服和脚步一起变化。</p>
+<p><strong>再看树冠。</strong> 薄叶背面能透过一部分日光。树枝和岩壁仍使用各自的材质。</p>
+<p><strong>最后看亮处。</strong> 六张图只展示构图和光线。请在工作台播放六秒跟拍视频，检查转头时的闪烁与水面拖影。</p>
+<a href="#quality">查看两轮实测 ↓</a></aside></div></div></section>
+<article><section id="quality">
+<div class="small">01　 /　两条固定路线</div>
+<h2>山门的 GPU 耗时下降，水岸的慢帧仍在</h2>
+<p>同一台机器的内置浏览器，每条路线每版跑两次。锁定 1280 × 720，每次预热 12 帧，统计 180 个帧间隔，单独取得 29 个整帧 GPU 样本。横条显示第二次测试的 GPU 中位数，共用 0 至 8 毫秒的刻度。</p>
+<div id="chart" aria-label="第二次整帧 GPU 中位数">
+<div><span>山门　02</span><em style="--w:60%"></em><b>4.8 ms</b></div>
+<div><span>山门　03</span><em class="new" style="--w:35%"></em><b>2.8 ms</b></div>
+<div><span>水岸　02</span><em style="--w:95%"></em><b>7.6 ms</b></div>
+<div><span>水岸　03</span><em class="new" style="--w:87.5%"></em><b>7.0 ms</b></div>
+</div>
+<div class="scroll"><table><tr><th>两次结果，单位毫秒</th><th>整帧 GPU 中位数</th><th>CPU 提交中位数</th><th>帧间隔 P95</th></tr>
+<tr><td>山门 02</td><td>4.9 / 4.8</td><td>0.4 / 0.4</td><td>14.2 / 14.2</td></tr>
+<tr><td>山门 03</td><td>3.1 / 2.8</td><td>0.5 / 0.4</td><td>14.0 / 14.0</td></tr>
+<tr><td>水岸 02</td><td>7.5 / 7.6</td><td>0.8 / 0.8</td><td>13.8 / 13.5</td></tr>
+<tr><td>水岸 03</td><td>7.0 / 7.0</td><td>1.1 / 0.9</td><td>14.1 / 13.9</td></tr></table></div>
+<p>所有路线帧间隔中位数均为 13.3 毫秒。首次进入山门，场景创建用了 547 毫秒，第一次绘制提交用了 109 毫秒。洄水滩这两项分别为 1622 和 161 毫秒，均单独计时。测试不包括其他机型与 1080p。</p>
+<div class="note"><p><strong>第三期计时更正。</strong> 上一期的 9.9 毫秒由多段计时相加得出。把成像再细分后，分项之和跟着大幅变化。现将整帧与分项放在不同帧查询，只用整帧读数比较。本机分项疑似重叠，无法据此给单个效果分摊成本。</p></div>
+</section>
+<section><div class="small">02　 /　先把变量锁定</div><h2>曝光、姿势和影子各自怎么测</h2>
+<p><strong>曝光。</strong> 用真实着色器把亮度从 0.05 切到 0.16，再反向测试。读取 1,204 次曝光纹理，在相同的 121 个时间点比较每秒 30 与 120 次更新。两条曲线最大相差 0.000671 EV。这里测试的是 HDR 下的曝光适应，无法用来判断最终画面是否好看。</p>
+<p><strong>姿势。</strong> 关闭自动曝光做 8 对连续跑动帧复验。逐帧核对 21 个骨点和相机矩阵，确保评审看到的动作一致。仍需人工复查薄叶、水面与脚边。</p>
+<p><strong>阴影。</strong> 角色周围另采一张 1024² 光源深度图，跟随范围按纹素对齐。在六米宽的投影区域内，每个纹素约 5.86 毫米。两组阴影重叠时采用较暗的一组，避免重复压暗。</p>
+</section>
+<section id="sources"><div class="small">03　 /　原始资料</div>
+<h2>从曝光量化到透叶照明</h2>
+<p>下方是开发前的研究笔记和复算。外部源码链接需要联网。</p>
+{{NOTES}}
+</section><footer><a href="#technology">回到六帧对照 ↑</a></footer></article>
+</main><script>
+const series={{FRAMES}},buttons=[...document.querySelectorAll('#series button')]
+function select(index){
+ const frame=Object.keys(series)[index]
+ document.getElementById('frame').src=series[frame]
+ document.getElementById('stamp').textContent='第 '+frame+' / 180 帧'
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+select(3)
+function current(){for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.hash===(location.hash||'#technology')?'location':'false')}
+current();window.addEventListener('hashchange',current)
+</script></body></html>

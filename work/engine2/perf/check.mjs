@@ -250,3 +250,26 @@ test('a nominal extension that never reports uses the interval path after 60 int
  assert.equal(s.source,'gpu')
  s.update(null,false);assert.equal(s.scale,1)
 })
+
+test('separate mode never substitutes a sum of pass timers for a whole frame',()=>{
+ const d=device(),m=makeMeter(d.renderer,{sampleEvery:1,separate:true,now:d.now})
+ const step=(a,b)=>{
+  m.begin()
+  m.pass('color',()=>d.draw(a))
+  m.pass('output',()=>d.draw(b))
+  m.end();d.ready();m.poll();return m.snapshot()
+ }
+ const full=step(2,3)
+ assert.equal(full.gpuMs,5);assert.equal(full.gpuFrame,1)
+ assert.equal(full.stageFrame,null);assert.deepEqual(full.passes.map(p=>p.gpuMs),[null,null])
+ assert.equal(d.gl.reads,1)
+ const profiled=step(9,7)
+ assert.equal(profiled.gpuMs,5);assert.equal(profiled.gpuFrame,1)
+ assert.equal(profiled.stageFrame,2);assert.deepEqual(profiled.passes.map(p=>p.gpuMs),[9,7])
+ const third=step(3,4)
+ assert.equal(third.gpuMs,7);assert.equal(third.gpuFrame,3)
+ assert.equal(third.stageFrame,2)
+ d.gl.invalid=true;m.poll()
+ assert.equal(m.snapshot().gpuMs,null);assert.equal(m.snapshot().stageFrame,null)
+ m.dispose();assert.equal(d.live.size,0)
+})

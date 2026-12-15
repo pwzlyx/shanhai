@@ -93,11 +93,13 @@ def check_distribution(entry, compare):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, default=SOURCE, help='Source entry for the comparison')
     parser.add_argument('--entry', type=Path, default=SOURCE, help='Single ESM distribution to isolate')
     parser.add_argument('--compare', action='store_true', help='Compare every ESM frame to source')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Do not disable assertions')
+    SOURCE = args.source.resolve(strict=True)
     entry = args.entry.resolve(strict=True)
     if not entry.is_file():
         parser.error('Select a local ESM file')

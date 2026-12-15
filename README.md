@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 渲染 03 · 动态光照与六秒跟拍
+
+[离线对照台](outputs/Shanhai-Render-III.html#run) · [六秒跟拍](outputs/Shanhai-Render-III-River.mp4) · [独立 SDK](outputs/Shanhai-Renderer-III-SDK.zip) · [复测与计时更正](work/engine3/README.md) · [第四期研究手记](outputs/Shanhai-Research-IV.html)
+
+下载对照台，打开「六秒跟拍」。空格暂停，按 3 拖动分界线，检查脚下动态投影、逆光叶片和水面。按 1 看 02，按 2 看 03。两版共用地图、动作和相机。旧版分项相加的 GPU 估计已撤回，新版使用独立整帧查询。稳定试玩保留 V10。
+
+![洄水滩 · 渲染 03](work/engine3/frames/valley-B.jpg)
+
 ## 渲染 02 · 山海渲染器与双场景演示
 
 [离线演示](outputs/Shanhai-Render-II.html) · [SDK](outputs/Shanhai-Renderer-SDK.zip) · [接入指南](work/engine2/SDK.md) · [实测与复现](work/engine2/README.md) · [14 个项目的源码研究](outputs/Shanhai-Research-III.html)

@@ -18,9 +18,9 @@ const median=a=>a.length%2?a[a.length>>1]:(a[a.length/2-1]+a[a.length/2])*.5
 
 // One owner of elapsed queries per context. No reads of QUERY_RESULT until
 // the complete frame is available in a later turn. No gl.finish or spin wait.
-export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
+export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock,separate=false}={}){
  if(!Number.isSafeInteger(sampleEvery)||sampleEvery<1)throw RangeError('Invalid sampling period')
- let gl,ext,active=null,latest=null,measuring=false,closed=!enabled
+ let gl,ext,active=null,latest=null,measuring=false,closed=!enabled,whole=null
  let frame=0,cpu=blank(),cpuRows=new Map(),gpu=null,dropped=0
  let previous=null,p95Ms=null,medianMs=null,serial=0
  const queue=[],intervals=[],pool=[]
@@ -73,7 +73,7 @@ export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
   abort()
   dropped+=queue.length
   for(const entry of queue)release(entry.queries)
-  queue.length=0;gpu=null
+  queue.length=0;gpu=null;whole=null
   for(const q of pool)remove(q)
   pool.length=0
  }
@@ -103,13 +103,14 @@ export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
     }
     queue.shift()
     for(const {query} of list)pool.length<48?pool.push(query):remove(query)
-    if(total>0)gpu={frame:item.frame,ms:total/1e6,rows}
+    if(total>0&&item.whole)whole={frame:item.frame,ms:total/1e6,rows:item.keys}
+    else if(total>0)gpu={frame:item.frame,ms:total/1e6,rows}
     else dropped++
    }
   }catch{invalidate();ext=null}
  }
  function start(){
-  if(!latest?.queries)return
+  if(!latest?.queries||active)return
   if(latest.queries.length>=48){abort();dropped++;return}
   let q
   try{
@@ -141,7 +142,7 @@ export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
    cpuRows.set(label,row)
    cpu.calls+=calls;cpu.triangles+=triangles
   }
-  stop(label)
+  if(!latest.whole)stop(label)
   latest.time=t;latest.calls=c?.calls||0;latest.triangles=c?.triangles||0
  }
  function begin(stamp,moving){
@@ -157,6 +158,10 @@ export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
   try{
    if(gl.getQuery?.(ext.TIME_ELAPSED_EXT,gl.CURRENT_QUERY)){dropped++;return}
   }catch{invalidate();ext=null;return}
+  // Tile-based implementations may report overlapping times when queries
+  // fall into the same command buffer. In separate mode alternate a single
+  // enclosing query with per-stage profiling, never nesting elapsed timers.
+  latest.whole=separate&&(frame-1)%(2*sampleEvery)===0
   latest.queries=[]
   start()
  }
@@ -176,6 +181,10 @@ export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
   if(!latest)return
   checkpoint(null)
   cpu.cpuMs=latest.time-latest.begin
+  if(latest.whole){
+   stop('整帧')
+   latest.keys=new Set(cpuRows.keys())
+  }
   if(latest.queries)queue.push(latest)
   latest=null
  }
@@ -184,7 +193,12 @@ export function makeMeter(renderer,{enabled=true,sampleEvery=3,now=clock}={}){
   const valid=gpu&&frame-gpu.frame<=15&&cpuRows.size===gpu.rows.size&&
    [...cpuRows.keys()].every(k=>gpu.rows.has(k))
   const passes=Array.from(cpuRows,([label,row])=>({label,...row,gpuMs:valid?gpu.rows.get(label):null}))
-  return {frame,supported:!!ext,gpuMs:valid?gpu.ms:null,gpuFrame:valid?gpu.frame:null,...cpu,
+  const elapsed=separate?whole:gpu
+  const usable=separate?whole&&frame-whole.frame<=15&&cpuRows.size===whole.rows.size&&
+   [...cpuRows.keys()].every(k=>whole.rows.has(k)):valid
+  const overlap=!!(separate&&valid&&usable&&gpu.ms>whole.ms*1.35)
+  return {frame,supported:!!ext,gpuMs:usable?elapsed.ms:null,gpuFrame:usable?elapsed.frame:null,
+   stageFrame:valid?gpu.frame:null,separate,overlap,...cpu,
    pending:queue.length,dropped,passes,p95Ms,medianMs,intervals:intervals.length,serial}
  }
  function reset(){

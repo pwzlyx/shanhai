@@ -1,0 +1,16 @@
+[
+  {
+    "id": "r4-tech", "role": "lead", "slot": "research_tech", "researchRole": "research_tech",
+    "version": "第四期", "date": "2026-12-15",
+    "title": "动态画质 · 洄水滩六秒跟拍",
+    "summary": "从实际录像选取六帧。回查曝光适应、历史错配与树叶背光，修正第三期分项计时口径，保留两次整帧复测。",
+    "ask": "看完整段跟拍，最影响真实感的是转向时的轮廓、水面，还是逆光树叶？",
+    "cover": "work/engine3/frames/valley-B.jpg",
+    "links": [
+      {"label": "第四期研究", "path": "outputs/Shanhai-Research-IV.html#technology"},
+      {"label": "整帧对测", "path": "outputs/Shanhai-Research-IV.html#quality"},
+      {"label": "源码笔记", "path": "outputs/Shanhai-Research-IV.html#sources"},
+      {"label": "六秒视频", "path": "outputs/Shanhai-Render-III-River.mp4"}
+    ]
+  }
+]

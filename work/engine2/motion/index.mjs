@@ -8,7 +8,30 @@ import {makeVelocity,unpackVelocity} from './velocity.mjs'
 const vertexShader=`
 void main(){gl_Position=vec4(position.xy,0.,1.);}
 `
-const fragmentShader=`
+const originalFilter=` vec3 past=opponent(old.rgb/old.a);
+ vec3 center=opponent(now),lo=center,hi=center,sum=center,sq=center*center;
+ for(int y=-1;y<=1;++y)for(int x=-1;x<=1;++x){
+  if(x==0&&y==0)continue;
+  ivec2 q=clamp(id+ivec2(x,y),ivec2(0),ivec2(sizePx)-1);
+  vec3 c=opponent(texelFetch(currentRGB,q,0).rgb);
+  lo=min(lo,c);hi=max(hi,c);sum+=c;sq+=c*c;
+ }
+ vec3 mean=sum/9.;
+ vec3 sigma=sqrt(max(sq/9.-mean*mean,vec3(0.)));
+ vec3 extent=sigma*(dynamicScene?1.25:1.72)+.0001;
+ lo=max(lo,mean-extent);hi=min(hi,mean+extent);
+ vec3 mid=(lo+hi)*.5;
+ vec3 outside=abs(past-mid)/max((hi-lo)*.5,vec3(.0001));
+ float shrink=max(1.,max(outside.x,max(outside.y,outside.z)));
+ vec3 clipped=mid+(past-mid)/shrink;
+ // Samples with matching geometry can reuse more history. Keep the
+ // conservative camera fallback for untracked foliage and water.
+ float mismatch=length(past-center)/(.018+.16*max(center.x,mean.x)+1.65*length(sigma));
+ float reactive=stationary&&!dynamicScene?0.:smoothstep(.35,1.8,mismatch);
+ float motion=smoothstep(1.,42.,length(travel));
+ float weight=min(blend,dynamicScene?(tracked?.67:.46):.875)*old.a*(1.-motion*(tracked?.35:.61))*(1.-reactive*(dynamicScene?.94:.58));
+ gl_FragColor.rgb=mix(now,max(vec3(0.),radiance(clipped)),weight);`
+const rebuild=filter=>`
 uniform highp sampler2D currentRGB,currentZ,history;
 uniform vec2 sizePx;
 uniform mat4 toPrevious;
@@ -87,29 +110,7 @@ void main(){
           mix(tap(p+ivec2(0,1),expected),tap(p+ivec2(1,1),expected),f.x),f.y);
  }
  if(old.a<.04)return;
- vec3 past=opponent(old.rgb/old.a);
- vec3 center=opponent(now),lo=center,hi=center,sum=center,sq=center*center;
- for(int y=-1;y<=1;++y)for(int x=-1;x<=1;++x){
-  if(x==0&&y==0)continue;
-  ivec2 q=clamp(id+ivec2(x,y),ivec2(0),ivec2(sizePx)-1);
-  vec3 c=opponent(texelFetch(currentRGB,q,0).rgb);
-  lo=min(lo,c);hi=max(hi,c);sum+=c;sq+=c*c;
- }
- vec3 mean=sum/9.;
- vec3 sigma=sqrt(max(sq/9.-mean*mean,vec3(0.)));
- vec3 extent=sigma*(dynamicScene?1.25:1.72)+.0001;
- lo=max(lo,mean-extent);hi=min(hi,mean+extent);
- vec3 mid=(lo+hi)*.5;
- vec3 outside=abs(past-mid)/max((hi-lo)*.5,vec3(.0001));
- float shrink=max(1.,max(outside.x,max(outside.y,outside.z)));
- vec3 clipped=mid+(past-mid)/shrink;
- // Samples with matching geometry can reuse more history. Keep the
- // conservative camera fallback for untracked foliage and water.
- float mismatch=length(past-center)/(.018+.16*max(center.x,mean.x)+1.65*length(sigma));
- float reactive=stationary&&!dynamicScene?0.:smoothstep(.35,1.8,mismatch);
- float motion=smoothstep(1.,42.,length(travel));
- float weight=min(blend,dynamicScene?(tracked?.67:.46):.875)*old.a*(1.-motion*(tracked?.35:.61))*(1.-reactive*(dynamicScene?.94:.58));
- gl_FragColor.rgb=mix(now,max(vec3(0.),radiance(clipped)),weight);
+${filter}
 }
 `
 
@@ -120,7 +121,8 @@ const offsets=Array.from({length:8},(_,i)=>{
  return i?[.435*Math.cos(angle),.435*Math.sin(angle)]:[0,0]
 })
 
-export function makeMotion(renderer,hdr){
+export function makeMotion(renderer,hdr,tuning=null){
+ const fragmentShader=rebuild(originalFilter)
  const stats={tracked:0,visible:0,skinned:0,dynamic:0,morph:0,draws:0,history:0,
   vectorFormat:hdr?'RGBA16F':'RGBA8 (11+11+8+2)'}
  const velocity=makeVelocity(renderer,hdr,stats)
@@ -138,6 +140,9 @@ export function makeMotion(renderer,hdr){
  }
  const material=new T.ShaderMaterial({uniforms,defines:hdr?{HISTORY_HALF:1}:{},
   vertexShader,fragmentShader,depthTest:false,depthWrite:false,toneMapped:false,blending:T.NoBlending})
+ const alternate=tuning?.filter?new T.ShaderMaterial({uniforms,defines:material.defines,vertexShader,
+  fragmentShader:rebuild(tuning.filter),depthTest:false,depthWrite:false,toneMapped:false,blending:T.NoBlending}):null
+ const stage=tuning?.pass??((label,fn)=>fn())
  // Render the diagnostic to its own attachment so toggling it never
  // feeds a false colour back into temporal history.
  const visual=new T.ShaderMaterial({uniforms,defines:material.defines,
@@ -202,7 +207,8 @@ export function makeMotion(renderer,hdr){
   u.blend.value=count/(count+1)
   u.currentRGB.value=source.texture??source
   u.currentZ.value=depth
-  const vectors=velocity.draw(camera,depth,w,h,stable,prevProjection,count>0,moving||debugVelocity)
+  const drawVelocity=()=>velocity.draw(camera,depth,w,h,stable,prevProjection,count>0,moving||debugVelocity)
+  const vectors=stats.tracked&&(moving||debugVelocity)?stage('表面运动',drawVelocity):drawVelocity()
   u.hasVelocity.value=!!vectors
   u.velocityField.value=vectors??u.currentRGB.value
   u.history.value=count?targets[1-write].texture:u.currentRGB.value
@@ -217,7 +223,8 @@ export function makeMotion(renderer,hdr){
   const out=targets[write],before=renderer.getRenderTarget()
   try{
    renderer.setRenderTarget(out)
-   renderer.render(scene,ortho)
+   if(alternate&&tuning.enabled())quad.material=alternate
+   stage('时域重建',()=>renderer.render(scene,ortho))
    if(debugVelocity){
     debugTarget.setSize(w,h)
     renderer.setRenderTarget(debugTarget)
@@ -236,7 +243,7 @@ export function makeMotion(renderer,hdr){
  function dispose(){
   for(const rt of targets)rt.dispose()
   quad.geometry.dispose()
-  material.dispose();visual.dispose();debugTarget.dispose();velocity.dispose()
+  alternate?.dispose();material.dispose();visual.dispose();debugTarget.dispose();velocity.dispose()
   uniforms.currentRGB.value=uniforms.currentZ.value=uniforms.history.value=uniforms.velocityField.value=prepared=null
   reset()
  }

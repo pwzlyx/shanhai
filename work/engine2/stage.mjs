@@ -6,7 +6,7 @@ import {makeStage as makeValley} from '../engine1/stage.mjs'
 import {createEngine,defaults} from './core/index.mjs'
 export const shots={gate:'雨后山门',court:'檐下',stone:'湿石阶',valley:'洄水滩',bank:'林下',path:'自由行走'}
 export const atGate=name=>['gate','court','stone'].includes(name)
-function makeArchitecture(renderer,metrics){
+function makeArchitecture(renderer,metrics,engineFactory){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
  const g=makeGate()
  const reference={render(scene,camera){
@@ -14,7 +14,7 @@ function makeArchitecture(renderer,metrics){
   renderer.toneMapping=T.ACESFilmicToneMapping
   try{renderer.setRenderTarget(null);renderer.render(scene,camera)}finally{renderer.toneMapping=tone}
  }}
- const engine=createEngine(renderer,g.scene,{...g,reference,metrics,span:31,density:.93,sky:true,
+ const engine=engineFactory(renderer,g.scene,{...g,reference,metrics,span:31,density:.93,sky:true,
   volumes:[{center:[0,1.5,7],extent:[7,5,6]},{center:[0,3,0],extent:[5,4,4]}]})
  function size(w,h,high){
   renderer.setPixelRatio(1);renderer.setSize(w,h,false)
@@ -23,13 +23,13 @@ function makeArchitecture(renderer,metrics){
  function frame(dt){g.update(dt);engine.draw(g.camera,{dt})}
  return {...g,engine,size,frame}
 }
-function makeGame(renderer,metrics){
+function makeGame(renderer,metrics,engineFactory){
  let roots,engine
  function factory(){
   return {prepareStatic(s){roots=s.children.slice()},connect({scene,reference}){
    const [sun,fill]=scene.children.filter(o=>o.isDirectionalLight)
    const hemi=scene.children.find(o=>o.isHemisphereLight)
-   engine=createEngine(renderer,scene,{reference,metrics,staticRoots:roots,sun,fill,hemi,span:43,
+   engine=engineFactory(renderer,scene,{reference,metrics,staticRoots:roots,sun,fill,hemi,span:43,
     lighting:{sun:5,hemi:1.6,fill:.48},density:.90,
     volumes:[{center:[-7,1.65,-11],extent:[9,6,9]},{center:[0,1.6,6],extent:[12,7,10]}]})
    return engine
@@ -43,14 +43,14 @@ function makeGame(renderer,metrics){
    v.view.resize(w/dpr,h/dpr,high)
   }}
 }
-export function makeStage(renderer,{metrics=true}={}){
+export function makeStage(renderer,{metrics=true,engineFactory=createEngine}={}){
  const worlds=new Map()
  let world,key,name,dimensions=''
  function select(which){
   if(!Object.hasOwn(shots,which))throw RangeError('Unknown camera')
   key=atGate(which)?'gate':'valley'
   if(!worlds.has(key)){
-   worlds.set(key,(key==='gate'?makeArchitecture:makeGame)(renderer,metrics))
+   worlds.set(key,(key==='gate'?makeArchitecture:makeGame)(renderer,metrics,engineFactory))
   }
   world=worlds.get(key);world.engine.meter.reset();world.engine.reset()
   world.select(which);name=which;dimensions=''
