@@ -62,12 +62,13 @@ export function createEngine(renderer,scene,options={},plugin=null){
  const schema=plugin?.defaults??defaults
  const cfg={...schema},size=new T.Vector2(),sceneCopy=Object.create(scene)
  sceneCopy.children=staticRoots.filter(o=>!dynamic.includes(o))
- const solar=makeSunCache(sceneCopy,dir,{soft:true,span,center})
- const gi=makeIrradiance(sceneCopy),ibl=makeProbes(sceneCopy,dir,volumes)
+ const light=plugin?.makeLighting?.({renderer,scene,sceneCopy,dir,sun,span,center,options})
+ const solar=light?.solar??makeSunCache(sceneCopy,dir,{soft:true,span,center})
+ const gi=light?.gi??makeIrradiance(sceneCopy),ibl=makeProbes(sceneCopy,dir,volumes)
  const hdr=renderer.extensions.has('EXT_color_buffer_float')
  const depth=new T.DepthTexture(1,1,T.UnsignedIntType)
  const source=new T.WebGLRenderTarget(1,1,{type:hdr?T.HalfFloatType:T.UnsignedByteType,depthTexture:depth})
- const meter=makeMeter(renderer,{enabled:metrics,separate:!!plugin?.separateTimers})
+ const meter=(plugin?.makeMeter??makeMeter)(renderer,{enabled:metrics,separate:!!plugin?.separateTimers})
  const ext=plugin?.connect({renderer,scene,hdr,dir,solar,density,options,cfg,meter})
  const ao=makeIndirect(renderer,hdr),air=ext?.air??makeAtmosphere(renderer,hdr,solar,dir,density)
  const motion=ext?.motion??makeMotion(renderer,hdr),film=ext?.film??makeFilm(renderer,hdr)
@@ -90,7 +91,7 @@ export function createEngine(renderer,scene,options={},plugin=null){
   }
  }}
  const plane=makePlanar(scene,hdr)
- const materials=variants(scene,[gi,ibl,plane,surface,solar,...(ext?.layers??[])])
+ const materials=variants(scene,[...(ext?.first??[]),gi,ibl,plane,surface,solar,...(ext?.layers??[])])
  for(const obj of dynamic){motion.track(obj);ext?.track(obj)}
  const lights=[['sun',sun],['hemi',options.hemi],['fill',options.fill]].filter(([,l])=>l)
   .map(([name,l])=>[l,l.intensity,lighting[name]??l.intensity])
@@ -135,6 +136,8 @@ export function createEngine(renderer,scene,options={},plugin=null){
   meter.begin()
   try{
    const on=cfg.version==='B'
+   if(light)light.update(on,cfg,dt)
+   ext?.beforeView?.(camera,size.y,on)
    bind(on)
    if(on)meter.pass('日照缓存',()=>solar.prepare(renderer,cfg.sun||cfg.debug==='sun',true))
    ext?.prepare(on)
@@ -182,9 +185,11 @@ export function createEngine(renderer,scene,options={},plugin=null){
  function dispose(){
   if(disposed)return
   finish();bind(false);disposed=true
-  ext?.dispose()
   if(sky){scene.remove(sky.mesh);sky.dispose()}
-  for(const item of [materials,plane,ao,air,motion,film,source,solar,gi,ibl,meter])item.dispose()
+  for(const item of [materials,plane,ao,air,motion,film,source,ibl,meter])item.dispose()
+  if(light)light.dispose()
+  else {solar.dispose();gi.dispose()}
+  ext?.dispose()
  }
  return {set,config:cfg,stats,draw,prepare,render,resize,reset,track,meter,dispose}
 }

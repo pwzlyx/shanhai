@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 渲染 04 · 转动日光，穿过林下浅滩
+
+[日照演示](outputs/Shanhai-Render-IV.html#sun) · [六秒视频](outputs/Shanhai-Render-IV-River.mp4) · [五项验收](outputs/Shanhai-Research-V.html) · [独立 SDK](outputs/Shanhai-Renderer-IV-SDK.zip) · [实现与复现](work/engine4/README.md)
+
+下载对照台并打开，可拖动太阳方位，观察阴影、反光和漫反射。选「六秒跟拍」，空格停住，按 3 拖动分界线，对比 03 与 04。山门与洄水滩共用分级几何和物理材质。可在 720p、1080p 下分别测量整帧、时域重建与全屏成像。V10 稳定试玩仍保留。
+
+![山门转光实拍](work/engine4/frames/gate-sun.jpg)
+
 ## 渲染 03 · 动态光照与六秒跟拍
 
 [离线对照台](outputs/Shanhai-Render-III.html#run) · [六秒跟拍](outputs/Shanhai-Render-III-River.mp4) · [独立 SDK](outputs/Shanhai-Renderer-III-SDK.zip) · [复测与计时更正](work/engine3/README.md) · [第四期研究手记](outputs/Shanhai-Research-IV.html)

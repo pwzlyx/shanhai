@@ -1,0 +1,1527 @@
+{
+  "stage": "stage.mjs",
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "msaa": 4,
+  "hdr": true,
+  "programs": 54,
+  "frames": [
+    {
+      "shot": {
+        "version": "A",
+        "view": "gate",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9907115796044095,
+          0,
+          -0.13598002073001697,
+          0,
+          0.014626386881082398,
+          0.9941982960137236,
+          0.10656367584788605,
+          0,
+          0.13519110490169367,
+          -0.10756276401900629,
+          0.9849637642837684,
+          0,
+          2.52,
+          1.48,
+          18.36,
+          1
+        ],
+        "projection": [
+          1.7840220763293075,
+          0,
+          0,
+          0,
+          0,
+          3.171594802363213,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 278,
+      "triangles": 6043855,
+      "textures": 39,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "physical": false,
+        "geometry": false,
+        "liveLight": false,
+        "fastHistory": false,
+        "fastFilm": false
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 0,
+        "active": false
+      },
+      "geometry": {
+        "enabled": false,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": false,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "gate-A.png",
+      "shaderDraws": {
+        "fastFilm": 0,
+        "fastHistory": 0
+      },
+      "sha256": "33ee0a7b91e57d87f4c5de96468c79644de2c5cb5cb149e39fca6bafbb82bfef",
+      "engine3Reference": "33ee0a7b91e57d87f4c5de96468c79644de2c5cb5cb149e39fca6bafbb82bfef",
+      "jpeg": "gate-A.jpg",
+      "jpegHash": "959edea2ee49232cd829282f71377771b92422fde338ff8b40b87ad66f52e020"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "gate",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9907115796044095,
+          0,
+          -0.13598002073001697,
+          0,
+          0.014626386881082398,
+          0.9941982960137236,
+          0.10656367584788605,
+          0,
+          0.13519110490169367,
+          -0.10756276401900629,
+          0.9849637642837684,
+          0,
+          2.52,
+          1.48,
+          18.36,
+          1
+        ],
+        "projection": [
+          1.7840220763293075,
+          0,
+          0,
+          0,
+          0,
+          3.171594802363213,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 291,
+      "triangles": 5082788,
+      "textures": 44,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "physical": true,
+        "geometry": true,
+        "liveLight": true,
+        "fastHistory": true,
+        "fastFilm": true
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "gate-B.png",
+      "shaderDraws": {
+        "fastFilm": 8,
+        "fastHistory": 8
+      },
+      "sha256": "dbc5c4596147a5bb34318b423afc21f64e51186a00ed39a54079128aa27c16ba",
+      "jpeg": "gate-B.jpg",
+      "jpegHash": "1479ecb82f9091c390e32b32258281f1b6b3b7c8cbb46fe89bdf2355906a552e"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "court",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.8900190239235589,
+          0,
+          0.45592338945721517,
+          0,
+          -0.16085812170646782,
+          0.9356918494422839,
+          0.31401501169266643,
+          0,
+          -0.4266037994852164,
+          -0.352818314274186,
+          0.8327835465338511,
+          0,
+          -1.73,
+          2.305,
+          5.81,
+          1
+        ],
+        "projection": [
+          1.2062851427866268,
+          0,
+          0,
+          0,
+          0,
+          2.1445069205095586,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 162,
+      "triangles": 2839204,
+      "textures": 45,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "physical": false,
+        "geometry": false,
+        "liveLight": false,
+        "fastHistory": false,
+        "fastFilm": false
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": false
+      },
+      "geometry": {
+        "enabled": false,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": false,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "court-A.png",
+      "shaderDraws": {
+        "fastFilm": 0,
+        "fastHistory": 0
+      },
+      "sha256": "dfa321d0a6a9d4eb785248a665fef81b43c130c7d057b189d4240550c2a82de9",
+      "engine3Reference": "dfa321d0a6a9d4eb785248a665fef81b43c130c7d057b189d4240550c2a82de9",
+      "jpeg": "court-A.jpg",
+      "jpegHash": "7de7be68dd8e39a331ad29fbc7cff7b16334975dde330a295f8afbe1a73d0046"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "court",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.8900190239235589,
+          0,
+          0.45592338945721517,
+          0,
+          -0.16085812170646782,
+          0.9356918494422839,
+          0.31401501169266643,
+          0,
+          -0.4266037994852164,
+          -0.352818314274186,
+          0.8327835465338511,
+          0,
+          -1.73,
+          2.305,
+          5.81,
+          1
+        ],
+        "projection": [
+          1.2062851427866268,
+          0,
+          0,
+          0,
+          0,
+          2.1445069205095586,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 178,
+      "triangles": 1958998,
+      "textures": 46,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "physical": true,
+        "geometry": true,
+        "liveLight": true,
+        "fastHistory": true,
+        "fastFilm": true
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "court-B.png",
+      "shaderDraws": {
+        "fastFilm": 8,
+        "fastHistory": 8
+      },
+      "sha256": "509b0a4907186b100ade61375849aa76a0a73f2f22219fe0aa02dc1f0ef49e51",
+      "jpeg": "court-B.jpg",
+      "jpegHash": "6f3ade94133e9b8cdefba4292f80b1f173244c85b9dca3d191635fa1a66a875a"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "stone",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9696309625823453,
+          -5.204170427930421e-18,
+          0.24457268122510037,
+          0,
+          -0.02091002930653689,
+          0.9963384985406479,
+          0.08289974065198905,
+          0,
+          -0.24367717799587704,
+          -0.08549617725821007,
+          0.966080657397817,
+          0,
+          -1.413,
+          0.606,
+          12.62,
+          1
+        ],
+        "projection": [
+          1.839854597897329,
+          0,
+          0,
+          0,
+          0,
+          3.2708526184841404,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 266,
+      "triangles": 5688636,
+      "textures": 46,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "physical": false,
+        "geometry": false,
+        "liveLight": false,
+        "fastHistory": false,
+        "fastFilm": false
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": false
+      },
+      "geometry": {
+        "enabled": false,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": false,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "stone-A.png",
+      "shaderDraws": {
+        "fastFilm": 0,
+        "fastHistory": 0
+      },
+      "sha256": "a05624302a1804efb71b065400b3914324fde299c17454a4d0227cecc435c78f",
+      "engine3Reference": "a05624302a1804efb71b065400b3914324fde299c17454a4d0227cecc435c78f",
+      "jpeg": "stone-A.jpg",
+      "jpegHash": "df5602826f2a9aea36974cdb493085718d4e61a9d715c314c69f19cb53969a1f"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "stone",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9696309625823453,
+          -5.204170427930421e-18,
+          0.24457268122510037,
+          0,
+          -0.02091002930653689,
+          0.9963384985406479,
+          0.08289974065198905,
+          0,
+          -0.24367717799587704,
+          -0.08549617725821007,
+          0.966080657397817,
+          0,
+          -1.413,
+          0.606,
+          12.62,
+          1
+        ],
+        "projection": [
+          1.839854597897329,
+          0,
+          0,
+          0,
+          0,
+          3.2708526184841404,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 290,
+      "triangles": 3962862,
+      "textures": 46,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "physical": true,
+        "geometry": true,
+        "liveLight": true,
+        "fastHistory": true,
+        "fastFilm": true
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 14
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "stone-B.png",
+      "shaderDraws": {
+        "fastFilm": 8,
+        "fastHistory": 8
+      },
+      "sha256": "6098c5d0a244b2f8477aec27cc01aebe570dbc514088f9304f265df6d2058b25",
+      "jpeg": "stone-B.jpg",
+      "jpegHash": "a2357d0c3ec60035cbca2d097a86b06808a0050f366f22371b25f715df9b6fc0"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "valley",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9996756011430801,
+          0,
+          -0.02546944206733962,
+          0,
+          0.000036038434990935913,
+          0.9999989989328625,
+          0.0014145085733942343,
+          0,
+          0.02546941657071815,
+          -0.0014149675872621211,
+          0.9996746004006875,
+          0,
+          0,
+          1.47,
+          11.43,
+          1
+        ],
+        "projection": [
+          1.6811352915428774,
+          0,
+          0,
+          0,
+          0,
+          2.988684962742893,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 701,
+      "triangles": 7621917,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "physical": false,
+        "geometry": false,
+        "liveLight": false,
+        "fastHistory": false,
+        "fastFilm": false
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 0,
+        "active": false
+      },
+      "geometry": {
+        "enabled": false,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": false,
+        "materials": 6,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "valley-A.png",
+      "shaderDraws": {
+        "fastFilm": 0,
+        "fastHistory": 0
+      },
+      "sha256": "9b0a1b3b178ab9e9412a9d60f8ca28ecddee8c55909a6d2b28f7eabed8a61870",
+      "engine3Reference": "9b0a1b3b178ab9e9412a9d60f8ca28ecddee8c55909a6d2b28f7eabed8a61870",
+      "jpeg": "valley-A.jpg",
+      "jpegHash": "05b9b1cb12ae89fad0d088ce0041d404d667e44f78604c09c7cd42793f7401d8"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "valley",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9996756011430801,
+          0,
+          -0.02546944206733962,
+          0,
+          0.000036038434990935913,
+          0.9999989989328625,
+          0.0014145085733942343,
+          0,
+          0.02546941657071815,
+          -0.0014149675872621211,
+          0.9996746004006875,
+          0,
+          0,
+          1.47,
+          11.43,
+          1
+        ],
+        "projection": [
+          1.6811352915428774,
+          0,
+          0,
+          0,
+          0,
+          2.988684962742893,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 699,
+      "triangles": 5416436,
+      "textures": 98,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "physical": true,
+        "geometry": true,
+        "liveLight": true,
+        "fastHistory": true,
+        "fastFilm": true
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 6,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "valley-B.png",
+      "shaderDraws": {
+        "fastFilm": 8,
+        "fastHistory": 8
+      },
+      "sha256": "521d7ded2f4da0fc3ac8efb638ab819833b0a5b65e0b64e6686fd60ca1c8bb57",
+      "jpeg": "valley-B.jpg",
+      "jpegHash": "149f7c9512399b3be8ab8d26ffddc98587065bfdaea3e5df29f3ed0d6b655566"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "bank",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.5148188449699552,
+          6.938893903907228e-18,
+          -0.8572989891886035,
+          0,
+          -0.11368491052639132,
+          0.9911685298451072,
+          -0.06826922120029896,
+          0,
+          0.8497277787517644,
+          0.1326082404856084,
+          0.5102722377054267,
+          0,
+          -3.785497186404185,
+          1.7746810252086975,
+          -13.287702677741702,
+          1
+        ],
+        "projection": [
+          1.5454560484432251,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 498,
+      "triangles": 6336140,
+      "textures": 99,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "physical": false,
+        "geometry": false,
+        "liveLight": false,
+        "fastHistory": false,
+        "fastFilm": false
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": false
+      },
+      "geometry": {
+        "enabled": false,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": false,
+        "materials": 6,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "bank-A.png",
+      "shaderDraws": {
+        "fastFilm": 0,
+        "fastHistory": 0
+      },
+      "sha256": "bbfe7d080b0c52e320e5c234306081dc90da3d4571398c5ec56c66f9d75562a4",
+      "engine3Reference": "bbfe7d080b0c52e320e5c234306081dc90da3d4571398c5ec56c66f9d75562a4",
+      "jpeg": "bank-A.jpg",
+      "jpegHash": "8521fec579e218c5e50504bb589fcf3f5ff47d819f5c186c43b2ab63ea3703f0"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "bank",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.5148188449699552,
+          6.938893903907228e-18,
+          -0.8572989891886035,
+          0,
+          -0.11368491052639132,
+          0.9911685298451072,
+          -0.06826922120029896,
+          0,
+          0.8497277787517644,
+          0.1326082404856084,
+          0.5102722377054267,
+          0,
+          -3.785497186404185,
+          1.7746810252086975,
+          -13.287702677741702,
+          1
+        ],
+        "projection": [
+          1.5454560484432251,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 522,
+      "triangles": 4073586,
+      "textures": 100,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "physical": true,
+        "geometry": true,
+        "liveLight": true,
+        "fastHistory": true,
+        "fastFilm": true
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 52
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 6,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "bank-B.png",
+      "shaderDraws": {
+        "fastFilm": 8,
+        "fastHistory": 8
+      },
+      "sha256": "bc166fa79c656cd8aa62e4d772f9da3d08e808e64c964ae551b7cc9d5fad0e01",
+      "jpeg": "bank-B.jpg",
+      "jpegHash": "442c0f06d1b33a89b747786f0ee1e7a61c0cae04dfe5d6166ec107f26a6600ce"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "path",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.796083798554345,
+          -6.938893903907228e-18,
+          -0.6051864057290821,
+          0,
+          -0.09522210772779838,
+          0.9875439451225226,
+          -0.12525855919544826,
+          0,
+          0.5976481706482173,
+          0.15734343472749046,
+          0.7861677350724814,
+          0,
+          -3.8607841794651674,
+          1.8711640901102518,
+          -7.779374360623379,
+          1
+        ],
+        "projection": [
+          1.325166955775861,
+          0,
+          0,
+          0,
+          0,
+          2.3558523658237527,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 562,
+      "triangles": 6502300,
+      "textures": 100,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "physical": false,
+        "geometry": false,
+        "liveLight": false,
+        "fastHistory": false,
+        "fastFilm": false
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": false
+      },
+      "geometry": {
+        "enabled": false,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 52
+      },
+      "materials": {
+        "enabled": false,
+        "materials": 6,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "path-A.png",
+      "shaderDraws": {
+        "fastFilm": 0,
+        "fastHistory": 0
+      },
+      "sha256": "aec61d23a5db80f2631d9df7a4a91b000931099e14365b54a8775dad653e56f9",
+      "engine3Reference": "aec61d23a5db80f2631d9df7a4a91b000931099e14365b54a8775dad653e56f9",
+      "jpeg": "path-A.jpg",
+      "jpegHash": "2dc950f16af39d6a283e63584aeeea1564c828291a0e27ad75cb75f1a831bc4f"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "path",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.796083798554345,
+          -6.938893903907228e-18,
+          -0.6051864057290821,
+          0,
+          -0.09522210772779838,
+          0.9875439451225226,
+          -0.12525855919544826,
+          0,
+          0.5976481706482173,
+          0.15734343472749046,
+          0.7861677350724814,
+          0,
+          -3.8607841794651674,
+          1.8711640901102518,
+          -7.779374360623379,
+          1
+        ],
+        "projection": [
+          1.325166955775861,
+          0,
+          0,
+          0,
+          0,
+          2.3558523658237527,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 586,
+      "triangles": 4584358,
+      "textures": 100,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "physical": true,
+        "geometry": true,
+        "liveLight": true,
+        "fastHistory": true,
+        "fastFilm": true
+      },
+      "turn": 0,
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 77
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 6,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "path-B.png",
+      "shaderDraws": {
+        "fastFilm": 8,
+        "fastHistory": 8
+      },
+      "sha256": "4f2b02890bfe88faeab46d690e73107e00eb305a3afc57f9cc82161c5baa5107",
+      "jpeg": "path-B.jpg",
+      "jpegHash": "349be8899e513808275d9eee4cfbc0fbb32c186f366ba8ed83cfafcae973fa97"
+    }
+  ]
+}

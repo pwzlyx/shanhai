@@ -1,0 +1,28 @@
+[
+  {
+    "id":"s9-camera","role":"camera","slot":"camera","version":"V10","date":"2026-12-15",
+    "title":"山海渲染器 04 · 可移动的太阳",
+    "summary":"两套实机场景共用动态日照、间接反弹光、几何分级与物理材质。拖动太阳方位，按 3 比较两版，或选 720p、1080p 做双路线和分项测试。",
+    "ask":"移动太阳时，哪处阴影、反射或间接光看上去不自然？跑动时是否能看到轮廓闪烁？",
+    "cover":"work/engine4/frames/gate-sun.jpg",
+    "links":[
+      {"label":"日照推移","path":"outputs/Shanhai-Render-IV.html#sun"},
+      {"label":"六秒跟拍","path":"outputs/Shanhai-Render-IV.html#run"},
+      {"label":"双路线对测","path":"outputs/Shanhai-Render-IV.html"},
+      {"label":"独立开发包","path":"outputs/Shanhai-Renderer-IV-SDK.zip"}
+    ]
+  },
+  {
+    "id":"s9-environment","role":"environment","slot":"environment","version":"V10","date":"2026-12-15",
+    "title":"渲染 04 · 两地共用的几何与材质",
+    "summary":"近看石阶和林下岩壁，切换几何分级与物理材质。主视图和水面倒影分别剔除与切换细节。岩体为画面样件，保留原导航。",
+    "ask":"麻烦辨认最影响真实感的材质、石块轮廓或远近切换位置。",
+    "cover":"work/engine4/frames/bank-B.jpg",
+    "links":[
+      {"label":"林下水岸","path":"outputs/Shanhai-Render-IV.html#bank"},
+      {"label":"湿石阶","path":"outputs/Shanhai-Render-IV.html#stone"},
+      {"label":"几何实测","path":"work/engine4/geometry/README.md"},
+      {"label":"材质标准","path":"work/engine4/materials/README.md"}
+    ]
+  }
+]

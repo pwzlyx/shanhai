@@ -1,0 +1,29 @@
+[
+  {
+    "id":"r5-tech","role":"lead","slot":"research_tech","researchRole":"research_tech",
+    "version":"第五期","date":"2026-12-15",
+    "title":"引擎五项验收 · 动态日照与两档实测",
+    "summary":"在山门和洄水滩转动光源，拖动分界查看八组对照。分别记录 720p 与 1080p 的整帧 GPU、帧间隔和独立成像实验。",
+    "ask":"在哪一组对照中，受光后的体积和材质仍然难以区分？",
+    "cover":"work/engine4/frames/bank-sun.jpg",
+    "links":[
+      {"label":"八组画面","path":"outputs/Shanhai-Research-V.html#technology"},
+      {"label":"五项验收","path":"outputs/Shanhai-Research-V.html#tasks"},
+      {"label":"两档实测","path":"outputs/Shanhai-Research-V.html#perf"},
+      {"label":"成像实验","path":"outputs/Shanhai-Research-V.html#isolated"}
+    ]
+  },
+  {
+    "id":"s9-qa","role":"qa","slot":"qa","version":"V10","date":"2026-12-15",
+    "title":"渲染 04 · 跑过水岸的六秒钟",
+    "summary":"沿用 03 的动作和相机，固定 180 帧，观察树影、衣摆、踏水和转向。录像按固定步长生成，实时帧间隔在对照台单独测量。",
+    "ask":"哪一秒出现了可见的闪烁、穿插、残影或光照跳变？",
+    "cover":"work/engine4/frames/path-B.jpg",
+    "links":[
+      {"label":"六秒录像","path":"outputs/Shanhai-Render-IV-River.mp4"},
+      {"label":"跟拍复验","path":"outputs/Shanhai-Render-IV.html#run"},
+      {"label":"离屏检查","path":"work/engine4/check/measurements.md"},
+      {"label":"计时口径","path":"work/engine4/meter/README.md"}
+    ]
+  }
+]

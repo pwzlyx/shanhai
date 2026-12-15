@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海行 · 渲染 04 验收记录</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f3eddf;--muted:#b0bdb6;--gold:#eac287;--line:#364b45;--dark:#0c1c1b}
+body{margin:0;background:linear-gradient(145deg,#132a25 0,#0b1919 52%,#11241f);font:15px/1.75 system-ui,"PingFang SC",sans-serif;color:var(--paper)}
+.wrap{max-width:1480px;margin:auto;padding:0 clamp(18px,4vw,72px) 32px}
+header,header div,nav,.row,footer{display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-block:18px}strong,b,h1,h2,h3{font-family:"Songti SC","STSong",serif}
+header strong{font-size:25px;letter-spacing:.08em}.seal{font-size:14px;background:#a94430;padding:2px 9px;color:white}
+a,button{color:inherit;text-decoration:none}nav a{color:var(--muted);font-size:14px}
+a:hover,a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+main{padding-top:30px}small{color:var(--gold);letter-spacing:.18em;font-size:12px}
+h1{margin:5px 0 20px;font-size:clamp(28px,3.2vw,50px);line-height:1.32}
+h2{font-size:clamp(24px,2vw,34px);line-height:1.4;margin:8px 0 20px}h3{font-size:21px;margin:0 0 6px}
+figure{margin:0;min-width:0}.review{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(235px,1fr);gap:32px}
+#pair{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#132722;touch-action:pan-y;cursor:ew-resize}
+#pair img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#left{clip-path:inset(0 50% 0 0)}
+#divider{height:100%;width:2px;position:absolute;top:0;left:50%;background:#f4d5a2}
+#divider:after{content:"‹　›";position:absolute;top:50%;padding:3px 9px;transform:translate(-50%,-50%);border-radius:28px;background:#f4d5a2;color:#3b2719}
+.badge{position:absolute;top:14px;left:14px;background:#0b1817da;padding:3px 11px;pointer-events:none;font-size:13px}
+#after{left:auto;right:14px}input{display:block;width:100%;margin:14px 0;accent-color:var(--gold)}
+button{font:inherit;cursor:pointer;border:1px solid #50665e;border-radius:4px;background:none;padding:7px 6px;font-size:14px}
+button[aria-pressed=true]{background:var(--gold);color:#15201f;border-color:var(--gold)}
+button:hover{border-color:var(--gold)}#choices{display:grid;gap:7px;grid-template-columns:repeat(4,1fr)}
+aside{padding-block:10px}p{margin:8px 0 18px;color:var(--muted)}aside h2{margin:9px 0 16px}aside hr{margin:25px 0;border:0;border-top:1px solid var(--line)}
+section{padding:35px 0 21px;border-top:1px solid var(--line);margin-top:24px;scroll-margin-top:10px}
+.sheet{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:630px}
+th,td{padding:13px 12px;border-bottom:1px solid #2c413c;text-align:right;font-weight:400}th{background:#192f2a;color:var(--gold)}
+th:first-child,td:first-child{text-align:left}.tasks td,.tasks th{text-align:left;vertical-align:top}.tasks td:first-child{color:var(--gold);white-space:nowrap}
+.tasks td:nth-child(2){width:42%}.tasks td:nth-child(3){color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.grid div{border-top:2px solid var(--line);padding:17px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0}
+@media(max-width:950px){.review,.grid{grid-template-columns:1fr;gap:10px}aside hr{margin:14px 0}nav{gap:10px}nav a{font-size:13px}header{gap:8px}header strong{font-size:22px}}
+@media(max-width:520px){button{font-size:12px}.badge{font-size:11px;top:5px;left:5px}#after{right:5px}nav{width:100%}#choices{gap:4px}}
+#isolated tbody tr:nth-child(4n){background:#162c26;color:var(--gold)}
+</style>
+<body><div class="wrap">
+<header id="technology"><div><strong>山海行</strong><span class="seal">研究</span></div>
+<nav><a href="#pictures">实拍</a><a href="#tasks">五项验收</a><a href="#perf">整帧性能</a><a href="#isolated">分项测试</a><a href="#window">窗口采样</a></nav></header>
+<main id="pictures">
+<div class="row"><small>技术研究组　／　研究手记 05</small><small>渲染 04　·　2026.12.15</small></div>
+<h1>同一座山门，换一个太阳方向</h1>
+<div class="review"><figure>
+<div id="pair">
+<img id="right" alt="对照图右侧" draggable="false"><img id="left" alt="对照图左侧" draggable="false">
+<div id="divider"></div><span id="before" class="badge"></span><span id="after" class="badge"></span>
+</div>
+<input aria-label="画面分界" type="range" id="cut" value="50" min="0" max="100">
+<div id="choices"></div>
+</figure>
+<aside><small id="category"></small><h2 id="name"></h2><p id="caption"></p><hr><h3>怎样复核</h3>
+<p>拖动上图分界线。前两组固定相机和渲染器，只转动光源。后六组固定光源、相机与姿态，对比 03 和 04。</p>
+<p>每张图都是引擎在 1280 × 720 下累积 8 次的画面。静帧不能判定运动中的闪烁与延迟。</p>
+</aside></div></main>
+<section id="tasks"><small>01　／　交付边界</small><h2>按最初的五项任务验收</h2>
+<div class="sheet"><table class="tasks"><thead><tr><th>任务</th><th>已核验的结果</th><th>适用范围</th></tr></thead><tbody>
+<tr><td>渲染架构</td><td>720p 从片元读取曝光，1080p 改为三顶点读取。1080p 两级 HDR 泛光附件每次写入从 1,101,120 字节降到 550,560 字节。时域重建保持四邻点采样，展开循环、简化边缘限幅。</td><td>离屏校准图的时域输出与 03 逐像素一致，最终成像单通道最大相差 1 个八位码值。硬件耗时单独列在下方。</td></tr>
+<tr><td>动态光照</td><td>主光变向更新投影和 36,864 个探针。单独观察红墙反弹光时，左、右两侧的红绿通道差由 112.09 / 0 变成 0 / 111.58。</td><td>支持一跳近似。静态天空可见度与环境镜面探针保留。能移动太阳和刷新变更后的地形，尚不覆盖任意动态物件间的多次反弹。</td></tr>
+<tr><td>几何系统</td><td>山门与洄水滩在主相机和水面倒影分别裁剪。大型岩体的三级三角面数为 3,968、960、224。沿路 1,080 次视线抽样未发现新增岩体挡住人物。</td><td>多级细节只作用于带三套索引的岩体。普通静态网格参加分块剔除，保留原顶点和细节。</td></tr>
+<tr><td>材质系统</td><td>山门 8 个、洄水滩 6 个材质通过统一的物理参数和通道检查。独立对照的四个机位都能在关闭材质层后逐字节恢复。</td><td>石、木、土、氧化金属共享静态环境标准。皮肤与毛发仍使用各自着色模型。</td></tr>
+<tr><td>实机验收</td><td>复用六秒跑动输入，沿浅滩转向瀑布。19 次落脚中 7 次踏水。6 个旧版机位的无损图与归档一致。</td><td>同一轮两版均使用单采样窗口，离屏时域抗锯齿开启。独立六秒录像采用离屏固定步长，不能据此换算设备帧率。</td></tr>
+</tbody></table></div></section>
+<section id="perf"><small>02　／　连续运动</small><h2>同一条路线，两代渲染器</h2>
+<p>同一台设备的内置浏览器。每个画幅跑两轮，斜线分隔第一轮和第二轮。每组预热 12 帧，再记录 180 个帧间隔。固定画幅并关闭自适应缩放，顺序为山门 03、山门 04、洄水滩 04、洄水滩 03。中位数和 P95 的单位均为毫秒。</p>
+<div class="sheet"><table><thead><tr><th>路线与版本</th><th>画幅</th><th>整帧 GPU</th><th>有效查询</th><th>CPU 提交</th><th>帧间隔中位</th><th>帧间隔 P95</th></tr></thead>
+<tbody>@@ROUTES@@</tbody></table></div><p>@@COMMENT@@</p>
+</section>
+<section id="isolated"><small>03　／　独立批次</small><h2>单测时域重建和成像</h2>
+<p>每批只渲染一种工作负载，固定相同色彩和深度，时域测试同步小幅移动相机，按 03、04、04、03 的顺序交替。每个画幅跑三轮，每轮每项每版 20 批，单批 12 次。每轮取折算为单次的 GPU 耗时中位数，表中列出三轮读数。高亮行先对每版的三个读数取中位，再计算耗时变化。</p>
+<div class="sheet"><table><thead><tr><th>模块</th><th>画幅与轮次</th><th>03 毫秒</th><th>04 毫秒</th><th>耗时变化</th></tr></thead><tbody>@@BATCH@@</tbody></table></div>
+<p>@@NOTE@@</p>
+<div class="grid"><div><h3>计时边界</h3><p>路线中每次渲染只发出一个查询，轮流覆盖整帧、时域或成像。部分驱动的单项读数可能包含同一批次的其他绘制。独立批次只比较同一模块前后的差异，不能将两项耗时相加推算整帧。</p></div><div><h3>复现方法</h3><p>在「山海渲染器 04」中选定画幅后运行「双路线对测」或「独立测成像与时域」。每次完成后可导出 JSON。切到后台会终止当前测试。</p></div></div>
+</section>
+<section id="window"><small>04　／　窗口配置</small><h2>去掉最后一次重复采样，能省下多少时间？</h2>
+<p>三维场景已在离屏目标完成时域抗锯齿，送到窗口的只剩一张全屏三角形。03 发布版还为窗口申请了多重采样，本机得到 4 个样本。04 发布版关闭了这一步。</p>
+<p>为区分窗口配置与着色器的影响，在两个独立 WebGL 上下文分别交替运行两套管线，三轮交换顺序。表中均为单次成像 GPU 毫秒，最后一列对比各自发布配置。只测成像，不包含场景和浏览器呈现。</p>
+<div class="sheet"><table><thead><tr><th>画幅</th><th>03 · 四倍</th><th>04 · 四倍</th><th>03 · 单采样</th><th>04 · 单采样</th><th>发布配置变化</th></tr></thead><tbody>@@WINDOW@@</tbody></table></div>
+<p>按发布配置比较，两个画幅下的成像负担都减轻了。720p 的收益主要来自取消窗口多重采样。固定单采样再换着色器，720p 仍稍慢。两次实验独立进行，无法将不同表中的毫秒数相减。</p></section>
+<footer><span>山海行　·　引擎研究记录 05</span><a href="#pictures">回到实拍 ↑</a></footer>
+</div>
+<script>
+const captures=@@GALLERY@@
+const entries=[
+ ['山门转光','gate','石阶的反光向哪边移动','对准灯笼底座与台阶边缘。日光转过 78° 后，原来正对镜头的亮带离开台阶，门洞内外的阴影位置同时改变。'],
+ ['水岸转光','bank','沿着岸壁找阴影','看近处断岸和水中倒影。保持光强与仰角，水边的岩石会换一个受光面。'],
+ ['山门','gate','近景岩石与门前湿地','注意灯笼外侧的碎石和岩体轮廓，以及原石阶的积水、磨损和高光。'],
+ ['檐下','court','木纹随梁柱转向','检查横梁与竖柱的纹理走向，比较暗部和露出天空处的漆面变化。'],
+ ['石阶','stone','积水与石材的交界','观察台阶端部的磨损、石纹密度和积水边缘，检查暗缝里的反弹光。'],
+ ['全景','valley','远距离的树影与滩地','观察瀑布、远处树冠与角色脚下。远景随距离选择较少的三角面。'],
+ ['林下','bank','岩壁、苔色与岩层','比较原有河岸的材质和新岩石的体积，留意水面上方的剪影。'],
+ ['跟拍','path','人物前方的行走通道','观察人物两侧的岩石、脚下湿土和远景光线。人物、镜头与服装保持同一姿态。']]
+const $=id=>document.getElementById(id)
+const slider=$('cut'),pair=$('pair')
+function reveal(){const x=Number(slider.value);$('left').style.clipPath='inset(0 '+(100-x)+'% 0 0)';$('divider').style.left=x+'%'}
+function select(i){
+ const [name,id,title,hint]=entries[i],sun=i<2
+ $('right').src=captures[id+(sun?'-sun':'-B')];$('left').src=captures[id+(sun?'-B':'-A')]
+ $('category').textContent=sun?'动态日照　／　同机位':'固定日照　／　两版对照'
+ $('name').textContent=title;$('caption').textContent=hint
+ $('before').textContent=sun?'初始光向':'渲染 03'
+ $('after').textContent=sun?'转动 −78°':'渲染 04'
+ for(const [n,b] of Array.from($('choices').children).entries())b.setAttribute('aria-pressed',String(i===n))
+ slider.value=50;reveal()
+}
+entries.forEach(([text],i)=>{const button=document.createElement('button');button.textContent=text;button.onclick=()=>select(i);$('choices').appendChild(button)})
+function slide(e){const r=pair.getBoundingClientRect();slider.value=(e.clientX-r.left)/r.width*100;reveal()}
+slider.oninput=reveal
+pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);slide(e)}
+pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))slide(e)}
+select(0)
+</script></body></html>
