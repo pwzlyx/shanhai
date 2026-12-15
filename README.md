@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 研究手记 · 第一期
+
+[离线手记与骨架接续试验](outputs/Shanhai-Research-I.html) · [狰的藏食石 · 观察推演](outputs/Shanhai-Observation.html) · [三岗研究与复核方法](research/README.md) · [开源样例和素材](research/library/README.md)
+
+研究组分别查技术可行性、游戏设计和专业动作设计。下载后直接打开手记，比较狰从拍地接上挑的两种处理。工作台「研究组」可分别评价三份结论。样例与实验独立于 V10。
+
 ## 卷三 · 异兽动作与并行研发
 
 [狰的动作台与五兽动作谱](outputs/Shanhai-Design-III.html) · [五兽设计稿](design/vol3/README.md) · [岗位交接与结论](work/lab3/README.md)

@@ -7,6 +7,8 @@ import json
 import re
 
 ROLE_FILE = Path(__file__).with_name('roles.json')
+# Only these first-edition items were submitted through the original 12-role desk.
+RESEARCH_I = {'r1-tech':'research_tech', 'r1-game':'research_game', 'r1-motion':'research_motion'}
 SPECIES = {'zheng': '狰', 'gudiao': '蛊雕', 'kui': '夔', 'xuangui': '旋龟', 'changyou': '长右'}
 WEAPONS = {'greatsword': '巨剑', 'tangdao': '唐刀', 'bow': '弓'}
 # First-edition collective plates keep their original item and review keys.
@@ -52,7 +54,7 @@ def load_roles():
         raise RoleConfigError('workbench/roles.json 需要包含制作统筹岗位。')
     for key,entry in roles.items():
         if (not re.fullmatch('[a-z][a-z0-9_]{0,39}',key) or not isinstance(entry,dict)
-            or entry.get('group') not in ('dev','design','creature','weapon')
+            or entry.get('group') not in ('dev','design','creature','weapon','research')
             or any(not isinstance(entry.get(k),str) or not entry[k].strip()
                    for k in ('name','recheck','brief') if k!='brief' or k in entry)):
             raise RoleConfigError('workbench/roles.json 岗位定义无效 · '+key)
@@ -159,8 +161,14 @@ class Catalog:
             not re.fullmatch('[a-zA-Z0-9_-]{1,72}',item['id']) or item['id']=='project'):
             raise ValueError('无效编号')
         item['slot']=slot
+        if 'researchRole' in x or (item['id'] in RESEARCH_I and item['role']=='lead'):
+            expected=RESEARCH_I.get(item['id'])
+            if not expected or item['role']!='lead' or slot!=expected or x.get('researchRole')!=expected:
+                raise ValueError('首期研究岗位与编号或专题不符')
+            if expected not in self.roles:raise ValueError('未知岗位')
+            item['role']=expected
         group=self.registry[item['role']]['group']
-        item['group']='dev' if group=='dev' else 'design'
+        item['group']='design' if group in ('creature','weapon') else group
         if group=='creature' and slot in SPECIES:
             item['species']=SPECIES[slot]
         if group=='weapon' and slot in WEAPONS:

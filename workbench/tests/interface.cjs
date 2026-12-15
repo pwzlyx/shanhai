@@ -11,6 +11,50 @@ const server=spawn('python3',['-B','-u','-c',[
  ' finally:s.shutdown();t.join()'
 ].join('\n')],{cwd:base,stdio:['pipe','pipe','inherit']})
 server.stdout.once('data',line=>test(line.toString().trim()).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.stdin.end('\n')))
+async function testResearch(ctx,run,$,initial){
+ const keys=['tech','game','motion']
+ const old={...initial,roles:{...initial.roles},items:initial.items.filter(i=>i.group!=='research'),reviews:[]}
+ for(const key of keys){
+   delete old.roles['research_'+key]
+   old.items.push({...initial.items[0],role:'lead',slot:'research_'+key,id:'r1-'+key,group:'dev',latest:true})
+ }
+ const copy=o=>JSON.parse(JSON.stringify(o))
+ ctx.fetch=async (route,init)=>{
+   if(route==='/api/state')return {ok:true,json:async()=>copy(old)}
+   assert.equal(route,'/api/save')
+   const payload=JSON.parse(init.body)
+   const review={...payload,id:'review-'+payload.itemId,role:'lead',title:'研究',status:'open',
+     createdAt:'2026-12-15T10:00:00',updatedAt:'2026-12-15T10:00:00'}
+   old.reviews.unshift(review)
+   return {ok:true,json:async()=>copy({reviews:old.reviews,revision:++old.revision})}
+ }
+ await run('refresh(true)')
+ $('groups').querySelector('[data-group="research"]').click()
+ assert.equal($('cards').querySelectorAll('article').length,3)
+ assert($('deskCount').textContent.includes('兼容模式'))
+ for(const key of keys){
+   const role='research_'+key,id='r1-'+key
+   $('role').value=role;$('role').onchange()
+   assert.equal($('cards').querySelectorAll('article').length,1)
+   const card=$('cards').querySelector('[data-item="'+id+'"]')
+   assert(card.querySelector('.stamp').textContent.includes('研究'))
+   card.querySelector('[data-edit]').click()
+   $('text').value='跟进 '+id;$('text').oninput()
+   await run('saveReview({preventDefault(){}})')
+   assert.equal(run('state.reviews[0].role'),role)
+ }
+ await run('refresh(true)')
+ $('statuses').querySelector('[data-filter="open"]').click()
+ for(const key of keys){
+   $('reviewRole').value='research_'+key;$('reviewRole').onchange()
+   assert.equal($('queue').querySelectorAll('article').length,1)
+   assert($('queue').textContent.includes('跟进 r1-'+key))
+ }
+ assert(old.reviews.every(r=>r.role==='lead'))
+ const other=run("researchView({items:[{role:'lead',id:'other',slot:'research_game'}],reviews:[{role:'lead',itemId:'project'}]})")
+ assert.equal(other.items[0].role,'lead')
+ assert.equal(other.reviews[0].role,'lead')
+}
 async function testLegacyRefresh(ctx,run,$,st,initial){
  // Both addresses are simulated. No requests go to an existing local workbench.
  const old='http://127.0.0.1:57319/',fresh='http://127.0.0.1:57320/'
@@ -203,6 +247,7 @@ async function test(url){
      }
    }
  }
+ await testResearch(ctx,run,$,initial)
  await testLegacyRefresh(ctx,run,$,st,initial)
  console.log('Dashboard, filters, drafts, feedback, escaping, handoff, global direction, stable pin and legacy refresh passed.')
 }

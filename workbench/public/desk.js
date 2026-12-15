@@ -68,6 +68,27 @@ function legacyTarget(next,loc){
  const hash=['#next','#builds','#home'].includes(loc.hash)?loc.hash:''
  return 'http://127.0.0.1:57320/'+hash
 }
+// Keep edits bound to the original itemId. Only the first research release
+// used lead as a transport role on the 12-role server.
+const researchI=new Map([
+ ['r1-tech',['research_tech','技术研究']],['r1-game',['research_game','游戏设计研究']],
+ ['r1-motion',['research_motion','专业动作设计研究']]
+])
+function researchView(data){
+ for(const item of data.items||[]){
+  const entry=researchI.get(item.id)
+  if(entry&&item.role==='lead'&&item.slot===entry[0]){
+   item.role=entry[0];item.group='research'
+   data.roles[item.role]=entry[1]
+   data.compatResearch=true
+  }
+ }
+ for(const review of data.reviews||[]){
+  const entry=researchI.get(review.itemId)
+  if(entry&&review.role==='lead')review.role=entry[0]
+ }
+ return data
+}
 function hasDrafts(){
  try{
   for(let n=0;n<localStorage.length;n++)
@@ -81,7 +102,7 @@ async function refresh(manual=false){
  const stamp=mutation
  $('sync').classList.add('loading')
  try{
-  const next=await request('/api/state')
+  const next=researchView(await request('/api/state'))
   if(editing||saving||mutation!==stamp)return
   const target=legacyTarget(next,location)
   if(target&&!hasDrafts()){
@@ -174,7 +195,7 @@ function card(item){
  const flag=r?`<span class="flag ${r.verdict}">${r.rating?icon('star')+' '+r.rating+' · ':''}${labels[r.verdict]}</span>`:'<span class="flag"><b></b>待评价</span>'
  return `<article class="card" data-item="${item.id}">
   <button class="thumb" data-edit="${item.id}" aria-label="查看并评价 ${esc(item.title)}">
-   ${itemImg(item)}<span class="stamp">${isDesign?'设定':isStudy(item)?'研究':'实机'} · ${esc(item.version)}</span>
+   ${itemImg(item)}<span class="stamp">${isDesign?'设定':isStudy(item)||item.group==='research'?'研究':'实机'} · ${esc(item.version)}</span>
   </button>
   <div class="inner">
    <div class="owner"><span>${icon(isDesign?'pen':'cube')}${titleFor(item)}</span>${flag}</div>
@@ -189,7 +210,8 @@ function card(item){
 function renderCards(){
  const all=state.items.filter(x=>x.latest)
  const n=q=>q==='all'?all.length:all.filter(x=>x.group===q).length
- $('groups').innerHTML=tab('全部成果','all',n('all'),group,'group')+tab('开发组','dev',n('dev'),group,'group')+tab('设计组','design',n('design'),group,'group')
+ $('groups').innerHTML=tab('全部成果','all',n('all'),group,'group')+tab('开发组','dev',n('dev'),group,'group')+tab('设计组','design',n('design'),group,'group')+
+  (n('research')?tab('研究组','research',n('research'),group,'group'):'')
  const needle=$('query').value.toLowerCase().trim(),role=$('role').value
  const inGroup=all.filter(x=>(group==='all'||group===x.group)&&(!role||x.role===role))
  const topics=new Map()
@@ -214,6 +236,7 @@ function renderCards(){
  $('cards').innerHTML=visible.map(card).join('')||empty('没有匹配的成果',pending?'当前筛选下没有待评价成果。':'可以切换岗位或搜索其他关键词。','<button class="btn outline" data-clear="1">清空筛选</button>')
  const owners=new Set(visible.map(i=>i.role))
  $('deskCount').textContent=`已显示 ${owners.size} 个岗位的 ${visible.length} 份成果　·　旧稿保留在版本库`
+ if(state.compatResearch&&group==='research')$('deskCount').textContent+='　·　兼容模式，旧服务导出的交接单按制作统筹归档，请按稿件编号核对。'
 }
 function renderQueue(){
  const all=state.reviews
@@ -339,7 +362,7 @@ async function saveReview(e){
  saving=true;mutation++;$('save').disabled=true
  try{
   const response=await request('/api/save',p)
-  Object.assign(state,response);write(current.key,null)
+  Object.assign(state,researchView(response));write(current.key,null)
   saving=false;closeEditor();render()
   notify(p.carry?'已保存，方向已写入下一轮交接单':'评价已保存')
  }catch(e){
@@ -350,7 +373,7 @@ async function change(path,p,msg){
  if(saving)return
  saving=true;mutation++
  try{
-  Object.assign(state,await request(path,p));render();notify(msg)
+  Object.assign(state,researchView(await request(path,p)));render();notify(msg)
  }catch(e){notify(e.message)}
  finally{saving=false}
 }

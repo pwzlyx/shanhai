@@ -56,6 +56,21 @@
     "group": "design",
     "recheck": "对照场景布局、主视线和交手空间。"
   },
+  "research_tech": {
+    "name": "技术研究",
+    "group": "research",
+    "recheck": "复跑实验，附输入、对照结果、适用条件和开源材料许可。"
+  },
+  "research_game": {
+    "name": "游戏设计研究",
+    "group": "research",
+    "recheck": "核对参考片段中玩家做决定的时机，保留反例和下一次试玩要回答的问题。"
+  },
+  "research_motion": {
+    "name": "专业动作设计研究",
+    "group": "research",
+    "recheck": "原速看支撑和重心，逐帧复核相邻动作的末姿、起姿与足底漂移。"
+  },
   "weapon_design": {
     "name": "武器设计",
     "group": "weapon",

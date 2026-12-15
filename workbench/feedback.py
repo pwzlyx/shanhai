@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 if __package__:
-    from .catalog import load_roles
+    from .catalog import RESEARCH_I, load_roles
 else:
-    from catalog import load_roles
+    from catalog import RESEARCH_I, load_roles
 
 if os.name == "nt":
     import msvcrt
@@ -101,9 +101,16 @@ def _inline(value):
     return re.sub(r"([\\`*_{}\[\]<>#+!|~])", r"\\\1", " ".join(value.split()))
 
 
+def _display(state):
+    """Project the first-edition desk's role in memory. Never rewrite its saved reviews."""
+    return dict(state, reviews=[
+        dict(r, role=RESEARCH_I[r["itemId"]]) if r["role"] == "lead" and r["itemId"] in RESEARCH_I else r
+        for r in state["reviews"]])
+
+
 def _next(state):
     """Render data as literal text, even when a player pastes Markdown or HTML."""
-    queue = [r for r in state["reviews"] if r["status"] == "open"]
+    queue = [r for r in _display(state)["reviews"] if r["status"] == "open"]
     registry = load_roles()
     names = {key: entry.get("brief", entry["name"]) for key, entry in registry.items()}
     order = ["lead"] + [key for key in names if key != "lead"]
@@ -213,15 +220,15 @@ class FeedbackStore:
 
     def snapshot(self):
         with self._locked():
-            return self._load()
+            return _display(self._load())
 
     def save(self, payload: dict, item: dict):
         if not isinstance(item, dict) or any(not item.get(k) for k in ("id", "role", "title", "version")):
             raise ValueError("请选择有效成果。")
-        return self._update(payload, item)
+        return _display(self._update(payload, item))
 
     def transition(self, payload: dict):
-        return self._update(payload, None)
+        return _display(self._update(payload, None))
 
     def _update(self, payload, item):
         if not isinstance(payload, dict) or type(payload.get("revision")) is not int or payload["revision"] < 0:

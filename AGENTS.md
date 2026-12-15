@@ -14,4 +14,6 @@
 
 creature_design 管原型生态和故事，creature_art 管部位细节，creature_motion 管异兽自身的基础动作、特色动作与分相。world_design 管猎场美术，weapon_design 管装备的核心玩法和基础动作组合。五兽按身体结构和生态设计，在没有对手时独立完成起止与接续。武器先做空场动作。造型与世界观继承[卷二](design/vol2/README.md)，卷二技能表、moves.json 和额外蓄积设计归档，不作新开发依据。
 
+[研究组](research/README.md)为固定三岗，与研发和前序设计并行。research_tech 查 AI、建模、材质、骨架和实现代价。research_game 查观察、站位、决策与玩法循环。research_motion 查动作编排、支撑、轨迹和接续。研究员分清一手证据、推断和已复现结果，保留反例与许可，按职责交给设计、开发和验收。异兽动作稿从上一步的脚印、速度和现场条件开始，交代一次动作如何影响下一步，同时演成功和受阻的出口。先查[七段接续](research/continuity/README.md)及[复核步骤](research/README.md)，按原交付编号复验工作台意见。若工作台正在兼容首期旧格式，按 r1-tech、r1-game、r1-motion 的原卡片归属分派。已启动本机工作台时再跑 `python3 -B workbench/server.py --check --live` 核对实际清单。
+
 主协调人负责方案、任务分配、接口、依赖、验收和集成。按固定岗位划分工作，独立内容可并行，避免多人同时修改同一文件。可操控基线为 [Shanhai-X.html](outputs/Shanhai-X.html)，独立实验明确标注。

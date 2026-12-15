@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>狰的藏食石 · 山海行观测手记</title>
+<style>
+:root {color-scheme: light; --ink:#172f2f; --clay:#973e27; --line:#c5c6b8; --paper:#f5f1e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.65 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1000px;padding:24px clamp(16px,4vw,44px) 48px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;font-weight:700;letter-spacing:.1em}
+small,footer{font-size:13px;color:#506663}
+h1,h2,strong{font-family:"Songti SC","Noto Serif CJK SC",serif}
+h1{margin:.4em 0 .12em;font-size:clamp(27px,4.5vw,43px);letter-spacing:.04em}
+h2{margin:18px 0 10px;font-size:20px}
+p{margin:5px 0 12px}
+.scene{background:#163636;color:#f5f1e6;display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:center;padding:12px 24px}
+.scene p{margin:6px 0}
+.scene b{font-size:14px;color:#f3ce89}
+svg{display:block;width:100%;max-height:161px}
+button{cursor:pointer;font:inherit;border:1px solid var(--line);text-align:left;background:rgba(255,255,255,.43);border-radius:4px;color:var(--ink);padding:12px 14px}
+button:enabled:hover,button:focus-visible{border-color:var(--clay);box-shadow:inset 0 0 0 1px var(--clay)}
+button:disabled{cursor:default;background:transparent;color:#61706a}
+button.seen:disabled{background:#e5e9dd;color:var(--ink);border-color:#84998a}
+button.good:disabled{color:white;background:var(--ink)}
+button.wrong:disabled{border-color:var(--clay);color:var(--clay)}
+button strong{display:block;font-size:19px}
+button span{display:block;font-size:14px;margin-top:5px}
+.views,.choices{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.choices{grid-template-columns:repeat(5,1fr)}
+.choices button{text-align:center;padding:10px 4px}
+.primary{background:var(--clay);color:white;border:0;text-align:center;font-weight:600}
+#result{margin:14px 0;border-left:3px solid var(--clay);padding-left:14px}
+#result p{margin:4px 0}
+#records{margin:16px 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:6px 3px;border-bottom:1px solid var(--line)}
+details{padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:16px;padding:12px 0}
+label{cursor:pointer}
+input{accent-color:var(--clay)}
+@media(max-width:670px){.scene{grid-template-columns:1fr;padding:14px;gap:0}.scene svg{max-height:122px}.views{grid-template-columns:1fr}.choices{grid-template-columns:1fr 1fr}.views button{display:grid;align-items:center;grid-template-columns:6.6em 1fr;padding:8px}.views span{margin:0}.views strong{font-size:16px}main{padding-top:14px}h2{font-size:18px}}
+</style>
+<main>
+<header><span>山海行　·　观测手记</span><small>策划研究　/　纸面推演 01</small></header>
+<h1>狰的藏食石</h1>
+<p>狰低眉，准备取回藏在板石下的食物。你有两次观察机会，来得及看清哪两处？它会自己行动，你只能预判。</p>
+<div class="scene">
+<svg role="img" aria-label="板石侧面结构图，左边近端有浅窝，中央垫着石棱，右边为远端。此图不显示当题条件。" viewBox="0 0 380 160">
+<g fill="none" stroke="#7fae9f" stroke-width="1.8">
+<path d="M0 119L50 110L120 117L171 97L198 80L224 104L257 105L306 110L380 103M9 129L102 128M255 120L371 119M301 130L359 130"/>
+<path d="M25 66L56 56Q82 75 105 56L302 51L356 64L355 77L329 83L186 78L71 88L26 83Z" fill="#557568" stroke="#f0cc8a" stroke-width="2"/>
+<path d="M78 33V57M318 32V54M193 95V126" stroke="#ead8b5" stroke-dasharray="3 3"/>
+</g>
+<g fill="#f4e2bd" font-size="14" text-anchor="middle"><text x="79" y="24">近端 · 掌窝</text><text x="319" y="24">远端 · 岩缝</text><text x="193" y="146">支点</text></g></svg>
+<div><b>洄水滩　/　板石侧剖示意</b><p>角够长时，狰先试远端。角短时，它改用近端的掌窝。两端围着石棱转，缝里的碎砾和窝里的沙都会改变下一步。</p></div>
+</div>
+<div class="row"><h2 id="turn"></h2><small id="cost" aria-live="polite"></small></div>
+<section class="views" id="views" aria-label="选择两处观察点"></section>
+<h2>它下一步会做什么？</h2>
+<section class="choices" id="choices" aria-label="预判动作"></section>
+<div id="result" role="status"></div>
+<div class="row"><small id="score"></small><button class="primary" id="next" hidden>下一次观察 →</button></div>
+<section id="records" hidden><h2>观测记录</h2><p id="stats"></p><table><thead><tr><th>次</th><th>观察顺序</th><th>预判</th><th>实际</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer><label><input type="checkbox" id="blind"> 盲测，八次结束后统一揭晓</label><span>单人离线 · 刷新清空记录</span></footer>
+<details><summary>试验说明</summary><p>每次是独立的情境。板石、掌窝、藏食来自原型设定，短角改掌和受阻卸力来自卷三。碎砾卡缝、积沙占窝及分支优先级是本次试验假设。图示不按比例，也不显示答案。每轮打乱八种组合，观察顺序不改变狰的行为。</p><p>用它检验你能否根据条件预测下一步。文字会比实机更直接。即使八次全对，也还需另做无字、原速、正常镜距的动画盲测。</p></details>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const sites=['眉侧','远端','近端']
+const evidence=[['角端有旧茬，够不到石唇。','角弧完整，末端能探入石唇。'],['碎砾抵住石唇，水线没有晃动。','石缝有余隙，水线一涨一退。'],['细沙填满浅窝，旧趾印被盖住。','浅窝见底，留着清楚的旧趾印。']]
+const options=['托起远端','卸力后退','按下近端','拨开积沙','看不清']
+const notes=['角弧兜住石唇，缝里有余量。狰缓慢托起石板，再垫入一掌。','角弧够到石唇，碎砾却顶住板石。狰先松胸，再沿原路退回。','短角够不着，狰转到近端。前掌压入浅窝，另一头翘起。','短角够不着，掌窝也被沙填住。它先拨沙，还没有压下板石。']
+function decide([long,free,clear]){return long?(free?0:1):(clear?2:3)}
+function states(){return Array.from({length:8},(_,i)=>[i>>2,i>>1&1,i&1])}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let deck,log,seen,done
+function button(label,click){const b=document.createElement('button');b.textContent=label;b.onclick=click;return b}
+function begin(){deck=shuffle(states());log=[];$('records').hidden=true;$('blind').disabled=false;start()}
+function start(){
+ seen=[];done=false
+ $('next').hidden=true;$('result').textContent=''
+ $('turn').textContent='第 '+(log.length+1)+' / 8 次　选择观察点'
+ $('views').innerHTML='';$('choices').innerHTML=''
+ sites.forEach((name,i)=>{
+   const b=button('',()=>observe(i))
+   b.innerHTML='<strong>0'+(i+1)+'　'+name+'</strong><span>'+['辨认角的轮廓','观察石唇的缝隙','查看掌窝的底面'][i]+'</span>'
+   $('views').appendChild(b)
+ })
+ options.forEach((name,i)=>$('choices').appendChild(button(name,()=>answer(i))))
+ refresh()
+}
+function observe(i){
+ if(done||seen.length===2||seen.includes(i))return
+ $('blind').disabled=true;seen.push(i);refresh()
+}
+function refresh(){
+ const current=deck[log.length]
+ Array.from($('views').children).forEach((b,i)=>{
+  const used=seen.includes(i)
+  b.disabled=used||seen.length>=2
+  if(used){b.className='seen';b.querySelector('span').textContent=evidence[i][current[i]]}
+ })
+ for(const b of Array.from($('choices').children))b.disabled=seen.length!==2
+ $('cost').textContent=seen.length===2?'两处已看完，请预判':'还可观察 '+(2-seen.length)+' 处'
+ $('score').textContent='已记录 '+log.length+' 次'
+}
+function answer(pick){
+ if(done||seen.length!==2)return
+ done=true
+ const s=deck[log.length],actual=decide(s),needed=s[0]?1:2
+ const blind=$('blind').checked,covered=seen.includes(0)&&seen.includes(needed)
+ log.push({s,seen:[...seen],pick,actual,covered})
+ const final=log.length===deck.length
+ Array.from($('choices').children).forEach((b,i)=>{
+   b.disabled=true
+   if(blind&&pick===i)b.className='seen'
+   if(!blind)b.className=i===actual?'good':i===pick?'wrong':''
+ })
+ $('cost').textContent='本次观察结束'
+ $('score').textContent='已记录 '+log.length+' 次'
+ const flipped=s.slice();flipped[needed]^=1
+ $('result').innerHTML=blind?'已记录「'+options[pick]+'」，整轮收齐后对照。':
+  '<strong>实际 · '+options[actual]+'</strong><p>'+notes[actual]+'</p><small>'+
+  (covered?'本次看到了两条决定性线索。':'这次少看了一条关键线索，即使猜中也不能排除另一种结果。')+
+  ' 只换'+sites[needed]+'条件，其他不动，结果会变成「'+options[decide(flipped)]+'」。</small>'
+ if(final)report()
+ $('next').textContent=final?'再来一轮':'下一次观察 →'
+ $('next').hidden=false
+}
+function report(){
+ $('records').hidden=false
+ const right=log.filter(r=>r.pick===r.actual).length
+ const covered=log.filter(r=>r.covered).length
+ const unsure=log.filter(r=>r.pick===4).length
+ $('stats').textContent='正确 '+right+' / 8　看齐关键线索 '+covered+' / 8　看不清 '+unsure+' 次。'+
+  (covered<8?'先看眉侧，再选这次真正能用的一端。':'下一步换成无字画面，检查动作是否同样好读。')
+ $('rows').innerHTML=log.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r.seen.map(j=>sites[j]).join(' → ')+(r.covered?'':' *')+'</td><td>'+options[r.pick]+'</td><td>'+options[r.actual]+'</td></tr>').join('')
+ if(covered<8)$('stats').textContent+=' * 缺一条关键线索。'
+}
+$('next').onclick=()=>{if(done)log.length===8?begin():start()}
+begin()
+</script>
+</html>

@@ -279,3 +279,10 @@ textarea{font:inherit;font-size:14px;line-height:1.75;resize:vertical;width:100%
 .studyLink .ic{width:14px;height:14px}
 .studyLink:hover{color:var(--accent)}
 @media(max-width:700px){.studies{display:grid;grid-template-columns:1fr 1fr;gap:12px}.studies span{margin:0}.studyLink{font-size:13px}}
+@media(max-width:520px){
+ #groups{width:100%;gap:2px}
+ #groups button{justify-content:center;flex:auto;padding-inline:4px;gap:4px;font-size:13px}
+}
+@media(max-width:340px){
+ #groups{display:grid;grid-template-columns:1fr 1fr}
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "r1-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "researchRole": "research_tech",
+    "version": "第一期",
+    "title": "狰的快跑能直接套用 V10 骨架吗",
+    "summary": "狰快跑时，原样套到实机骨架上，后腿最远差 24.72 毫米。下一步比较两种回收轨迹，再筛选多视角建模、自动蒙皮与动作检索工具。",
+    "ask": "对照两种回收路径时，脚印、膝部弯曲和步序里，哪一处最值得先看？",
+    "cover": "work/v10/review/tested/clay-beast.png",
+    "links": [
+      {
+        "label": "看骨架对照",
+        "path": "outputs/Shanhai-Research-I.html#technology"
+      },
+      {
+        "label": "七段动作衔接实测",
+        "path": "outputs/Shanhai-Research-I.html#lab"
+      },
+      {
+        "label": "开源与素材",
+        "path": "outputs/Shanhai-Research-I.html#sources"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "r1-game",
+    "role": "lead",
+    "slot": "research_game",
+    "researchRole": "research_game",
+    "version": "第一期",
+    "title": "狰的藏食石 · 你先看哪里",
+    "summary": "狰想取回石下的食物。选观察位置，看角和石板，再预判下一步。可用八轮盲测找出哪些线索最可靠。",
+    "ask": "哪条线索改变了你的判断？哪一次揭晓后仍觉得猜不出来？",
+    "cover": "work/v10/review/tested/stone.png",
+    "links": [
+      {
+        "label": "读观察设计",
+        "path": "outputs/Shanhai-Research-I.html#game"
+      },
+      {
+        "label": "试做八轮观测",
+        "path": "outputs/Shanhai-Observation.html"
+      },
+      {
+        "label": "七段动作衔接实测",
+        "path": "outputs/Shanhai-Research-I.html#lab"
+      },
+      {
+        "label": "开源与素材",
+        "path": "outputs/Shanhai-Research-I.html#sources"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "r1-motion",
+    "role": "lead",
+    "slot": "research_motion",
+    "researchRole": "research_motion",
+    "version": "第一期",
+    "title": "右掌落地以后，狰的胸口还要走多远？",
+    "summary": "量七段动作首尾的落差，再从侧面和俯视对照拍地接上挑。四只脚印重合时，鼻尖和中尾仍可能突然跳动。",
+    "ask": "两段动作相接时，哪一处最打断你对狰重心和去向的判断？",
+    "cover": "work/v10/review/tested/side.png",
+    "links": [
+      {
+        "label": "读动作分析",
+        "path": "outputs/Shanhai-Research-I.html#motion"
+      },
+      {
+        "label": "七段动作衔接实测",
+        "path": "outputs/Shanhai-Research-I.html#lab"
+      },
+      {
+        "label": "开源与素材",
+        "path": "outputs/Shanhai-Research-I.html#sources"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 动作研究手记 01</title>
+<style>
+:root{--ink:#192e2d;--night:#102724;--pine:#1b413a;--text:#f1eee2;--copper:#f3bd79;--line:#d8d8c9;--paper:#f7f5ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.78 system-ui,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;text-wrap:balance;font-weight:650;line-height:1.4}
+h1{font-size:clamp(27px,3.25vw,50px);letter-spacing:.02em}h2{font-size:clamp(22px,2vw,30px)}a{color:#21675b;text-decoration-thickness:1px;text-underline-offset:.23em}a:hover{color:#a74e2c}
+button,select{color:inherit;font:inherit;cursor:pointer;background:transparent;border:1px solid #4f6861;border-radius:5px;padding:5px 13px;font-size:14px}button:hover,select:hover{border-color:var(--copper)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d7883e;outline-offset:3px}
+header{background:var(--night);color:var(--text);border-bottom:1px solid #44615a}header>div,.wrap{width:min(94%,1380px);margin:auto}
+header>div,.brand,nav,.buttons,.top,.controls,.row{display:flex;align-items:center;gap:12px}
+header>div{justify-content:space-between;padding:0 1%}.brand{white-space:nowrap;font-family:"Songti SC",serif;font-size:21px;font-weight:600;letter-spacing:.14em}.stamp{font:12px/1.2 serif;background:#9b4a32;color:white;letter-spacing:.15em;padding:5px 4px 5px 6px;border-radius:2px}
+nav{overflow-x:auto;gap:clamp(14px,2vw,36px)}nav a{font-size:15px;text-decoration:none;display:block;white-space:nowrap;padding:20px 0 16px;color:#bfd0c8;border-bottom:3px solid transparent}nav a[aria-current],nav a:hover{color:var(--copper);border-color:var(--copper)}
+.dark{background:var(--night);color:var(--text);padding:29px 0 32px}.top{justify-content:space-between;align-items:end;flex-wrap:wrap;margin-bottom:22px}.kicker{font:600 12px/1.6 system-ui;color:#975435;letter-spacing:.14em;margin-bottom:8px}.dark .kicker{color:var(--copper)}
+.dark p{color:#acbfb6;font-size:15px;margin-top:6px}.buttons{gap:7px;flex-wrap:wrap}button[aria-pressed=true],.gold{background:var(--copper);color:var(--night);border-color:var(--copper);font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{background:radial-gradient(ellipse at 49% 70%,#24483f,#173531);border:1px solid #3b5851;border-radius:10px;overflow:hidden}
+figcaption,.readout{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:7px;font-size:15px}figcaption{border-bottom:1px solid #36544c}figcaption b{color:var(--copper);font:600 15px ui-monospace,monospace;margin-right:6px}
+figcaption small{color:#b3cfbe}svg{display:block;width:100%;height:auto}.readout{background:#0c211d66;color:#bcd1c8;font-size:14px}.readout strong,#moment{font-variant-numeric:tabular-nums;color:#fae1b9}
+.controls,.row{flex-wrap:wrap;justify-content:space-between}.controls{margin-top:18px}.controls label{font-size:14px;color:#bcd1c8}
+input[type=range]{width:100%;margin:20px 0 2px;accent-color:var(--copper);cursor:ew-resize}.ruler{position:relative;height:23px;font-size:12px;color:#afc6bb}.ruler span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ruler span:first-child{left:0;transform:none}.ruler span:last-child{right:0;transform:none}option{color:#162d27;background:#fff}.buttons select{font-size:14px}
+article{width:min(92%,1040px);margin:auto;padding:38px 0 66px}article h2{margin:40px 0 16px;padding-top:22px;border-top:1px solid var(--line)}article h3{font-size:20px;margin:25px 0 10px}article p,li{margin:12px 0;overflow-wrap:anywhere}article li{margin:7px 0}article ol,article ul{padding-left:1.45em}article strong{color:#133e35}article code{font-size:90%;border-radius:3px;background:#e8eade;padding:2px 4px;overflow-wrap:anywhere;white-space:pre-wrap}article pre{background:#e8eade;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin:20px 0;padding:1px 20px;border-left:3px solid #b97855;background:#eeeade}
+.scroll{overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.68;text-align:left}td,th{border:1px solid var(--line);padding:10px 13px;vertical-align:top;min-width:110px;overflow-wrap:anywhere}th{background:#e6e9de;color:#204940}td:first-child{font-weight:550}tbody tr:nth-child(even),tr:nth-child(2n+3){background:#f1f1e9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:5px 0 26px}.stats>div{padding-left:16px;border-left:2px solid #bf8050}.stats span,.stats small{display:block;color:#526862;font-size:14px}.stats b{font:600 clamp(20px,2.5vw,32px)/1.5 ui-serif,serif;white-space:nowrap}
+.matrix td,.matrix th{min-width:70px;text-align:center;white-space:nowrap;padding:7px}.matrix td{font-variant-numeric:tabular-nums;font-weight:500}.matrix .far{background:#e8c8ab}.matrix .near{background:#e3ede4}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:23px 4%;font-size:14px}
+iframe{display:block;width:100%;border:0;min-height:1080px}section[hidden]{display:none}#play{min-width:92px}.aside{font-size:14px;color:#50645a}
+@media(max-width:910px){header>div{display:block;padding-top:10px}nav a{padding:10px 0}.top{align-items:start}.controls{gap:10px}.wrap{width:94%}.dark{padding-top:19px}iframe{min-height:1350px}}
+@media(max-width:680px){.pair{grid-template-columns:1fr;gap:7px}figcaption,.readout{font-size:13px;padding:6px 10px}.dark p{font-size:13px}.buttons{gap:6px}button,select{font-size:13px;padding:5px 8px}article{padding:24px 0}.stats{grid-template-columns:1fr;gap:12px}.stats>div{display:flex;align-items:center;column-gap:13px;flex-wrap:wrap}.stats small{width:100%}nav{gap:19px}.row{gap:3px}.top{margin-bottom:12px}figure svg{max-height:180px}.controls{margin-top:10px}.ruler{font-size:10px}iframe{min-height:1750px}}
+</style></head>
+<body>
+<header><div><div class="brand"><span class="stamp">山海<br>行记</span>研究手记</div><nav aria-label="研究栏目"><a href="#lab">衔接试验</a><a href="#team">研究章程</a><a href="#technology">技术研究</a><a href="#game">游戏设计</a><a href="#motion">专业动作</a><a href="#observe">观察推演</a><a href="#sources">素材库</a></nav></div></header>
+<main>
+<section id="lab">
+<div class="dark"><div class="wrap">
+<div class="top"><div><div class="kicker">第一期　 /　狰　·　动作接续试验</div>
+<h1>拍地之后，狰怎么抬头？</h1><p>四只脚印完全重合。把视线移到鼻尖和中尾，比较同样长的一段时间里，身体怎样接上下一个动作。</p></div>
+<div class="buttons"><button data-camera="0" aria-pressed="true">侧面</button><button data-camera="1">斜前</button><button data-camera="3">俯视</button><button id="bones" aria-pressed="false">只看骨架</button></div></div>
+<div class="pair">
+<figure><figcaption><span><b>A</b> 保持末姿，再切换</span><small id="labelA"></small></figcaption><svg id="svgA" viewBox="0 -10 960 442" role="img" aria-label="保持末姿后硬切的狰"></svg><div class="readout">相邻采样中鼻尖移动最远 <strong id="peakA"></strong></div></figure>
+<figure><figcaption><span><b>B</b> 四掌留地，胸颈接续</span><small id="labelB"></small></figcaption><svg id="svgB" viewBox="0 -10 960 442" role="img" aria-label="四掌留地的过渡方案"></svg><div class="readout">相邻采样中鼻尖移动最远 <strong id="peakB"></strong></div></figure>
+</div>
+<input type="range" min="-450" max="1108" value="150" id="seek" aria-label="试验时间，毫秒"><div class="ruler"><span>右掌下落</span><span id="out">胸口最低</span><span id="enter">转入上挑</span><span>抬头</span></div>
+<div class="controls"><div class="buttons"><button class="gold" id="play">播放对照</button><button id="before">切前一帧</button><button id="after">切换时刻</button><span id="moment"></span></div>
+<div class="buttons"><label for="span">接续用时</label><select id="span"><option value="160">0.16 秒</option><option value="240" selected>0.24 秒</option><option value="320">0.32 秒</option></select>
+<label for="speed">速度</label><select id="speed"><option value="1">原速</option><option value=".5">半速</option><option value=".25" selected>四分之一速</option></select></div></div>
+<p>卷三三维示意骨架 · 数字按每秒 60 次取样，只统计接续区间。此处把两段动作假设为相邻，用来找断点，未改动试玩。</p>
+</div></div>
+<article><div class="stats"><div><span>四掌最大位置差</span><b>0 厘米</b><small>两张待接姿势，逐掌对照</small></div><div><span>胸口位置差</span><b>27.9 厘米</b><small>足底重合仍不足以直接切换</small></div><div><span>中尾尖位置差</span><b>55.7 厘米</b><small>尾巴还有自己的运动方向</small></div></div>
+<p><strong>先看两个按钮。</strong> 交替点“切前一帧”和“切换时刻”。左边的鼻子突然挪了一截，右边已提前接近第二个姿势。再切俯视，注意中尾是否仍像被扯了一下。数字变小只说明分摊了位移，无法决定哪种节奏更像活物。</p><h2>把一段动作留下的身体状态交给下一段</h2><p>卷三里，狰拍地到 72% 时右掌已停，胸沉到最低。上挑到 18% 时它也在低头。把第二张当下一张很诱人，偏偏胸口和鼻尖不在同一处。A 把第一张保持一会儿，随后直接切到第二张。B 在同样长的时间内让髋、胸、颌、头部俯仰和左右肩差逐步接上，用原四肢求解器锁住地面四个掌印。尾链分节接续，每节恢复原长。两版前后各用同一段原动作，时长相等。</p><p>数据来自<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/book/poses.js" rel="noopener noreferrer" target="_blank">卷三基础姿势</a>与<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/book/signature.js" rel="noopener noreferrer" target="_blank">角尾曲线</a>。试验沿用米和秒。姿势接头按同一原点、同一朝向计算，不允许现场移动整只兽来抵消误差。每段接续取 1,001 处，检查骨长、掌印和尾尖高度。每秒 30、60、120 次的录像式取样以转入上挑的时刻为锚点，向前取到刚好覆盖接续段，最早一对可能含不足一帧的拍地尾段。</p><div class="scroll"><table><tr><th>接续时间</th><th>A 鼻尖最大帧间距离</th><th>B 鼻尖最大帧间距离</th><th>B 全部 86 个点中最大的帧间距离</th></tr><tr><td>0.16 秒</td><td>44.15 厘米</td><td>6.84 厘米</td><td>17.88 厘米</td></tr><tr><td>0.24 秒</td><td>44.15 厘米</td><td>4.58 厘米</td><td>18.34 厘米</td></tr><tr><td>0.32 秒</td><td>44.15 厘米</td><td>3.44 厘米</td><td>18.44 厘米</td></tr></table></div><p>表中每秒 60 次。<strong>接得更慢也有代价。</strong> 鼻尖移动变小，中尾梢的单帧峰值仍高，且最早那一对取样受到原拍地尾速影响。先改中尾进入过渡的时刻和弧度，别把整头兽都放慢。B 仍是几何实验，未求解肌肉受力、地面摩擦、关节极限、尾巴相撞或蒙皮体积。A 是刻意构造的对照，原动作台没有播放过这次硬切。</p><h2>如果等到所有动作都做完呢？</h2><p>从行的末帧切至列的首帧。以下矩阵显示对齐根节点后，86 个同名点中最大的三维位置差，单位厘米。包括躯干 6 点、四肢 16 点、五尾 55 点、角 9 点。0 仅代表位置在当前精度下相等。根节点的速度、朝向变化和各点运动方向仍须另查。</p><div class="scroll"><table class="matrix"><tr><th>末　/　首</th><th>四拍走</th><th>奔跑</th><th>挥掌</th><th>撕咬</th><th>拍地</th><th>上挑</th><th>蛇探</th></tr><tr><th>四拍走</th><td class="near">0</td><td class="far">110.8</td><td class="far">70.2</td><td class="far">70.2</td><td class="far">70.2</td><td class="far">70.2</td><td class="far">70.2</td></tr><tr><th>奔跑</th><td class="far">110.8</td><td class="near">0</td><td class="far">107.2</td><td class="far">107.2</td><td class="far">107.2</td><td class="far">107.2</td><td class="far">107.2</td></tr><tr><th>挥掌</th><td class="far">70.2</td><td class="far">107.2</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td></tr><tr><th>撕咬</th><td class="far">70.2</td><td class="far">107.2</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td></tr><tr><th>拍地</th><td class="far">70.2</td><td class="far">107.2</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td></tr><tr><th>上挑</th><td class="far">70.2</td><td class="far">107.2</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td></tr><tr><th>蛇探</th><td class="far">70.2</td><td class="far">107.2</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td><td class="near">0</td></tr></table></div><p>这里暴露出另一个问题。五种原地动作全都回到同一站姿，所以能轻易得到一片零。按这个办法排动作，每次低头都得先站直。走路接原地动作反而能暴露脚印差，跑步接原地动作还丢掉每秒 9 米的根位移速度。这是本稿的 5.4 米除以 0.60 秒。先排一段从跑到收步、选掌、低肩，再接石松或卡住的连续镜头。只有真的需要观察时，才专门回站。</p><h2>研究依据与复验</h2><p><a href="https://media.gdcvault.com/gdc2016/Presentations/Clavet_Simon_MotionMatching.pdf" rel="noopener noreferrer" target="_blank">Ubisoft 在 GDC 的公开讲稿</a>把姿势、目标轨迹和事件放在一起找动作。<a href="https://cdn.gearsofwar.com/thecoalition/publications/GDC%202018%20-%20Inertialization%20-%20High%20Performance%20Animation%20Transitions%20in%20Gears%20of%20War.pdf" rel="noopener noreferrer" target="_blank">The Coalition 的接续研究</a>讨论如何考虑原姿势差和速度。本次只在一个四掌不动的特例里，用两端的姿势和单侧速度作三次埃尔米特插值。没有执行动作匹配或完整惯性化算法。时长是本项目的比较参数。</p><p>在仓库根目录运行 <code>node research/continuity/check.cjs</code>，与<a href="https://github.com/pwzlyx/shanhai/blob/main/research/continuity/results.json" rel="noopener noreferrer" target="_blank">留存结果</a>对照。点位或时长发生变化时先检查差异，再用 <code>--write</code> 更新。下一次试验请将原速 A、B 与完整回站版打乱顺序，先问“狰接下来要朝哪里用力”，再问“哪一段看出断点”。如果猜测更差或感觉像漂浮，保留失败帧，退回姿势设计。</p>
+</article></section>
+<section id="observe" hidden><iframe title="狰的藏食石，八次观察推演" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;狰的藏食石 · 山海行观测手记&lt;/title&gt;
+&lt;style&gt;
+:root {color-scheme: light; --ink:#172f2f; --clay:#973e27; --line:#c5c6b8; --paper:#f5f1e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.65 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1000px;padding:24px clamp(16px,4vw,44px) 48px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px;font-weight:700;letter-spacing:.1em}
+small,footer{font-size:13px;color:#506663}
+h1,h2,strong{font-family:&quot;Songti SC&quot;,&quot;Noto Serif CJK SC&quot;,serif}
+h1{margin:.4em 0 .12em;font-size:clamp(27px,4.5vw,43px);letter-spacing:.04em}
+h2{margin:18px 0 10px;font-size:20px}
+p{margin:5px 0 12px}
+.scene{background:#163636;color:#f5f1e6;display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:center;padding:12px 24px}
+.scene p{margin:6px 0}
+.scene b{font-size:14px;color:#f3ce89}
+svg{display:block;width:100%;max-height:161px}
+button{cursor:pointer;font:inherit;border:1px solid var(--line);text-align:left;background:rgba(255,255,255,.43);border-radius:4px;color:var(--ink);padding:12px 14px}
+button:enabled:hover,button:focus-visible{border-color:var(--clay);box-shadow:inset 0 0 0 1px var(--clay)}
+button:disabled{cursor:default;background:transparent;color:#61706a}
+button.seen:disabled{background:#e5e9dd;color:var(--ink);border-color:#84998a}
+button.good:disabled{color:white;background:var(--ink)}
+button.wrong:disabled{border-color:var(--clay);color:var(--clay)}
+button strong{display:block;font-size:19px}
+button span{display:block;font-size:14px;margin-top:5px}
+.views,.choices{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.choices{grid-template-columns:repeat(5,1fr)}
+.choices button{text-align:center;padding:10px 4px}
+.primary{background:var(--clay);color:white;border:0;text-align:center;font-weight:600}
+#result{margin:14px 0;border-left:3px solid var(--clay);padding-left:14px}
+#result p{margin:4px 0}
+#records{margin:16px 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:6px 3px;border-bottom:1px solid var(--line)}
+details{padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:16px;padding:12px 0}
+label{cursor:pointer}
+input{accent-color:var(--clay)}
+@media(max-width:670px){.scene{grid-template-columns:1fr;padding:14px;gap:0}.scene svg{max-height:122px}.views{grid-template-columns:1fr}.choices{grid-template-columns:1fr 1fr}.views button{display:grid;align-items:center;grid-template-columns:6.6em 1fr;padding:8px}.views span{margin:0}.views strong{font-size:16px}main{padding-top:14px}h2{font-size:18px}}
+&lt;/style&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;span&gt;山海行　·　观测手记&lt;/span&gt;&lt;small&gt;策划研究　/　纸面推演 01&lt;/small&gt;&lt;/header&gt;
+&lt;h1&gt;狰的藏食石&lt;/h1&gt;
+&lt;p&gt;狰低眉，准备取回藏在板石下的食物。你有两次观察机会，来得及看清哪两处？它会自己行动，你只能预判。&lt;/p&gt;
+&lt;div class=&quot;scene&quot;&gt;
+&lt;svg role=&quot;img&quot; aria-label=&quot;板石侧面结构图，左边近端有浅窝，中央垫着石棱，右边为远端。此图不显示当题条件。&quot; viewBox=&quot;0 0 380 160&quot;&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;#7fae9f&quot; stroke-width=&quot;1.8&quot;&gt;
+&lt;path d=&quot;M0 119L50 110L120 117L171 97L198 80L224 104L257 105L306 110L380 103M9 129L102 128M255 120L371 119M301 130L359 130&quot;/&gt;
+&lt;path d=&quot;M25 66L56 56Q82 75 105 56L302 51L356 64L355 77L329 83L186 78L71 88L26 83Z&quot; fill=&quot;#557568&quot; stroke=&quot;#f0cc8a&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;path d=&quot;M78 33V57M318 32V54M193 95V126&quot; stroke=&quot;#ead8b5&quot; stroke-dasharray=&quot;3 3&quot;/&gt;
+&lt;/g&gt;
+&lt;g fill=&quot;#f4e2bd&quot; font-size=&quot;14&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;79&quot; y=&quot;24&quot;&gt;近端 · 掌窝&lt;/text&gt;&lt;text x=&quot;319&quot; y=&quot;24&quot;&gt;远端 · 岩缝&lt;/text&gt;&lt;text x=&quot;193&quot; y=&quot;146&quot;&gt;支点&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+&lt;div&gt;&lt;b&gt;洄水滩　/　板石侧剖示意&lt;/b&gt;&lt;p&gt;角够长时，狰先试远端。角短时，它改用近端的掌窝。两端围着石棱转，缝里的碎砾和窝里的沙都会改变下一步。&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h2 id=&quot;turn&quot;&gt;&lt;/h2&gt;&lt;small id=&quot;cost&quot; aria-live=&quot;polite&quot;&gt;&lt;/small&gt;&lt;/div&gt;
+&lt;section class=&quot;views&quot; id=&quot;views&quot; aria-label=&quot;选择两处观察点&quot;&gt;&lt;/section&gt;
+&lt;h2&gt;它下一步会做什么？&lt;/h2&gt;
+&lt;section class=&quot;choices&quot; id=&quot;choices&quot; aria-label=&quot;预判动作&quot;&gt;&lt;/section&gt;
+&lt;div id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;small id=&quot;score&quot;&gt;&lt;/small&gt;&lt;button class=&quot;primary&quot; id=&quot;next&quot; hidden&gt;下一次观察 →&lt;/button&gt;&lt;/div&gt;
+&lt;section id=&quot;records&quot; hidden&gt;&lt;h2&gt;观测记录&lt;/h2&gt;&lt;p id=&quot;stats&quot;&gt;&lt;/p&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;次&lt;/th&gt;&lt;th&gt;观察顺序&lt;/th&gt;&lt;th&gt;预判&lt;/th&gt;&lt;th&gt;实际&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;blind&quot;&gt; 盲测，八次结束后统一揭晓&lt;/label&gt;&lt;span&gt;单人离线 · 刷新清空记录&lt;/span&gt;&lt;/footer&gt;
+&lt;details&gt;&lt;summary&gt;试验说明&lt;/summary&gt;&lt;p&gt;每次是独立的情境。板石、掌窝、藏食来自原型设定，短角改掌和受阻卸力来自卷三。碎砾卡缝、积沙占窝及分支优先级是本次试验假设。图示不按比例，也不显示答案。每轮打乱八种组合，观察顺序不改变狰的行为。&lt;/p&gt;&lt;p&gt;用它检验你能否根据条件预测下一步。文字会比实机更直接。即使八次全对，也还需另做无字、原速、正常镜距的动画盲测。&lt;/p&gt;&lt;/details&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;
+const $=id=&gt;document.getElementById(id)
+const sites=[&#x27;眉侧&#x27;,&#x27;远端&#x27;,&#x27;近端&#x27;]
+const evidence=[[&#x27;角端有旧茬，够不到石唇。&#x27;,&#x27;角弧完整，末端能探入石唇。&#x27;],[&#x27;碎砾抵住石唇，水线没有晃动。&#x27;,&#x27;石缝有余隙，水线一涨一退。&#x27;],[&#x27;细沙填满浅窝，旧趾印被盖住。&#x27;,&#x27;浅窝见底，留着清楚的旧趾印。&#x27;]]
+const options=[&#x27;托起远端&#x27;,&#x27;卸力后退&#x27;,&#x27;按下近端&#x27;,&#x27;拨开积沙&#x27;,&#x27;看不清&#x27;]
+const notes=[&#x27;角弧兜住石唇，缝里有余量。狰缓慢托起石板，再垫入一掌。&#x27;,&#x27;角弧够到石唇，碎砾却顶住板石。狰先松胸，再沿原路退回。&#x27;,&#x27;短角够不着，狰转到近端。前掌压入浅窝，另一头翘起。&#x27;,&#x27;短角够不着，掌窝也被沙填住。它先拨沙，还没有压下板石。&#x27;]
+function decide([long,free,clear]){return long?(free?0:1):(clear?2:3)}
+function states(){return Array.from({length:8},(_,i)=&gt;[i&gt;&gt;2,i&gt;&gt;1&amp;1,i&amp;1])}
+function shuffle(a){for(let i=a.length-1;i&gt;0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let deck,log,seen,done
+function button(label,click){const b=document.createElement(&#x27;button&#x27;);b.textContent=label;b.onclick=click;return b}
+function begin(){deck=shuffle(states());log=[];$(&#x27;records&#x27;).hidden=true;$(&#x27;blind&#x27;).disabled=false;start()}
+function start(){
+ seen=[];done=false
+ $(&#x27;next&#x27;).hidden=true;$(&#x27;result&#x27;).textContent=&#x27;&#x27;
+ $(&#x27;turn&#x27;).textContent=&#x27;第 &#x27;+(log.length+1)+&#x27; / 8 次　选择观察点&#x27;
+ $(&#x27;views&#x27;).innerHTML=&#x27;&#x27;;$(&#x27;choices&#x27;).innerHTML=&#x27;&#x27;
+ sites.forEach((name,i)=&gt;{
+   const b=button(&#x27;&#x27;,()=&gt;observe(i))
+   b.innerHTML=&#x27;&lt;strong&gt;0&#x27;+(i+1)+&#x27;　&#x27;+name+&#x27;&lt;/strong&gt;&lt;span&gt;&#x27;+[&#x27;辨认角的轮廓&#x27;,&#x27;观察石唇的缝隙&#x27;,&#x27;查看掌窝的底面&#x27;][i]+&#x27;&lt;/span&gt;&#x27;
+   $(&#x27;views&#x27;).appendChild(b)
+ })
+ options.forEach((name,i)=&gt;$(&#x27;choices&#x27;).appendChild(button(name,()=&gt;answer(i))))
+ refresh()
+}
+function observe(i){
+ if(done||seen.length===2||seen.includes(i))return
+ $(&#x27;blind&#x27;).disabled=true;seen.push(i);refresh()
+}
+function refresh(){
+ const current=deck[log.length]
+ Array.from($(&#x27;views&#x27;).children).forEach((b,i)=&gt;{
+  const used=seen.includes(i)
+  b.disabled=used||seen.length&gt;=2
+  if(used){b.className=&#x27;seen&#x27;;b.querySelector(&#x27;span&#x27;).textContent=evidence[i][current[i]]}
+ })
+ for(const b of Array.from($(&#x27;choices&#x27;).children))b.disabled=seen.length!==2
+ $(&#x27;cost&#x27;).textContent=seen.length===2?&#x27;两处已看完，请预判&#x27;:&#x27;还可观察 &#x27;+(2-seen.length)+&#x27; 处&#x27;
+ $(&#x27;score&#x27;).textContent=&#x27;已记录 &#x27;+log.length+&#x27; 次&#x27;
+}
+function answer(pick){
+ if(done||seen.length!==2)return
+ done=true
+ const s=deck[log.length],actual=decide(s),needed=s[0]?1:2
+ const blind=$(&#x27;blind&#x27;).checked,covered=seen.includes(0)&amp;&amp;seen.includes(needed)
+ log.push({s,seen:[...seen],pick,actual,covered})
+ const final=log.length===deck.length
+ Array.from($(&#x27;choices&#x27;).children).forEach((b,i)=&gt;{
+   b.disabled=true
+   if(blind&amp;&amp;pick===i)b.className=&#x27;seen&#x27;
+   if(!blind)b.className=i===actual?&#x27;good&#x27;:i===pick?&#x27;wrong&#x27;:&#x27;&#x27;
+ })
+ $(&#x27;cost&#x27;).textContent=&#x27;本次观察结束&#x27;
+ $(&#x27;score&#x27;).textContent=&#x27;已记录 &#x27;+log.length+&#x27; 次&#x27;
+ const flipped=s.slice();flipped[needed]^=1
+ $(&#x27;result&#x27;).innerHTML=blind?&#x27;已记录「&#x27;+options[pick]+&#x27;」，整轮收齐后对照。&#x27;:
+  &#x27;&lt;strong&gt;实际 · &#x27;+options[actual]+&#x27;&lt;/strong&gt;&lt;p&gt;&#x27;+notes[actual]+&#x27;&lt;/p&gt;&lt;small&gt;&#x27;+
+  (covered?&#x27;本次看到了两条决定性线索。&#x27;:&#x27;这次少看了一条关键线索，即使猜中也不能排除另一种结果。&#x27;)+
+  &#x27; 只换&#x27;+sites[needed]+&#x27;条件，其他不动，结果会变成「&#x27;+options[decide(flipped)]+&#x27;」。&lt;/small&gt;&#x27;
+ if(final)report()
+ $(&#x27;next&#x27;).textContent=final?&#x27;再来一轮&#x27;:&#x27;下一次观察 →&#x27;
+ $(&#x27;next&#x27;).hidden=false
+}
+function report(){
+ $(&#x27;records&#x27;).hidden=false
+ const right=log.filter(r=&gt;r.pick===r.actual).length
+ const covered=log.filter(r=&gt;r.covered).length
+ const unsure=log.filter(r=&gt;r.pick===4).length
+ $(&#x27;stats&#x27;).textContent=&#x27;正确 &#x27;+right+&#x27; / 8　看齐关键线索 &#x27;+covered+&#x27; / 8　看不清 &#x27;+unsure+&#x27; 次。&#x27;+
+  (covered&lt;8?&#x27;先看眉侧，再选这次真正能用的一端。&#x27;:&#x27;下一步换成无字画面，检查动作是否同样好读。&#x27;)
+ $(&#x27;rows&#x27;).innerHTML=log.map((r,i)=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+(i+1)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+r.seen.map(j=&gt;sites[j]).join(&#x27; → &#x27;)+(r.covered?&#x27;&#x27;:&#x27; *&#x27;)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+options[r.pick]+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+options[r.actual]+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;)
+ if(covered&lt;8)$(&#x27;stats&#x27;).textContent+=&#x27; * 缺一条关键线索。&#x27;
+}
+$(&#x27;next&#x27;).onclick=()=&gt;{if(done)log.length===8?begin():start()}
+begin()
+&lt;/script&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section id="team" hidden><article><div class="kicker">研究手记　01　/　研究章程</div><h1>山海行研究组 · 动作从哪里来</h1><p><strong>第一期的结论</strong>　写下一招之前，先说明上一步留下了什么，这一步改变了什么。以狰揭石为例，决定下一拍的有角能否伸进石唇、右掌占在哪里、胸还在下沉还是已经抬起，以及石头有没有动。把动作名和特效拿掉，这些差别仍要看得见。</p><p><a href="#lab">打开离线研究手记</a> · <a href="#observe">做八次观察推演</a> · <a href="#sources">查看样例与许可</a></p><h2>固定岗位</h2><div class="scroll"><table><tr><th>岗位</th><th>每轮先问</th><th>首期交付</th><th>谁来采用</th></tr><tr><td>技术研究 research_tech</td><td>哪些技术环节真的复现了？模型、数据、算力和授权还差什么？</td><td><a href="#technology">从 AI 造型到骨架移植</a> · 狰后腿的可达性试验</td><td>角色、场景、动画和渲染研发</td></tr><tr><td>游戏设计研究 research_game</td><td>玩家能看见什么？换一个观察或站位，有哪些下一步会改变？</td><td><a href="#game">五代狩猎游戏与两个动作游戏的对照</a> · 八道观察题</td><td>玩法、异兽原型与猎场策划</td></tr><tr><td>专业动作设计研究 research_motion</td><td>上一拍如何影响下一拍？为什么要在这里卸力、换脚或停住？</td><td><a href="#motion">步序、支撑到角尾衔接</a> · 单通道试验</td><td>异兽动作设计与动画骨架</td></tr></table></div><p>三岗分别维护自己的资料、反例和实验。制作统筹负责把共同问题落成<a href="#lab">可比较的接续试验</a>，独立验收岗复跑。研究员提供可检验的判断，设计师决定表演，开发组制作原型，玩家评价留在工作台。研究结论不自动进入稳定版。</p><h2>三条容易走错的路</h2><ol><li><strong>有了 AI 模型就有了可演的角色。</strong> 同一姿势移到 V10 的骨长上，狰快跑后腿有时够不到。先固定脚印和体量，再查肩髋的活动余量。若灰模在正常距离读不清，贴图暂缓。</li><li><strong>动作狩猎只要去掉技能栏。</strong> <a href="https://news.capcomusa.com/lets/browse/monster-hunter-generations-introduces-4-hunting-styles" rel="noopener noreferrer" target="_blank">《Generations》开发方介绍</a>确有可积蓄的狩技。<a href="https://dengekionline.com/elem/000/001/707/1707613/" rel="noopener noreferrer" target="_blank">《世界》制作人员访谈</a>介绍生态、行为与动作怎样一起形成。我们选择先研究观察和动作条件。关键问题是玩家能否从现场线索作出有后果的判断。</li><li><strong>每段有起势、发力、收势就能接好。</strong> 手脚对齐仍可能让躯干跳变。每次都回到标准站姿又会抹掉上一步的惯性。<a href="https://cedec.cesa.or.jp/2025/timetable/detail/s67ad91775bcd8/" rel="noopener noreferrer" target="_blank">《荒野》公开的地形修正</a>与<a href="https://cedec.cesa.or.jp/2025/timetable/detail/s67ac5ed9d3a0f/" rel="noopener noreferrer" target="_blank">肌肉形变流程</a>各有专门技术，不能从这些讲座简介反推出完整的内部动作选择算法。</li></ol><h2>交给下一轮的连续镜头</h2><p>先拍一条无猎人、无特效、不断镜的“走近板石 → 右掌试压 → 低肩探角 → 卸力离开”。沿用同一机位和步序。石松时一掌留住石板，石卡时沿原方向退角，掌下落空时先找回支点。失败一拍必须改变下一步可以怎么走。把短角和积沙单独放在第二轮，避免第一次同时换身体和环境。</p><div class="scroll"><table><tr><th>交接时刻</th><th>策划要写的变化</th><th>动画要留的状态</th><th>工程复核</th></tr><tr><td>临近石边</td><td>哪边够得到，最后一步落在哪里</td><td>左右掌印、根速度、入射方向</td><td>先画落足位置，再测肩髋是否够得到</td></tr><tr><td>右掌初触</td><td>石面有没有变位</td><td>胸口仍向下，右肘保留屈曲余量</td><td>查初触后掌垫滑移、胸低点滞后和鼻尖轨迹</td></tr><tr><td>角受阻</td><td>卡住的入口依旧被堵</td><td>先卸力再退角，肩向后收，保留转身余地</td><td>禁止把角尖直接移出石唇，用俯视看路径</td></tr><tr><td>恢复移动</td><td>石板和沙是否保持改变后的状态</td><td>哪一掌能先离地，尾端还往哪儿走</td><td>原速盲看，逐帧找第一次异常。允许答“看不清”</td></tr></table></div><h2>研究怎样留下来</h2><p>每轮先读工作台待办，旧意见按原编号复验。每个研究问题维护一条可推翻的判断、一手来源及其版本、能解释什么、反例、项目对照、采用或搁置的理由、交给谁。开发者口述可以解释意图，公开说明能验证规则，开源代码要区分“读过”和“运行过”。闭源项目只记录公开材料，无法证实的实现归入猜想。营销视频的画面不能证明算力成本或生产流程。</p><p>新增资源登记作者、原地址、版本、许可、是否修改和实际用途。代码、预训练权重、动作数据、素材许可分开核对。可放入库的原件保留署名与校验值，受限或授权不明的只留出处。复核有冲突时保留失败样本和条件。新手记用独立期号与提交编号，旧评价仍指向原期。</p><p>重建手记用 <code>python3 -B research/notebook/build.py</code>。安装<a href="https://github.com/pwzlyx/shanhai/blob/main/work/lab3/CHECKS.md" rel="noopener noreferrer" target="_blank">原项目开发依赖</a>后，可以用 <code>node research/notebook/check.cjs</code> 验证章节切换、三档时间和观察页。复核依次运行 <code>node research/continuity/check.cjs</code>、<code>node research/game-design/check.cjs</code>、<code>node research/motion-design/audit.cjs</code>、<code>node research/technology/reach.mjs</code> 和 <code>python3 -B research/library/check.py</code>。技术试验使用 V10 源码所需的 Three.js，详见技术研究的环境说明。</p></article></section><section id="technology" hidden><article><div class="kicker">研究手记　01　/　技术研究</div><h1>技术研究 01 · 狰的步子能移到实机骨架上吗</h1><p>2026-12-15　技术研究岗 <code>research_tech</code>　｜　输入为卷三动作示意和 V10 骨架，实验在空场进行。未修改试玩，未下载模型权重。外部样例另存<a href="#sources">研究素材库</a>，未用于本次骨长实验。</p><p><strong>先给狰的后腿试做一圈 0.60 秒的快跑。</strong> 直接把动作稿里的髋和飞节都钉到 V10 上，两段后腿骨有时够不到。最远差 24.72 毫米。若把飞节强行拉回可达边界，膝会在局部完全伸直。下一件样品应比较两种回收路径，保留脚印、方向和步序，让动画岗有余量修正摆腿弧线。暂时不换整套骨架。</p><h2>一、实测 · 两套尺寸让同一动作产生不同后果</h2><p><a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/Zheng-Motion.md" rel="noopener noreferrer" target="_blank">狰的动作稿</a>指定了快跑领步侧、足印和先后次序。<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/book/poses.js" rel="noopener noreferrer" target="_blank">示意程序</a>画骨点。<a href="https://github.com/pwzlyx/shanhai/blob/main/work/v10/Shanhai-X-src/beast.js" rel="noopener noreferrer" target="_blank">实机模型</a>为四肢定义另一组骨长，<a href="https://github.com/pwzlyx/shanhai/blob/main/work/v10/Shanhai-X-src/quadruped.js" rel="noopener noreferrer" target="_blank">实机求解器</a>还会调肩髋、腕部偏移及弯曲下限。以下实验隔离两段骨长，刻意绕过实机的补偿逻辑，检验最简单的移植方案。</p><div class="scroll"><table><tr><th>单侧两段长骨</th><th>动作稿上段、下段</th><th>V10 上段、下段</th><th>两骨伸直时 V10 能多够到多少</th></tr><tr><td>肩到腕</td><td>950、930 毫米</td><td>1,006、910 毫米</td><td>+36 毫米</td></tr><tr><td>髋到飞节</td><td>1,020、1,015 毫米</td><td>986、873 毫米</td><td>−176 毫米</td></tr></table></div><p>设两段骨长为 a、b，记录同一姿势中肩到腕或髋到飞节的直线距离 d。两段刚性骨能连接两端的必要条件为 <code>|a−b| ≤ d ≤ a+b</code>。两端都在同一局部坐标系内，整体的前进距离不影响 d。用原样复制端点做对照，计算距离落在区间外的最短差值，并用重新投影的三维坐标校验。</p><ul><li>七段各取 1,001 个相位，含首尾，乘四肢共有 <strong>28,028 个肢体样本</strong>。走、挥掌、撕咬、拍地、独角上挑和五尾蛇探均未超距。这里只检验四肢，未检验角尖或五尾。</li><li>快跑两条后腿的 2,002 个样本中有 <strong>54 个超距</strong>。最远出现在右后腿 49.3% 处，约为起跑后 296 毫秒。该圈从左后足初触算起。所有超距均发生在离地段，按示意掌底高度不高于 0.001 毫米归入触地段。</li><li>176 毫米是两套尺寸的最大伸展差。多数姿势的膝仍弯曲，实际样本因而最多只缺 24.72 毫米。若全身等比缩小，原本够得着的前腿与既定足印也会被改掉。</li></ul><h3>补验 · 够得到以后还会不会突然绷直</h3><p>取右后腿，髋点固定，只改变髋至飞节的目标距离。A 将超距直接截在两骨伸直处。B 在距上限还差 40 毫米时平滑收短。令上限为 R，余量为 m，d 小于等于 R−m 时保持原样，超过后取 <code>R − m × exp(−(d−R+m)/m)</code>。40 毫米是一次试值。用余弦定理求膝弯曲角，伸直记 0°。峰值取相邻采样的角差绝对值除以时间间隔。</p><div class="scroll"><table><tr><th>采样频率</th><th>A 峰值角速度</th><th>B 峰值角速度</th><th>A 最大距离修正</th><th>B 最大距离修正</th></tr><tr><td>60 Hz</td><td>1,493.1°/秒</td><td>1,401.5°/秒</td><td>23.13 毫米</td><td>31.38 毫米</td></tr><tr><td>120 Hz</td><td>2,073.2°/秒</td><td>1,426.8°/秒</td><td>23.13 毫米</td><td>31.38 毫米</td></tr><tr><td>240 Hz</td><td>3,055.9°/秒</td><td>1,513.6°/秒</td><td>24.72 毫米</td><td>32.65 毫米</td></tr></table></div><p><strong>判断</strong>　A 在三档都伸直到 0°，越密的采样越容易捕捉到突变。B 在 240 Hz 保留 10.61° 弯曲，峰值约减半，代价是多修正 7.93 毫米。两组触地段的距离修正均为零。60 Hz 下峰值差距小得多，所以不能用一张结果表替玩家判断流畅与否。</p><p><strong>本实验没有证明实机跑姿有错。</strong> 两骨测试没有覆盖掌垫到飞节的第三段、侧向关节限位、身体碰撞、真实受力和皮肤形变。全脚运动仍待复核。实机已有最小弯曲保护，A 和 B 是两个独立的简化假设。下一轮应把现有求解器作为第三个对照。</p><p>从项目根目录执行下列命令。依赖沿用<a href="https://github.com/pwzlyx/shanhai/blob/main/work/lab3/CHECKS.md" rel="noopener noreferrer" target="_blank">开发实验说明</a>里的 Three.js 0.180.0。脚本只读本项目数据，不访问网络。</p><pre><code>node research/technology/reach.mjs
+</code></pre><p><a href="https://github.com/pwzlyx/shanhai/blob/main/research/technology/reach.mjs" rel="noopener noreferrer" target="_blank">复现脚本</a>逐项输出动作、前后肢、超距数、接地时超距数、最大误差及示例相位。若换了模型，先对照脚本首四行的实测骨长。</p><h2>二、外部证据 · 哪些工作可以交给 AI</h2><p>以公开的源码、模型目录、作者论文、厂商演讲和项目复测分别取证。厂商的演示能证明展示过某种结果，速度、画质和可移植性还要在项目环境验证。下列判断只针对列明的版本。</p><h3>从想象图到能弯曲的模型</h3><div class="scroll"><table><tr><th>证据</th><th>能支持的结论</th><th>山海行怎样验</th></tr><tr><td>Google DeepMind 的 <a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/" rel="noopener noreferrer" target="_blank">Genie 3 技术说明与局限</a></td><td>官方演示能在 720p、24 帧/秒下维持数分钟的交互场景。文中没有交付可复用的狰网格、骨架和动作曲线。</td><td>只把世界模型演示列入场景预演参考。验收实机时另查断网启动、相同输入重放和逐骨编辑。</td></tr><tr><td><a href="https://arxiv.org/abs/2404.07191" rel="noopener noreferrer" target="_blank">InstantMesh 论文</a>和<a href="https://github.com/TencentARC/InstantMesh" rel="noopener noreferrer" target="_blank">实现</a></td><td>单图先生成多个视角，再用稀疏视角重建网格。被遮挡的背侧来自模型推断。</td><td>先用原画定正、侧、背和俯视的角根、五尾根、肘尖与腕宽。生成结果须从未用于拟合的斜后角复查，数清五个分开的根部再进下一步。</td></tr><tr><td><a href="https://github.com/microsoft/TRELLIS.2" rel="noopener noreferrer" target="_blank">TRELLIS.2</a>与<a href="https://huggingface.co/microsoft/TRELLIS.2-4B" rel="noopener noreferrer" target="_blank">权重说明</a></td><td>支持图生网格、给已有形体生成 PBR 表面、导出 GLB。原仓库测试环境为 Linux，要求 NVIDIA 显存至少 24 GB。</td><td>如果有合适算力，先试给现有灰模做表面，保持拓扑不动。当前 Mac 没有验证这套 CUDA 路径。离线游戏不加载生成模型。</td></tr><tr><td><a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1" rel="noopener noreferrer" target="_blank">Hunyuan3D 2.1</a>和<a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">发布条款第 1、5 条</a></td><td>发布方把形体与 PBR 纹理分阶段，称单独需 10 GB、21 GB 显存。README 列出 macOS，列明的测试环境却是 PyTorch 2.5.1+cu124。条款对地域和输出使用有限制。</td><td>借鉴分阶段对照。没有本机复现和公开分发核对前，不往公开仓库放其权重或输出。</td></tr><tr><td><a href="https://docs.blender.org/manual/en/dev/modeling/meshes/retopology.html" rel="noopener noreferrer" target="_blank">Blender 自动重建拓扑的限制</a>与<a href="https://docs.blender.org/manual/en/latest/render/cycles/baking.html?highlight=bake" rel="noopener noreferrer" target="_blank">高模向低模烘焙</a></td><td>自动重建产生的边流未必适合运动。切线空间法线可把高模表面细节交给会变形的低模。</td><td>眉骨、肩峰、掌缘及尾根间隙进几何。肘内多留压缩环，肘外留拉伸面。灰模先摆站定、抬掌、跨步三个极姿，再烘毛沟与角质细纹。</td></tr><tr><td><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html" rel="noopener noreferrer" target="_blank">Three.js 标准材质</a>及<a href="https://github.com/pwzlyx/shanhai/blob/main/work/lab3/README.md" rel="noopener noreferrer" target="_blank">项目实测</a></td><td>基色按 sRGB，法线、粗糙度与金属度按非颜色数据。标准材质读取粗糙度绿通道、金属度蓝通道。V9 与 V10 主体初始网格对照仍相同。</td><td>固定曝光和主光，只旋转反射环境，检查油亮处是否跟光变化。若暗纹凝在基色上，先去掉烘入的高光。关掉贴图后仍看不清腕肘就退回几何。</td></tr></table></div><p>此前的 <a href="https://github.com/pwzlyx/shanhai/blob/main/work/v10/Shanhai-X-src/Shanhai-Model-Standard.md" rel="noopener noreferrer" target="_blank">SALTLINE 源码复查记录</a>把手臂连续曲面、蒙皮权重与模型采样密度分开核对。这轮只沿用项目已有记录。没有独立复现其生成过程，也没有用作品署名推断自动化比例。</p><h3>从骨架到连续动作</h3><ol><li><strong>自动绑定先交候选。</strong> <a href="https://github.com/VAST-AI-Research/UniRig" rel="noopener noreferrer" target="_blank">UniRig 实现</a>分别预测关节树和逐顶点权重。<a href="https://huggingface.co/VAST-AI/UniRig" rel="noopener noreferrer" target="_blank">模型卡</a>对蒙皮的发布状态有前后冲突，但实际文件目录已有<a href="https://huggingface.co/VAST-AI/UniRig/tree/main/skeleton" rel="noopener noreferrer" target="_blank">骨架</a>与<a href="https://huggingface.co/VAST-AI/UniRig/tree/main/skin" rel="noopener noreferrer" target="_blank">蒙皮</a>的 Articulation-XL 文件。不能由此推断已拿到论文中所有训练版本。试用时检查独角是否随颅骨、五尾根能否分离、右掌抬起时左掌会不会被牵动。任何一项失败都保留原绑定。</li><li><strong>动作重定向先保留约束。</strong> <a href="https://graphics.cs.wisc.edu/Papers/1998/Gle98/" rel="noopener noreferrer" target="_blank">Gleicher 的动作重定向研究</a>把身体比例变化后的空间约束纳入求解。<a href="https://theorangeduck.com/page/simple-two-joint" rel="noopener noreferrer" target="_blank">两关节逆运动学推导</a>说明几何解法。狰先保留接地时段、世界足印和领步侧，再调髋和飞节。上面的 40 毫米试值来自本项目假设。</li><li><strong>先建立可搜的运动样本。</strong> <a href="https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road" rel="noopener noreferrer" target="_blank">育碧在 GDC 的技术分享</a>介绍按当前姿态、未来计划从长段动捕里找接续帧，必要时加人工标签。<a href="https://theorangeduck.com/media/uploads/other_stuff/Learned_Motion_Matching.pdf#page=7" rel="noopener noreferrer" target="_blank">Holden 等人《Learned Motion Matching》第 5 节</a>的犬类实验使用四掌位置与速度、未来轨迹和步态。可借鉴检索特征，论文没有提供狰的制动和转身样本。</li><li><strong>生成候选动作要分骨架。</strong> <a href="https://research.nvidia.com/labs/sil/projects/kimodo/" rel="noopener noreferrer" target="_blank">NVIDIA Kimodo</a>可用姿势及手脚约束控制人体运动生成。<a href="https://github.com/nv-tlabs/kimodo" rel="noopener noreferrer" target="_blank">公开型号表</a>列出 SOMA、G1、SMPL-X 等骨架。可给猎人的起跑和减速提案。没有证据证明这些权重能直接驱动狰的独角、五尾和四掌。</li></ol><p><strong>一次接续该如何做</strong>　试验“走到沙脊尽头，缩步，停下，抬右前掌”。以身体朝向为局部坐标，记录四掌位置、速度、支撑集合、胸髋朝向、根运动与下一步轨迹。先筛掉会突然丢失承重掌的候选，再比较脚掌和轨迹的误差，最后才混合相邻姿势并锁定世界足印。找不到右掌可离地且胸口已移向左侧的样本时，补一段换重动作。卷三七段示意尚未覆盖完整起停转弯，现阶段直接测量和补样本比训练检索网络更容易定位错误。</p><p><strong>复用范围</strong>　夔的单蹄、蛊雕的足翼、长右的攀援都能共享接触记录、误差计算和逐帧回放。各自的关节树、支点种类和允许的腾空顺序须单独设计。不要给单蹄角色补三条虚拟腿来满足四足检索器。</p><h2>三、可借鉴的素材与开源项目</h2><p>清单保存原始入口与用途。代码、权重、训练数据、第三方依赖和输出分别判断。本次未将外部二进制文件放入游戏。引入时记录具体版本、作者、许可副本、修改和署名位置。</p><div class="scroll"><table><tr><th>优先级</th><th>原始资源与许可</th><th>具体用途和边界</th></tr><tr><td>先试</td><td>Poly Haven <a href="https://polyhaven.com/a/rock_face_03" rel="noopener noreferrer" target="_blank">Rock Face 03</a>、<a href="https://polyhaven.com/a/forest_slope" rel="noopener noreferrer" target="_blank">Forest Slope</a> · <a href="https://polyhaven.com/license" rel="noopener noreferrer" target="_blank">素材 CC0</a></td><td>岩壁材质与环境光基准。使用下载的原始资产，网站预览图和页面内容另有条款。两项分开对照，避免同时换灯和贴图。</td></tr><tr><td>先试</td><td>Khronos <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/Fox/README.md" rel="noopener noreferrer" target="_blank">Fox 样本及分项署名</a> · 网格 CC0，动画与转换 CC BY 4.0</td><td>用 Survey、Walk、Run 测同骨架三段循环。保留 PixelMannen、tomkranis、AsoboStudio 和 scurest 的原始说明。仅作导入基准，不改成狰。</td></tr><tr><td>先试</td><td><a href="https://github.com/KhronosGroup/glTF-Validator" rel="noopener noreferrer" target="_blank">glTF Validator</a> · Apache-2.0　<a href="https://github.com/mrdoob/three.js/blob/dev/LICENSE" rel="noopener noreferrer" target="_blank">Three.js</a> · MIT</td><td>前者在制作期查文件结构，后者已有项目依赖。结构正确后还要看蒙皮与脚印。</td></tr><tr><td>先试</td><td>Daniel Holden 的 <a href="https://github.com/orangeduck/Motion-Matching" rel="noopener noreferrer" target="_blank">Motion-Matching 示例</a>与<a href="https://github.com/orangeduck/Motion-Matching/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">代码许可</a> · MIT</td><td>用自有动作实现最近邻基线。保留示例算法与配套数据的来源区别，不整包搬入。</td></tr><tr><td>对照</td><td><a href="https://github.com/wjakob/instant-meshes" rel="noopener noreferrer" target="_blank">Instant Meshes</a> · <a href="https://github.com/wjakob/instant-meshes/blob/master/LICENSE.txt" rel="noopener noreferrer" target="_blank">三条款 BSD</a></td><td>用已有高模试做肩部布线初稿，复查肘内折叠。与单图生成项目 InstantMesh 是两个独立工具。</td></tr><tr><td>对照</td><td><a href="https://github.com/TencentARC/InstantMesh/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">InstantMesh 代码</a>与<a href="https://huggingface.co/TencentARC/InstantMesh" rel="noopener noreferrer" target="_blank">模型卡</a>均标 Apache-2.0</td><td>多视角实验另查 Zero123++ 等外部组件。主仓库的许可不自动覆盖整个流程。</td></tr><tr><td>有条件</td><td><a href="https://github.com/microsoft/TRELLIS.2#%EF%B8%8F-license" rel="noopener noreferrer" target="_blank">TRELLIS.2 主代码与模型</a> · MIT　<a href="https://github.com/VAST-AI-Research/UniRig/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">UniRig 代码</a>与<a href="https://huggingface.co/VAST-AI/UniRig" rel="noopener noreferrer" target="_blank">权重卡</a> · MIT</td><td>前者依赖的 nvdiffrast、nvdiffrec 另有条款。后者模型卡指定 CUDA 环境，训练素材须另核。均留在制作端研究。</td></tr><tr><td>有条件</td><td><a href="https://github.com/Tencent-RoboticsX/lifelike-agility-and-play#motion-capture-data" rel="noopener noreferrer" target="_blank">腾讯 RoboticsX 的犬类动捕</a> · <a href="https://github.com/Tencent-RoboticsX/lifelike-agility-and-play/blob/master/LICENSE.txt" rel="noopener noreferrer" target="_blank">主项目 MIT，第三方例外</a></td><td>原始数据来自一只拉布拉多，包含走跑跳。用来研究步序和摆动节奏，单独核实 BVH 文件的再分发范围后才考虑引入。</td></tr><tr><td>有条件</td><td><a href="https://github.com/nv-tlabs/kimodo/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Kimodo 代码</a> · Apache-2.0　<a href="https://huggingface.co/nvidia/Kimodo-SOMA-SEED-v1" rel="noopener noreferrer" target="_blank">SOMA-SEED-v1 权重</a> · <a href="https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/" rel="noopener noreferrer" target="_blank">NVIDIA Open Model</a></td><td>人体候选生成。<a href="https://huggingface.co/datasets/bones-studio/seed/blob/main/LICENSE.md" rel="noopener noreferrer" target="_blank">BONES-SEED 原始动捕</a>单列资格与再分发限制。不要把训练库当作随游戏附带的素材包。</td></tr><tr><td>只读</td><td><a href="https://github.com/ubisoft/ubisoft-laforge-animation-dataset" rel="noopener noreferrer" target="_blank">育碧 LAFAN1</a> · <a href="https://github.com/ubisoft/ubisoft-laforge-animation-dataset/blob/master/license.txt" rel="noopener noreferrer" target="_blank">CC BY-NC-ND 4.0</a>　<a href="https://github.com/CAMERA-Bath/RGBD-Dog" rel="noopener noreferrer" target="_blank">巴斯大学 RGBD-Dog</a> · 学术申请</td><td>前者参考动作补间评测方法，后者参考犬类采集方案。本轮不引入或公开改编数据。</td></tr></table></div><h2>四、交给开发组的一次验证</h2><ul><li><strong>动画与骨架</strong>　以现有控制器、硬截和柔化三组作同尺寸对照。先保持起始足印和领步侧一致，输出右后膝角度、掌垫离地高度及落地后的水平漂移。将飞节回收多出的 7.93 毫米连同原速回放交给动作岗。若膝改善却出现擦地或落脚漂移，退回重调摆腿曲线。</li><li><strong>模型与材质</strong>　保留<a href="https://github.com/pwzlyx/shanhai/blob/main/outputs/Shanhai-Zheng-Lab.html" rel="noopener noreferrer" target="_blank">前肢灰模 A/B</a>，分别用站定、抬掌、跨步检查肩肘折痕。通过后再单换粗糙度、法线或毛流。每次只换一项，保留同机位原帧。</li><li><strong>导入与渲染</strong>　若接收外部 GLB，先检查单位、朝向、绑定姿态、父子关系与每顶点权重，再按 <a href="https://threejs.org/docs/pages/GLTFLoader.html" rel="noopener noreferrer" target="_blank">GLTFLoader</a> 从内嵌 ArrayBuffer 解析。项目锁定的 <a href="https://github.com/mrdoob/three.js/blob/r180/examples/jsm/utils/SkeletonUtils.js" rel="noopener noreferrer" target="_blank">SkeletonUtils</a>可映射骨名和转移片段，足印修正另做。单文件版须在断网下检查外部贴图和解码器依赖。现有程序生成角色继续用原管线。</li><li><strong>镜头与验收</strong>　固定正常游戏镜距、平地和斜后视角。先按原速盲看能否读出换重，再细查 49.3% 附近，记录不同采样率下的异常、同机帧耗与失败片段。没有真人评审之前，不把角速度下降换算为画面质量评级。</li></ul></article></section><section id="game" hidden><article><div class="kicker">研究手记　01　/　游戏设计</div><h1>山海行 · 读迹、站位和动作接续</h1><p><strong>游戏设计研究岗 · research_game · 第一轮 · 2026-12-15</strong></p><p><a href="#observe">打开「狰的藏食石」离线推演</a>　·　<a href="https://github.com/pwzlyx/shanhai/blob/main/research/game-design/check.cjs" rel="noopener noreferrer" target="_blank">复核脚本</a>　·　<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/Zheng-Identity.md" rel="noopener noreferrer" target="_blank">卷三狰的角与尾</a>　·　<a href="#lab">七段动作的接续检查</a></p><p>一头狰低下眉，想取回石板下的食物。老猎人会先看角还剩多长，再决定盯住哪一端。<strong>同一处起势能否引出两种结果，同一个观察位置又会漏掉什么？</strong> 这比给上挑取一个响亮的招名更值得先做。</p><p>本岗负责玩家能观察到什么、怎样作决定、选择留下什么后果。动作岗负责把这些差异演出来，技术岗负责量出它们。以下区分公开证据、我们的设计取舍和未验证的假设。现阶段只有观测与单人空场，不接人兽交互，也不改 V10。</p><h2>先试一次，检验看哪里有没有意义</h2><p><a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol2/Zheng-Origin.md" rel="noopener noreferrer" target="_blank">取食原型</a>写到洄水滩只有一块会动的板石，近端有掌窝，中央有一道硬岩棱。狰按近端，让远端翘起，将食物藏进去。<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/Zheng-Identity.md" rel="noopener noreferrer" target="_blank">卷三</a>改从取食写起，揭石时用角，角被卡住先卸力，断角后改用掌。把这两页接在一起，就有了同一块石头的两种用法。</p><p><strong>本次新增的假设</strong>是碎砾能从远端卡住角弧，积沙会让掌窝失去着力点。碎砾只妨碍角伸入的通道，不会卡死整块石板。每次重置为独立情境，狰始终低眉，四足站稳。它无法看见观察者。观察者只能在低眉结束前检查三处中的两处，不能命令狰做动作。</p><div class="scroll"><table><tr><th>身体和现场条件</th><th>看得见的选择依据</th><th>狰做什么</th><th>留给下一拍的条件</th></tr><tr><td>完整角，远端通畅</td><td>角弧能探入，石唇有余隙</td><td>前送，缓托，垫掌</td><td>石板翘起，一掌占用。需等托稳再探鼻</td></tr><tr><td>完整角，远端被卡</td><td>角弧够长，碎砾抵住入口</td><td>胸卸力，沿进入方向退回</td><td>石板仍合，先让角退出。低头未退净时不横转</td></tr><tr><td>短角，掌窝露底</td><td>角端有旧茬，浅窝露出趾印</td><td>不继续前送，换到近端压掌</td><td>石板另一端翘起。鼻子仍在近端，需重新站位</td></tr><tr><td>短角，掌窝积沙</td><td>角短，浅窝的旧印被盖住</td><td>先拨沙，停在第一次露出窝底处</td><td>沙移走，石板仍合。下一轮可以压掌</td></tr></table></div><p>后两行有意保留不同结局。拨沙后重试应该变得容易。如果下一次仍然无条件重复拨沙，就查现场状态有没有写回。<strong>当前网页只推演到第一次结果</strong>，表格最后一列是下一次灰模要验证的持续状态。短角改掌来自卷三，短角必到近端、完整角一定先试远端是为了构造可被推翻的规则。若盲看时辨不出哪端开口，先保留一种取食路线。</p><h3>这项实验已经确定了什么</h3><p>用三个二值条件构成八种等可能情境。选择看眉侧、远端或近端中的两处。以单次独立抽题、决策者已知规则为前提，枚举得到以下信息上限。</p><div class="scroll"><table><tr><th>看法</th><th>八种情况中最多答对</th><th>为什么</th></tr><tr><td>只看石板两端</td><td>4</td><td>角的状态完全未知，两条路径各占一半</td></tr><tr><td>固定看角和远端，或固定看角和近端</td><td>6</td><td>有一半的题看错端，这一半只能二选一</td></tr><tr><td>先看角，完整看远端，短角看近端</td><td>8</td><td>每次都能确定哪种结果发生</td></tr></table></div><p>这些数字由规则决定。<strong>没有真人成绩，也不能据此证明画面可读。</strong> 题目按八种组合无放回洗牌，记住整组题型可能帮助排除答案。上表仅计算不利用前题记忆的单题策略。网页延迟揭晓模式仍有文字线索，只能测规则理解。复核时从项目根目录运行 <code>node research/game-design/check.cjs</code>。脚本直接读取网页的决策函数，检查八个答案、24 次单条件翻转和信息上限。安装了项目原有的 <code>@mixmark-io/domino</code> 后，加 <code>--ui</code> 可复跑两轮页面操作。两种检查均已通过，无新增运行依赖。</p><p><strong>一次反证。</strong> 完整角且远端被卡时，换掉掌窝的沙，结果应该仍是退回。只把卡住的碎砾移开，结果应变为托起。若两种变化都会触发不同演出，先检查分支是否被无关场景变量牵动。若两种都毫无影响，说明石板只是布景。</p><h2>动作狩猎里，玩家究竟在学什么</h2><p><a href="https://dengekionline.com/elem/000/001/707/1707613/" rel="noopener noreferrer" target="_blank">《世界》主创访谈中，搔鸟闯入大蚁塚地下的段落</a>值得反复读。开发者解释，手中有石块会让搔鸟更大胆，恰好选择经过地下的路线才让这场偶遇发生。藤冈要把玩家进步描述成一次偶然见到、下一次主动利用的过程。冨永也谈到，饱饿等状态会改变行动，有规律仍能有变化。</p><p><strong>项目推论。</strong> 一段好学的动作有稳定的身体限制，遇上它的时机却可以变化。藏食石实验把起势和取食意图固定，先验证限制。搬到猎场后，若狰已经吃饱，来到板石旁也可能只嗅闻或压实石面。不要把八道题的确定答案写成所有场合必演一次的剧本。</p><p>把原型拆成三个时间尺度，每一层都要有可带到下一次的结果。三层不需要同步开发。</p><div class="scroll"><table><tr><th>尺度</th><th>玩家要学会的判断</th><th>本轮可单独验证</th><th>失败信号</th></tr><tr><td>一次动作</td><td>现在还能改什么，做下去会停在哪里</td><td>空场重放同一输入，变更入场速度、松开时机、镜头方向</td><td>抽掉数值差异后，所有入口、退出和落点都一样</td></tr><tr><td>一次追踪</td><td>应看哪里，哪些证据能缩小下一步的可能性</td><td>先用掌窝、回水尾痕、喉部动作找观察位置，再预测行为</td><td>永远守在同一机位，或只等提示图标，效果最好</td></tr><tr><td>两次出发之间</td><td>上次带回的知识怎样改变这次准备</td><td>先只保留观测记录，换风向、积沙和机位再试</td><td>每次获得的只是进度，上一轮经验对下一轮无用</td></tr></table></div><p>《世界》的任务、采集与装备生产形成长期推进，证据见下表。<a href="https://news.capcomusa.com/2022/01/12/welcome-to-monster-hunter-rise-now-available-on-steam/" rel="noopener noreferrer" target="_blank">《崛起》训练场和工匠</a>还把安全练习和局外升级分开。山海行当前只试“学会判断”这一路收益。装备成长、奖励经济、伤害判定留到基本动作成立之后。</p><h3>从技能表改成下一步可做的事</h3><p>先写“正在做什么、身在何处、刚才改变了什么”，再写输入或环境变化。<strong>行动承诺</strong>指选择当下动作后暂时放弃了哪些其他选择。限定转身、保留原先速度、短暂占用一只前掌和失去一个观察方向都可以产生代价。多等几秒通常无法表达这些差异。</p><ul><li><a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol2/Zheng-Moves.md" rel="noopener noreferrer" target="_blank">卷二归档</a>的“五尾震”以整个圆盘表达结果。把五尾换成一片宽大的背鳍，这个判据仍然可用。它不能检验五条尾巴为何要各走一路。保留旧表复现旧版，暂停沿用这种开题方法。</li><li>卷三“五尾蛇探”把选择交给身体。中尾已直，必须先重新折弯才能再弹。两根内尾粘泥时只能看到一次短探。新提案是从同一个头部朝向开始，只改变内尾是否受阻，要求观察者在中尾回收前预判后续有没有第二、第三拍。不要把答案写在技能名上。</li><li>角色空场同理。让同一个输入从静止和行进进入，在脚落定前后各试一次改向。标出最后一次允许改向的位置、允许恢复移动的位置、无输入时的终姿。若镜头转动可以无条件改变已经落稳的脚印，移动选择就失去了代价。具体时机按各自骨架和输入回放测定，不能从商业游戏宣传片倒算。</li><li>也要保留反例。单一出口的动作可以成立，例如被卡住时先退回。可选择性放在此前是否探查、是否换位或此后如何接续。要求每段动作都分叉，会把设计带回堆数量的老路。</li></ul><h2>逐代核对公开材料</h2><p>下列链接直达各自证据。厂商演示说明公开玩法，访谈说明团队意图，补丁说明特定版本的行为。三者都不能证明引擎内部采用了某种状态机、精确帧数或 AI 结构。</p><div class="scroll"><table><tr><th>出处与版本</th><th>材料直接支持什么</th><th>对本项目的取舍</th></tr><tr><td><a href="https://news.capcomusa.com/lets/browse/mh4u-monster-spotlight-lagombi" rel="noopener noreferrer" target="_blank">卡普空 · 4G 海外版的白兔兽</a>及<a href="https://news.capcomusa.com/dubindoh/blog/2014/07/11/mh4u-monster-spotlight-kecha-wacha-the-strange-ape-fox" rel="noopener noreferrer" target="_blank">奇猿狐</a></td><td>滑行遇坡坎会短暂离地，长臂允许沿藤网下方移动。两例依赖具体地形</td><td>先改变支点再看动作是否变化。长右遇到空枝要改变悬点，不能只改速度</td></tr><tr><td><a href="https://news.capcomusa.com/lets/browse/monster-hunter-generations-introduces-4-hunting-styles" rel="noopener noreferrer" target="_blank">卡普空 · X 海外版 Generations 四种狩猎风格</a></td><td>同一作既有依赖接触或时机的派生，也有积攒后点按发动的狩技</td><td>“怪猎从来没有技能”是错误前提。本阶段先验证没有额外槽位时选择是否仍成立</td></tr><tr><td><a href="https://news.capcomusa.com/lets/browse/15-tips-on-playing-the-monster-hunter-world-beta" rel="noopener noreferrer" target="_blank">卡普空 · 世界 PS4 测试版说明，第 9、11、12 项及开篇</a></td><td>导虫指示足迹和可用环境线索，进食后大凶豺龙腹部变化有玩法意义。开篇另外介绍正式版任务和素材循环</td><td>导航能帮助找到目标，仍应留给人判断它刚做过什么。测试版不代表所有线上版本</td></tr><tr><td><a href="https://dengekionline.com/elem/000/001/707/1707613/" rel="noopener noreferrer" target="_blank">电击 PlayStation · 世界主创访谈</a></td><td>德田优也谈先让原型在地形上行走，再加入树和水看反应。远藤皓贵解释持石的搔鸟会改变行为，路径偶遇还能引发意料之外的表现</td><td>一头兽、一块板石、一种限制就能开始验证。优先让状态改变选择，暂不模拟整套生态</td></tr><tr><td><a href="https://news.capcomusa.com/lets/browse/monster-hunter-world-version-6-00-ps4-6-0-0-0-xbox-one-patch-notes" rel="noopener noreferrer" target="_blank">卡普空 · 世界 PS4 6.00 与 Xbox One 6.0.0.0 更新记录</a></td><td>特定转向动作是否附带前移，受方向和输入先后影响。官方区分了预期行为与缺陷</td><td>复现要记录入场状态、方向和输入时机。此条只说明一个特例</td></tr><tr><td><a href="https://news.capcomusa.com/2021/02/05/monster-hunter-rise-interview-with-producer-ryozo-tsujimoto/" rel="noopener noreferrer" target="_blank">卡普空 · 崛起制作人访谈</a></td><td>辻本良三强调移动本身的乐趣，翔虫扩展已有选择，入门不必马上掌握全部用法</td><td>先看平地停转能否让人主动再试。此处没有声称翔虫在所有场合都可省略</td></tr><tr><td><a href="https://blog.playstation.com/2024/06/13/monster-hunter-wilds-interview-how-capcom-is-evolving-its-apex-franchise/" rel="noopener noreferrer" target="_blank">PlayStation · 荒野 2024 主创访谈</a>与<a href="https://news.xbox.com/en-us/2025/02/28/monster-hunter-wilds-tips-from-developers/" rel="noopener noreferrer" target="_blank">Xbox Wire · 2025 首发开发组问答</a></td><td>开发者区分伤口形成、集中模式下的高亮与视角控制。首发时仍强调距离和对线。鹭鹰龙有助寻路，骑乘也有行动限制</td><td>“集中模式等同自动命中”证据不足。镜头辅助和身体转向分别测。不能把《世界》的寻迹强度当作全系列不变量</td></tr><tr><td><a href="https://blog.playstation.com/2021/11/08/rebuilding-the-awe-inspiring-machines-of-horizon-forbidden-west/" rel="noopener noreferrer" target="_blank">Guerrilla · 西之绝境机器设计</a></td><td>Blake Politeski 等先区分生态职责。机器挖掘时的灰尘改变观察条件，不同行为还有声音差异</td><td>洄水滩的回声会误导方向，喉部与下颌可作交叉证据。先测静音，再测声音是否补充信息</td></tr><tr><td><a href="https://blog.playstation.com/?p=207183" rel="noopener noreferrer" target="_blank">Santa Monica Studio · 战神 2018 女武神设计复盘</a></td><td>战斗设计师 Denny Yeh 描述怎样用不同动作检验不同判断，部分难题保留多种答案及不同代价</td><td>每段动作明确要观察者分辨的差异。这里借教学方法，暂不设计应对招式</td></tr></table></div><p><a href="https://gdcvault.com/play/1024981/-Monster-Hunter-World-Postmortem" rel="noopener noreferrer" target="_blank">《世界》GDC 2018 复盘</a>公开摘要确认主题是从概念到原型迭代。未用摘要推断团队做过哪些内部试验。具体树、水、地形的例子来自上表日文访谈。</p><h2>下一轮给设计、研发和验收的试验</h2><p><strong>先做最小的一对。</strong> 同一只完整角的狰、同一块板石、同一侧机位、同一段低眉。A 远端通畅，B 增加一颗能卡住角弧的碎砾。保留后足位置和相机高度。A 石唇先松，才有托举和垫掌。B 石唇不动，胸卸力，角沿原路退出。记录角与石的相对位置、板石倾角、掌是否占用以及何时能重新换步。不要用屏幕震动、描边、提示音或招名替代状态。</p><ol><li><strong>判断线索。</strong> 先教一次如何看石唇。用不同碎砾外形和机位另录样本，随机顺序，无字、静音、原速，在石板大幅移动之前截断。让观察者回答“会托起、会退回、看不清”，并指出依据。再播完，允许修改解释，保留第一答。</li><li><strong>做反证。</strong> 用同样的机位和起势遮住石唇，另设只改无关背景的样本。若遮住关键位置后依然全能答对，要检查剪辑长度、重播顺序、其他姿态是否泄漏。若换背景就答错，先查构图和明暗。若看清卡住却无法预测退出方向，回到受力和动作接续。</li><li><strong>核对玩法。</strong> 再加短角与掌窝两组，把选机位的权利交给观察者。比较固定机位与先看角再选端两种策略。记录首答、看不清次数、看错哪一端、是否能解释上次错误和换场后的表现。若先看角的策略在新场景没有带来稳定改善，暂缓增加更多条件。单人试玩只记线索，不宣称人群结论。</li><li><strong>交回岗位。</strong> 原型岗确认藏食动机与石板两端的空间关系。场景岗交可切换的石缝。动作岗交托起和受阻两条结尾。镜头岗保留侧面与反向机位。玩法岗只读环境条件和观察输入。验收岗附一条误读录像或记录尚未出现误读。玩家反馈由工作台原卡追踪。</li></ol><p>复盘记录建议保留这些列。样片编号、实际条件、观察顺序、首答、信心及依据、看到结局后的解释、下次打算看哪里。记录与私人反馈保留在本机。</p><h2>值得借鉴的公开项目与素材</h2><div class="scroll"><table><tr><th>入口</th><th>适合借哪一部分</th><th>本轮取舍</th></tr><tr><td><a href="https://github.com/statelyai/xstate" rel="noopener noreferrer" target="_blank">XState 仓库</a>与<a href="https://stately.ai/docs/xstate/v5/graph" rel="noopener noreferrer" target="_blank">v5 路径遍历文档</a></td><td>最短路径查状态能否到达，简单路径查不同来路，带连续变量时必须限制遍历</td><td>仓库标注 MIT。本轮四个结果直接穷举。未来出现重复拨沙、反复退回等循环再考虑引入</td></tr><tr><td><a href="https://github.com/Mugen87/yuka" rel="noopener noreferrer" target="_blank">Yuka 仓库与示例</a>及<a href="https://github.com/Mugen87/yuka/blob/master/LICENSE" rel="noopener noreferrer" target="_blank">许可证</a></td><td>将视野、短期记忆和导航拆开。可用于以后验证“看不见石缝时还记得什么”</td><td>源码 MIT。本轮无导航需求，不增加库，不搬示例素材</td></tr><tr><td><a href="https://github.com/pwzlyx/shanhai/blob/main/outputs/Shanhai-Design-III.html#horn" rel="noopener noreferrer" target="_blank">卷三动作台</a>与<a href="https://github.com/pwzlyx/shanhai/blob/main/outputs/Shanhai-Shore-Lab.html" rel="noopener noreferrer" target="_blank">岸线观测</a></td><td>现有独角轮廓和侧面视角可帮助排观察机位</td><td>两份都是内部参考，均未表现本次完整的揭石失败分支</td></tr></table></div><p>商业作品只取公开演示、访谈和可核实的规则，未提取模型、贴图、动作或商业代码。研究岗下轮先复看失败样本和版本差异，再决定是否扩大到其他异兽。每条新提案都要能说清楚，改变哪个条件会让它失效。</p></article></section><section id="motion" hidden><article><div class="kicker">研究手记　01　/　专业动作</div><h1>狰的右掌落地以后，为什么还要让胸口继续走？</h1><p>《山海行》专业动作设计研究 · 第 01 期 · 2026-12-15</p><p>固定岗位 <code>research_motion</code>　研究与试验由本岗负责。异兽动作设计岗定表演，动画岗做连续样片，验收岗独立复测。</p><p><strong>建议下轮先交一段不断镜的“走近石边、探掌、借低肩揭石、松开再走”。</strong> 把石头从松动换成卡住，狰的脚印、胸口走向和下一步都应有理由改变。若只剩停顿更久、名字换了，身体仍演了同一件事。现阶段空场排练，无猎人、伤害和命中判定。</p><p><a href="https://github.com/pwzlyx/shanhai/blob/main/outputs/Shanhai-Design-III.html#slam" rel="noopener noreferrer" target="_blank">看原稿的拍地</a> · <a href="https://github.com/pwzlyx/shanhai/blob/main/outputs/Shanhai-Design-III.html#horn" rel="noopener noreferrer" target="_blank">看独角</a> · <a href="https://github.com/pwzlyx/shanhai/blob/main/outputs/Shanhai-Design-III.html#lash" rel="noopener noreferrer" target="_blank">看五尾</a> · <a href="https://github.com/pwzlyx/shanhai/blob/main/research/motion-design/audit.cjs" rel="noopener noreferrer" target="_blank">复验脚本</a></p><h2>1　先找出两段动作接不上的地方</h2><p>卷三已经写清了掌落、胸沉的先后，也写了断角、卡石的分支。缺口在段与段之间。以下把<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/book/poses.js" rel="noopener noreferrer" target="_blank">基础姿势</a>和<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/book/signature.js" rel="noopener noreferrer" target="_blank">独角与尾链</a>的指定时刻并排量距，假设同朝向、原点不变、没有过渡。<strong>这是剪接风险试验。原动作台分段播放，不能据此称实机已发生跳帧。</strong></p><div class="scroll"><table><tr><th>假设硬切位置</th><th>四掌最大差</th><th>胸</th><th>髋</th><th>鼻尖</th><th>中尾梢</th></tr><tr><td>横挥 18% → 拍地 20%</td><td>0</td><td>7.0</td><td>0</td><td>13.4</td><td>1.2</td></tr><tr><td>拍地 72% → 上挑 18%</td><td>0</td><td>27.9</td><td>19.4</td><td>44.2</td><td>55.7</td></tr><tr><td>拍地 72% → 上挑 36%</td><td>0</td><td>41.5</td><td>35.3</td><td>119.4</td><td>56.1</td></tr><tr><td>拍地 100% → 上挑 0%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div><p>均为三维直线距离，单位厘米。最后一行是对照。回到标准站姿能让位置吻合，但观众会不会觉得它起立一次又重新低头？要看原速对照。</p><p><strong>另一处连脚都放不下。</strong> 四拍走 50% 与拍地 0% 都有四掌贴地，但两前掌间距分别为 140.6 和 108.0 厘米。无论怎样移动和旋转整只兽，两掌中至少一掌离目标位置不小于 16.3 厘米。因为两掌移动距离之和至少要补足 32.6 厘米的间距差。可用两种办法，保留错位脚印并重排上身，或用短步重新落脚。先试第一种，若肩腕够不到或身体要失去支撑，换第二种。直接拉根节点会拖走支撑脚。</p><h2>2　把接续画出来</h2><p><strong>研究假设。</strong> 狰会在前掌已经压低时，顺势把独角送到石唇下。下表供动画师试排，连续动作尚待制作。百分比沿用<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/Zheng-Motion.md" rel="noopener noreferrer" target="_blank">基础稿</a>与<a href="https://github.com/pwzlyx/shanhai/blob/main/design/vol3/Zheng-Identity.md" rel="noopener noreferrer" target="_blank">独角稿</a>各自的局部时钟。左右按兽自身，沿前进方向为正 Z。先在地上画一条石唇线，只用它作空间参照。</p><div class="scroll"><table><tr><th>观察事件</th><th>哪些位置留下，哪些继续走</th><th>下一步从哪里长出来</th></tr><tr><td>走近，右后足刚落</td><td>取四拍走 50%，左前、左后和右前仍贴地。保留错开的四个脚印和前行速度，缩短下一次摆步，胸移向左前掌</td><td>右后落稳、左前接胸，再让右前松跟。若制动余量不够，多走一步，重排石唇位置</td></tr><tr><td>右掌离地</td><td>左前与双后足留下，右肘先折、腕收向胸下。此时保留同一个承重姿势供两条路径共用</td><td>低枝横挡时肩胛外送，掌从右外向左内越过胸线。石沿在下时肘留在胸前，掌底朝下，落点靠近石沿。分支从掌路和视线就要可见</td></tr><tr><td>探掌落地</td><td>采用拍地 58% 初触、72% 胸最低的节奏。原试画差 0.154 秒。右掌停止下落后，胸和肩继续下沉，左腕仍在接重</td><td>若右掌悬空，胸仍偏左，右掌就近重找支点。此时不准接原定的低头揭石</td></tr><tr><td>低肩过渡</td><td>右掌试压成功，四足固定。保留拍地末段的胸前移、髋和尾尖速度。两肘逐渐匀压，右肩回平，鼻向内下方收，骨盆后坐。胸保持低位，向前过渡</td><td>补画一张颏部让路、角背刚进入石唇下的侧姿和一张前掌分重的正姿。由这两姿重做上挑入口，禁止把上挑 18% 直接贴上来</td></tr><tr><td>后足送胸</td><td>后腿伸、肩胛前滑、胸口由前送转上提，颈随胸走。角与头骨刚性相连。侧面查角弧，正面查两肩，斜后查五尾余摆</td><td>石松则沿石缘继续托起，重心先交给左前与双后，再让右掌探进。石卡则角先停，肘再让，胸退回，沿原路解开。短角够不到便放松右肩重探</td></tr><tr><td>解开再走</td><td>确认角离开石唇，收颈复看。右掌放稳，胸交回两前掌，髋略移向左后，右后先松跟。尾根跟随新髋向，中段和尖端沿旧弧再走一点</td><td>可接右后起步。若右掌仍悬着，就先补印。禁止按固定秒数把四足和尾尖一起重置</td></tr></table></div><p><strong>建议每段交五项可画出来的信息。</strong> 画出入口脚印和速度方向，画一个决定去处的器官轨迹，写明何时能换支点，给出出口还在运动的部位，最后换一个条件画失败的出口。前摇、命中和后摇可以事后标注，无法替动画师决定这些路径。</p><p><strong>如何判断重量。</strong> 慢停时在俯视图画掌垫接触面，用胸廓和骨盆的移动粗估重量去向。运动中同时画速度方向和下一个可落脚点。跑动、补步和腾空不套用“重心投影始终必须在脚内”的静态规则。现有骨点没有分段质量、接触力和地面摩擦，胸髋中点只能作排练标记，脚贴地也不能证明已经接住重量。</p><h2>3　检验两个容易误判的细节</h2><h3>独角抬起时，关键姿势对了，动作仍可能断气</h3><p>原稿想在上挑 54% 从前送转为抬胸。示意代码对每段用三次缓入缓出，胸高在每个节点的导数都归零。<strong>转向不要求所有方向一起停。</strong> 横向速度可先减小，胸仍往上走。若设定这里被石唇卡住，停顿就有了理由。</p><p>只对胸高做一次对照。保持全段 1.40 秒、36% / 54% / 70% 三张姿势的高度和两端零速度不变。B 用三次 Hermite 插值，中点切线取前后两段斜率的调和平均。脚本核对了节点高度与 1,000 个区间的单调性。</p><div class="scroll"><table><tr><th>54% 附近的测法</th><th>原稿 A 竖直速度</th><th>试排 B 竖直速度</th></tr><tr><td>曲线瞬时值</td><td>0</td><td>1.631</td></tr><tr><td>前后各一帧，30 帧/秒</td><td>0.745</td><td>1.950</td></tr><tr><td>前后各一帧，60 帧/秒</td><td>0.392</td><td>1.802</td></tr><tr><td>前后各一帧，120 帧/秒</td><td>0.201</td><td>1.719</td></tr></table></div><p>单位米/秒。原稿瞬时值可由缓入缓出公式求得，脚本的微小差分约为 0.0003。不同采样窗给出的平均值不同。B 仅证明保留关键姿势也能改变速度，尚未把胸高改动传给肩、颈和足端，不能据此选定成片。下一次先拍同样的松石，比较 A 与 B 是否出现多余的一顿。另拍卡石作有意停顿的对照。</p><p><strong>角背有待核对。</strong> 上挑 36% 时，示意角中心线上向前最远的是第 8 个索引，即末端。原稿要角背先兜住石唇。投影最前的点不一定是最先接触斜面的点。请用带厚度的角截面与石唇剖面量最小间隙，标第一接触和退出方向。若实测先碰鼻或角尖，调整收颏角度与石唇高度，勿给额角单独加一根会弯的骨头。</p><h3>五尾展直那一刻，尾尖未必最快</h3><p>按卷三 1.90 秒采样 1,001 个姿势。用中尾根梢直距除以十段折线总长，另测白梢世界速度。两项分开看。</p><div class="scroll"><table><tr><th>相位</th><th>中尾伸直程度</th><th>白梢秒速</th><th>白梢距起点</th></tr><tr><td>10%</td><td>99.66%</td><td>7.61 米</td><td>0.825 米</td></tr><tr><td>22%</td><td>56.14%</td><td>约 0 米</td><td>1.776 米</td></tr><tr><td>29.4%</td><td>72.99%</td><td>20.40 米</td><td>1.048 米</td></tr><tr><td>40%</td><td>100%</td><td>0.08 米</td><td>0.496 米</td></tr></table></div><p>22% 的白梢短暂停住，但已离开最初位置。29.4% 是本次采样里移速最快的点，40% 是最直的姿势。<strong>值得查的是 10% 就接近全直，观众会不会提前看到一次假弹出。</strong> 先把收弯时根部与中段的曲率错开，保留 40% 的全展姿势，只改变前半段。用斜后视角无声数出几次主动探出。若原稿就只读到一次，别为追求单调曲线抹掉自然余摆。三根主动尾各有目的，湿毛和外尾末端的延迟单列，不能把所有尾巴都交给同一个摆动器。</p><h2>4　下一轮怎么推翻这套方案</h2><ul><li><strong>原速先行。</strong> 固定侧面、前斜、后斜三机位。关闭文字、音效、尘土和镜头震动。将回到站姿的版本与低肩续接的版本随机交换顺序，保留“看不清”选项。先问它在做什么，再问哪里看见停顿，最后才慢放。</li><li><strong>改变一个条件。</strong> 让看样者分别看松石、卡石和右掌落空，在下一步开始前暂停，请他预测会继续上提、退开还是补印。记录原话、时刻和看错的部位。若只有看石头本身才分得出，优先重画胸髋的不同去向。若低肩版难以读出意图而站起版更清楚，保留站起版。</li><li><strong>实测随后。</strong> 动画岗交每帧的世界足印、胸髋、鼻、角线和尾链，标记接触、承重意图、离地和预期停顿。拍地初触时允许速度突变，自由通过点检查前后速度。硬地沿用卷三小于 3 厘米的承重漂移试画目标，分别报累计移动与离初触点最大偏离。模型岗补角厚和掌垫，验收岗用实机矩阵重测。当前尚未做连续蒙皮、碰撞或盲评。</li></ul><p>在仓库根目录用 Node.js 18 或更新版本运行以下命令，不联网，不改原稿。第一条检查单段，第二条检查假设剪接、速度和阅读风险。二者均依赖卷三原始示意点，改过时长时要同步更新脚本参数。</p><pre><code>node design/vol3/check-poses.cjs
+node research/motion-design/audit.cjs
+</code></pre><h2>5　证据及适用范围</h2><p>下列材料用来约束设计。上文狰的时长、距离、试验切线和动作假设均来自本项目，未把其他游戏的帧数或动物实验值当作验收标准。</p><div class="scroll"><table><tr><th>一手来源与具体位置</th><th>确认了什么</th><th>对本项目的用法与限制</th></tr><tr><td>《怪物猎人 世界》开发者访谈 <a href="https://dengekionline.com/elem/000/001/704/1704785/" rel="noopener noreferrer" target="_blank">第一回，骨架雏形</a> 和 <a href="https://dengekionline.com/elem/000/001/707/1707613/" rel="noopener noreferrer" target="_blank">第二回，鼻部表现</a></td><td>藤冈、德田谈到早期在简模验证动作和按骨架制定制作规则。远藤解释鼻部变化提示嗅闻，感知范围没有随之改变</td><td>优先验证狰的前肢承重模板。让观众看到它在听、在探，器官变化不必对应数值增益</td></tr><tr><td>Capcom 内山、柳生 <a href="https://cedec.cesa.or.jp/2025/timetable/detail/s67ad91775bcd8/" rel="noopener noreferrer" target="_blank">CEDEC 2025《荒野》姿态修正</a></td><td>公开摘要区分地形探测、逆运动学、分体型通用修正和高速拍击等特例</td><td>分开处理普通步和拍地。摘要没有给出可照搬的参数或求解器</td></tr><tr><td>Guerrilla 的 <a href="https://www.gdcvault.com/play/1025040/Animation-Bootcamp-Bringing-Life-to" rel="noopener noreferrer" target="_blank">Richard Oud，GDC 2018 演讲概要</a> 与 <a href="https://blog.playstation.com/2024/05/13/horizon-forbidden-west-burning-shores-expansion-turns-one-building-the-massive-horus-battle/" rel="noopener noreferrer" target="_blank">动画师 David Vince 的巨兽案例</a></td><td>前者串联参考、运动风格、原型与打磨。后者具体描述如何用拖拽与不协调表现一具重新启动的巨物</td><td>先选行动动机，再选用力方式。狰的个性通过前身保持朝向、后身分别应声体现</td></tr><tr><td>PlatinumGames 敌方动画师 <a href="https://www.platinumgames.com/official-blog/article/2377" rel="noopener noreferrer" target="_blank">Nakajo 的巨型角色修订</a> 与动作负责人 <a href="https://www.platinumgames.com/official-blog/article/6647" rel="noopener noreferrer" target="_blank">山口的对照方法</a></td><td>巨型角色的轨迹不能在画外丢失。动作变化可以把两个版本并排观察</td><td>五尾要在实际镜距可辨，保持镜位复拍条件分支。这里只借用对照方法</td></tr><tr><td>Frigon 等 <a href="https://pubmed.ncbi.nlm.nih.gov/24523521/" rel="noopener noreferrer" target="_blank">成年猫四肢协调，图 7、8</a></td><td>五只成年猫的跑台步速影响支撑阶段相对时长和部分肢间相位</td><td>变速要复查落足序列。样本不能推导狰的支撑比例</td></tr><tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/22483230/" rel="noopener noreferrer" target="_blank">猫的步态事件识别</a> 与 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4644224/" rel="noopener noreferrer" target="_blank">窄道行走试验，Analysis of Body Stability</a></td><td>前者用测力板时刻校验运动学事件，后者分别估计静态和动态稳定性，动态估计纳入速度</td><td>掌高、载荷和稳定性分别记。该研究模型也不能直接当作巨兽动力学真值</td></tr><tr><td>Patel 等 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5004610/" rel="noopener noreferrer" target="_blank">猎豹尾部风洞和模型试验</a></td><td>高速机动时，尾部惯性及气动力都可能影响躯干</td><td>让髋部参与尾的主动动作。不能由单尾高速研究推导静止五尾的速度或力量</td></tr><tr><td>David Bollo <a href="https://media.gdcvault.com/gdc2018/presentations/bollo_david_inertialization_high_performance.pdf" rel="noopener noreferrer" target="_blank">GDC 2018 惯性过渡讲义，Match Velocity</a> 与 Daniel Holden <a href="https://theorangeduck.com/page/inverse-kinematics-foot-locking" rel="noopener noreferrer" target="_blank">足部锁定</a></td><td>切换时可保留原速度。接触点可在世界空间保持，并在离地时过渡</td><td>区分自由部位与锁定部位。不能指望一个过渡函数修好相互矛盾的脚印</td></tr></table></div><h2>6　参考材料登记</h2><p>截至本轮只收录原始地址、用途与授权线索。第三方动作、录像、代码、数据库和权重均未打包。</p><div class="scroll"><table><tr><th>项目</th><th>本轮建议</th><th>授权核对</th></tr><tr><td>Daniel Holden <a href="https://github.com/orangeduck/Motion-Matching" rel="noopener noreferrer" target="_blank">Motion-Matching</a></td><td>先读 <code>controller.cpp</code> 与 <code>database.h</code>，记录它如何比较姿态和速度。七个示意段还不足以支撑大规模检索</td><td><a href="https://github.com/orangeduck/Motion-Matching/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">源码许可 MIT</a>。<a href="https://github.com/orangeduck/Motion-Matching/blob/main/README.md" rel="noopener noreferrer" target="_blank">说明末段</a>将再生成数据库所需的源数据标为 CC BY-NC-ND 4.0。保留代码许可，数据和衍生包单独核对</td></tr><tr><td><a href="https://github.com/sebastianstarke/AI4Animation#copyright-information" rel="noopener noreferrer" target="_blank">AI4Animation 四足动作研究</a></td><td>看犬类变步、姿态接续，和手工标注脚印比对。犬类步态另作旁证</td><td>项目说明限定研究教育，动捕标为 CC BY-NC 4.0。只作研究，不随公开仓库分发</td></tr><tr><td><a href="https://github.com/MMathisLab/AcinoSet" rel="noopener noreferrer" target="_blank">AcinoSet 猎豹多视角数据</a></td><td>适合观察前后足相位、躯干伸缩与尾部滞后。二维人工标注和三维优化估计分开看</td><td>所查仓库首页未确认允许重发原片、姿态或代码的完整许可。只留索引</td></tr><tr><td><a href="https://data.mendeley.com/datasets/c24tf9332k/2" rel="noopener noreferrer" target="_blank">四品种马匹直线步行和小跑数据 v2</a></td><td>有 428 匹马的 28 项平均运动学参数，可借鉴按体型和速度分组的方法，不含可直套的逐帧猫科骨架</td><td>发布页标明 CC BY 4.0。若复用数据，记录作者、版本、原址、许可与改动</td></tr></table></div></article></section><section id="sources" hidden><article><div class="kicker">研究手记　01　/　素材库</div><h1>研究素材库 · 第一期</h1><p>本期只把可复核的原件放到仓库。示例代码读实现，模型做骨架导入对照，贴图做材质对照。它们都不随 V10 页面加载。运行 <code>python3 -B research/library/check.py</code> 校验八份原件的 SHA-256，并检查 Fox 的动画通道和时间范围。网络仅在主动点开来源链接时使用。</p><p><a href="https://github.com/pwzlyx/shanhai/tree/main/research/library" rel="noopener noreferrer" target="_blank">打开仓库中的素材目录</a> · <a href="https://github.com/pwzlyx/shanhai/blob/main/research/library/check.py" rel="noopener noreferrer" target="_blank">骨架样例与时间复核</a> · <a href="https://github.com/pwzlyx/shanhai/blob/main/research/library/SHA256SUMS" rel="noopener noreferrer" target="_blank">原件校验清单</a></p><h2>可以直接查阅的三组资源</h2><div class="scroll"><table><tr><th>本地原件及来源</th><th>要回答的问题</th><th>能做什么，不能证明什么</th></tr><tr><td><code>Fox/Fox.glb</code> · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Fox" rel="noopener noreferrer" target="_blank">Khronos glTF 样例</a></td><td>导入器是否读全 24 个关节和 Survey、Walk、Run 三段各 21 条通道？</td><td>先比时间边界、循环和朝向，再试别的骨架。文件有三段动作，并不保证段间变速和停步正确。</td></tr><tr><td><code>ozz-animation/samples/foot_ik/sample_foot_ik.cc</code> 与 <code>samples/blend/sample_blend.cc</code>（同目录树） · <a href="https://github.com/guillaumeblanc/ozz-animation/tree/744eb9d99f606eda849acb0b1204f7a3dc20bca1/samples" rel="noopener noreferrer" target="_blank">上游源码</a></td><td>贴地时先改根节点还是脚踝？三段循环如何协调播放速度？</td><td>读 FootIKSampleApplication 的更新顺序及 blend 的同步部分。两份 MIT 源文件只作研读，编译需上游完整框架。双足校正不能直接套在五尾兽上。</td></tr><tr><td><code>rock_boulder_dry/</code> · <a href="https://polyhaven.com/a/rock_boulder_dry" rel="noopener noreferrer" target="_blank">Poly Haven 原始纹理</a></td><td>同一断岸轮廓下，近景石纹有多少来自反射？</td><td>1K JPG 的 diff 用 sRGB，nor_gl 和 rough 作为线性数据。锁定曝光、相机和 UV 尺度，先开颜色，再开法线，最后开粗糙度。检查掠射角和远景闪烁。三张图不能改变外轮廓。</td></tr></table></div><h2>署名与版本</h2><ul><li>Fox 为未修改的二进制样例，保留 <code>Fox/LICENSE.md</code> 和文件内版权信息。原模型 <a href="https://opengameart.org/content/fox-and-shiba" rel="noopener noreferrer" target="_blank">PixelMannen</a>，动画 <a href="https://sketchfab.com/3d-models/low-poly-fox-by-pixelmannen-animated-371dea88d7e04a76af5763f2a36866bc" rel="noopener noreferrer" target="_blank">tomkranis</a>，<a href="https://github.com/KhronosGroup/glTF-Sample-Models/pull/150#issuecomment-406300118" rel="noopener noreferrer" target="_blank">Asobo Studio 与 scurest</a> 参与转换。按完整文件的 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> 保留署名、授权和来源。若修改需标注更改。</li><li>ozz-animation 为 Guillaume Blanc 的 MIT 项目。原文件与 <code>ozz-animation/LICENSE.md</code> 保持原样。只收两份示例，项目自身许可不自动扩展到其他媒体。</li><li>Rock Boulder Dry 由 Dimitrios Savva 摄影，Rico Cilliers 处理。<a href="https://polyhaven.com/license" rel="noopener noreferrer" target="_blank">素材许可 CC0</a>。只收原始 <a href="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_diff_1k.jpg" rel="noopener noreferrer" target="_blank">颜色</a>、<a href="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_nor_gl_1k.jpg" rel="noopener noreferrer" target="_blank">法线</a> 和 <a href="https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_dry/rock_boulder_dry_rough_1k.jpg" rel="noopener noreferrer" target="_blank">粗糙度</a>，保留原名，不含网站预览图。</li></ul><h2>只读索引</h2><ul><li><a href="https://github.com/orangeduck/Motion-Matching" rel="noopener noreferrer" target="_blank">Motion Matching</a> 可读检索与接续实现。<a href="https://github.com/ubisoft/ubisoft-laforge-animation-dataset" rel="noopener noreferrer" target="_blank">LaFAN1</a> 的数据使用 CC BY-NC-ND 4.0，不能从算法的 MIT 许可推论动作数据也能随意改编分发。这里仅记录链接。真要试，先在自有动作上标足端、趋势和事件。</li><li><a href="https://github.com/VAST-AI-Research/UniRig" rel="noopener noreferrer" target="_blank">UniRig</a> 适合先拿普通单尾四足的关节层级做盲测，再让它面对五尾。多根尾是否合并、肩胛是否独立、关节弯折是否正确，逐项与原设计对齐。未引入运行时、权重或训练集。</li><li><a href="https://github.com/microsoft/TRELLIS.2" rel="noopener noreferrer" target="_blank">TRELLIS.2</a> 参考几何与材质的生成方式。先验收同一只兽的左右侧和背面，再测零点姿势与极限压缩。静态网格的展示效果无法给出动画结论。</li></ul></article></section>
+</main>
+<footer><span>山海行　/　研究组　·　2026.12.15　　正文和试验可离线使用，外部来源需联网。</span><a href="#lab">回到衔接试验 ↑</a></footer>
+<script>// Drawing rig for the field guide only. Coordinates in metres, not V10 joints.
+// Local axes +X animal's right, +Y up, +Z ahead. World Z = local Z + root.
+function zhengPose(action, phase, override) {
+  const {sin,cos,PI,sqrt,min,max,hypot,abs}=Math, tau=2*PI
+  const t=max(0,min(1,phase)), walk=action==='walk', run=action==='run'
+  const gait=walk||run, reach=1.225, stride=walk?1.8:run?5.4:0
+  const wrap=x=>x-Math.floor(x)
+  const vadd=(a,b,s=1)=>a.map((n,i)=>n+s*b[i])
+  const mul=(a,s)=>a.map(n=>n*s)
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+  const unit=v=>mul(v,1/max(1e-10,hypot(...v)))
+  const blend=(a,b,w)=>vadd(a,vadd(b,a,-1),w)
+  // Monotone Hermite. Shared tangents at knots, zero speed at extrema.
+  // Gait swing endpoints can specify ground-relative velocity in m/cycle.
+  function sample(keys,p=t,first=0,last=0){
+    const k=keys.length-1
+    if(p<=keys[0][0])return keys[0][1]
+    if(p>=keys[k][0])return keys[k][1]
+    let j=0
+    while(p>keys[j+1][0])j++
+    const slope=i=>(keys[i+1][1]-keys[i][1])/(keys[i+1][0]-keys[i][0])
+    function tangent(i){
+      if(i===0)return first
+      if(i===k)return last
+      const a=slope(i-1),b=slope(i)
+      return a*b<=0?0:2*a*b/(a+b)
+    }
+    const dx=keys[j+1][0]-keys[j][0],u=(p-keys[j][0])/dx
+    const w=u*u*(3-2*u)
+    return keys[j][1]*(1-w)+keys[j+1][1]*w+
+        dx*u*(1-u)*((1-u)*tangent(j)-u*tangent(j+1))
+  }
+  const sw=action==='swipe', slam=action==='slam', bite=action==='bite'
+  if(!gait&&!sw&&!slam&&!bite)throw new RangeError('Unknown Zheng pose')
+  const stamps=sw?[0,.18,.38,.60,.82,1]:slam?[0,.20,.40,.58,.72,1]:[0,.20,.36,.62,.82,1]
+  const curve=(a,p=t)=>sample(stamps.map((v,i)=>[v,a[i]]),p)
+  const off=walk ? {LH:0,LF:.25,RH:.50,RF:.75} : {LH:0,RH:.10,RF:.50,LF:.60}
+  const contact=walk?.78:.2
+  function paw(label,front,s){
+    const home=[s*(front?.54:.49),0,front?reach:-reach]
+    if(!gait){
+      if(bite||label!=='RF')return home
+      if(sw)return vadd(home,[
+        curve([0,0,.68,-.62,0,0]),
+        curve([0,0,1.15,.70,0,0]),
+        curve([0,0,.66,1.08,0,0])
+      ])
+      return vadd(home,[curve([0,0,.15,0,0,0]),curve([0,0,1.36,0,0,0]),curve([0,0,.15,0,0,0])])
+    }
+    const a=wrap(t-off[label])
+    const half=stride*contact/2
+    if(a<=contact+1e-12)return vadd(home,[0,0,half-stride*a])
+    const u=(a-contact)/(1-contact)
+    // The paw moves backward locally throughout support. Its world velocity
+    // vanishes on departure and at the next print. Lift and tuck are offset.
+    if(walk){
+      const z=stride*((u*u*(3-2*u))-(a-contact))-half
+      return vadd(home,[s*.052*sin(PI*u)**2,(front?.25:.21)*sin(PI*u)**2,z])
+    }
+    const flight=front?
+      [[.2,-half],[.355,-.96],[.57,-.22],[.80,1.51],[1,half]]:
+      [[.2,-half],[.40,-1.63],[.62,-.28],[.85,.91],[1,half]]
+    const y=sample(front?[[.2,0],[.39,.545],[.58,.775],[.82,.40],[1,0]]:
+                         [[.2,0],[.41,.52],[.65,.86],[.86,.41],[1,0]],a)
+    return vadd(home,[s*.085*sin(PI*u)**2,y,sample(flight,a,-stride,-stride)])
+  }
+  // A lateral shift before lift puts the breast over the remaining forepaw.
+  // At a stamp the paw stops first, then the shoulder and finally the muzzle.
+  let chest=[0,2,reach],hip=[0,1.93,-reach],tilt=0,turn=0,gap=.09,pitch=.19
+  let jaw=[0,1.88,3.07]
+  if(walk){
+    chest=[.071*cos(tau*(t-.21)),2-.048*cos(2*tau*(t-.34)),reach+.025*sin(2*tau*t)]
+    hip=[.074*cos(tau*(t+.045)),1.93-.046*cos(2*tau*(t-.085)),-reach+.031*sin(2*tau*(t-.13))]
+    jaw=vadd(chest,[-.045*sin(tau*t),-.12+.023*cos(2*tau*(t-.36)),1.845])
+  }else if(run){
+    const stretch=cos(tau*(t-.40))
+    chest=[.037*cos(tau*(t-.52)),1.96-.184*cos(tau*(t-.64))-.053*cos(2*tau*(t-.64)),reach+.15*stretch]
+    hip=[.052*cos(tau*(t-.16)),1.86-.189*cos(tau*(t-.14))-.048*cos(2*tau*(t-.14)),-reach-.16*stretch]
+    jaw=vadd(chest,[-.037*sin(tau*t),-.14+.084*cos(tau*(t-.56)),1.79+.12*stretch])
+    pitch+=.058*sin(tau*(t-.11))
+  }else if(sw||slam){
+    const q=k=>curve(k)
+    chest=sw?[q([0,-.23,-.27,-.065,-.03,0]),q([2,1.89,2.07,1.81,1.76,2]),q([reach,1.10,1.14,1.39,1.34,reach])]:
+              [q([0,-.25,-.28,-.11,.025,0]),q([2,1.83,2.16,1.94,1.53,2]),q([reach,1.07,1.01,1.28,1.42,reach])]
+    hip=vadd(hip,[q([0,-.08,-.105,-.02,.02,0]),q([0,-.12,-.06,.036,.025,0]),q([0,-.13,-.11,.02,.045,0])])
+    tilt=q(sw?[0,.085,.20,.045,-.075,0]:[0,.10,.205,-.05,-.135,0])
+    turn=q(sw?[0,-.075,.17,.39,.06,0]:[0,-.07,.065,.12,.06,0])
+    const look=sw?q([0,.045,.23,-.205,-.095,0]):q([0,.06,.17,.10,.015,0])
+    jaw=vadd(chest,[look,q(sw?[-.12,-.14,-.17,-.235,-.29,-.12]:[-.12,-.21,-.07,-.32,-.46,-.12]),1.845-.39*look*look])
+    pitch+=q([0,.065,-.032,.14,.24,0])
+  }else{
+    chest=[0,curve([2,1.74,1.38,1.49,1.72,2]),curve([reach,1.31,1.54,1.31,1.15,reach])]
+    hip=vadd(hip,[0,curve([0,-.08,-.11,-.22,-.155,0]),curve([0,.055,.19,-.03,-.10,0])])
+    jaw=[0,curve([1.88,1.25,.24,.24,.71,1.88]),curve([3.07,3.14,3.17,2.75,2.82,3.07])]
+    gap=curve([.09,.45,.09,.09,.385,.09])
+    pitch=curve([.19,.42,.85,.92,.77,.19])
+  }
+  if(override) ({chest,hip,jaw,pitch,turn,tilt}=override)
+  // Jaw midpoint is the hide contact marker. Its Z changes by 0.42 m under
+  // load between .36 and .62. Two tips share that midpoint, even when tilted.
+  const up=[0,cos(pitch),sin(pitch)]
+  const nose=vadd(jaw,up,gap/2), chin=vadd(jaw,up,-gap/2)
+  const head=vadd(jaw,[.32*(chest[0]-jaw[0]),.12+.64*sin(pitch),-.64*cos(pitch)])
+  const neck=vadd(blend(chest,head,.59),[0,.135,0])
+  // Three bone IK with a distal pad segment. The elbow points backward and
+  // the knee forward. The hock is farther behind the paw than the carpus.
+  function leg(label){
+    const s=label[0]==='R'?1:-1,front=label[1]==='F',foot=paw(label,front,s)
+    const base=front?chest:hip
+    const shift=gait?(front?.136:.075)*cos(tau*(t-off[label]+.035)):0
+    const socket=vadd(base,[s*(front?.49:.435),front?-.135+s*tilt:-.095,shift+(front?s*turn:0)])
+    const a=front?.95:1.02,b=front?.93:1.015,c=front?.425:.66
+    const lift=foot[1],dist=vadd(socket,foot,-1)
+    const distal=unit(vadd(mul(unit(dist),.63),[0,.51,front?-.22-.45*lift:-.88]))
+    let wrist=vadd(foot,distal,c)
+    let axis=vadd(wrist,socket,-1)
+    // In a long reach, extend the pad in the line of the two long bones.
+    if(hypot(...axis)>a+b-.002){
+      const dir=unit(dist),toes=unit(vadd(distal,dir,-dot(distal,dir)))
+      const d=hypot(...dist)
+      const cosA=min(1,max(-1,(d*d+c*c-(a+b-.002)**2)/(2*d*c)))
+      wrist=vadd(foot,vadd(mul(dir,cosA),toes,sqrt(1-cosA*cosA)),c)
+      axis=vadd(wrist,socket,-1)
+    }
+    const D=hypot(...axis),line=unit(axis)
+    const pole=[s*(front?.30:.19),0,front?-1:1]
+    const bend=unit(vadd(pole,line,-dot(pole,line)))
+    const u=(D*D+a*a-b*b)/(2*D)
+    const joint=vadd(vadd(socket,line,u),bend,sqrt(max(0,a*a-u*u)))
+    return [socket,joint,wrist,foot]
+  }
+  // Five independent constant-length splines, animal's left to right.
+  // Every link samples an earlier instant so tip reversals trail the pelvis.
+  function buildTail(i){
+    const j=i-2,h=abs(j),length=4.50-.45*h
+    const pts=[vadd(hip,[.24*j,.19-.072*h,-.58])]
+    for(let n=1;n<=10;n++){
+      const u=(n-.5)/10,delay=u*(run?.22:.135)+.009*h
+      const settle=max(0,min(1,(t-.63)/.37))
+      const p=t-delay*(gait?1:1-settle*settle*(3-2*settle))
+      const lean=gait?.12*sin(tau*p):curve([0,.05,-.14,.20,.04,0],p)
+      const kick=gait?(run?.19:.058)*sin(tau*(p-.20)):curve([0,.03,.15,.20,-.055,0],p)
+      const az=.162*j+.048*j*sin(PI*u)+lean
+      const el=-.40-.102*h+.36*sin(tau*(u-.46))+.36*u+kick+(run?.15:0)
+      const direction=[sin(az)*cos(el),sin(el),-cos(az)*cos(el)]
+      pts.push(vadd(pts[n-1],direction,length/10))
+    }
+    return pts
+  }
+  return {hip,chest,neck,head,nose,chin,tail:Array.from({length:5},(_,i)=>buildTail(i)),
+          LF:leg('LF'),RF:leg('RF'),LH:leg('LH'),RH:leg('RH'),root:stride*t}
+}
+
+// Two original movement studies. All paw contacts stay on the four starting marks.
+function fieldPose(action, t) {
+  if (action !== 'horn' && action !== 'lash') return zhengPose(action,t)
+  const {PI, sin, cos, abs, max, min, hypot} = Math
+  const horn = action==='horn'
+  const stamps = horn ? [0,.18,.36,.54,.7,1] : [0,.22,.40,.54,.67,.84,1]
+  const ease = x=> x<=0?0:x>=1?1:x*x*(3-2*x)
+  function at(values) {
+    let k=1
+    while(k<stamps.length-1&&stamps[k]<t)k++
+    return values[k-1]+(values[k]-values[k-1])*ease((t-stamps[k-1])/(stamps[k]-stamps[k-1]))
+  }
+  const bend=horn?at([0,.48,1,.62,.02,0]):at([0,.6,1,.6,.6,.25,0])
+  const drive=horn?at([0,-.06,-.11,.24,.17,0]):at([0,.05,.12,.10,.07,.01,0])
+  const lift=horn?at([0,0,0,.08,1,0]):0
+  const pitch=horn?at([.19,.73,1.38,.91,-.23,.19]):.19+.075*bend
+  const hip=[horn?0:at([0,0,0,.07,-.07,0,0]),1.93-bend*(horn?.305:.14),-1.225+drive*.71]
+  const chest=[0,2-bend*(horn?.75:.12)+.154*lift,1.225+drive]
+  const jaw=horn?[0,at([1.88,1.15,.42,.94,2.58,1.88]),at([3.07,2.82,2.26,2.86,3.14,3.07])]:[0,1.88-.12*bend,3.07+drive]
+  const s=zhengPose('swipe',0,{chest,hip,jaw,pitch,turn:0,tilt:0})
+  s.tail=s.tail.map((points,i)=>{
+    const j=i-2,h=abs(j),length=4.5-.45*h
+    const path=[points[0]]
+    for(let n=1;n<=10;n++){
+      const u=(n-.5)/10, d=points[n].map((x,k)=>(x-points[n-1][k])/(length/10))
+      let az=Math.atan2(d[0],-d[2]), el=Math.asin(d[1])
+      if(horn || h===2){
+        const a=ease((t-.10*u)/.26)*(1-ease((t-.67-.08*u)/.24))
+        az+=a*j*(horn?.137:.365)
+        el+=a*(horn?.155:.06)*sin(PI*u)
+      }else{
+        // Take up length in a pair of opposite vertical arcs. A wave
+        // uncoils them from the sacrum to the white terminal tuft.
+        const peak=[0,.54,.40,.67,0][i]
+        const gather=ease((t-.045*h-.053*u)/.165)
+        const snap=ease((t-peak+.162-.101*u)/.068)
+        const recoil=ease((t-peak-.01-.112*u)/.124)
+        const release=1-ease((t-.77-.049*u)/.173)
+        const fold=gather*(1-snap)+.65*recoil
+        const targetAngle=-(.08+.12*h)+fold*1.41*sin(2*PI*u+.22)
+        const weight=release*gather
+        el=el*(1-weight)+targetAngle*weight
+        az=az*(1-weight)+weight*j*(.25+.22*snap-.16*recoil)
+      }
+      const a=path[n-1], len=length/10
+      path.push([a[0]+len*sin(az)*cos(el),a[1]+len*sin(el),a[2]-len*cos(az)*cos(el)])
+    }
+    return path
+  })
+  return s
+}
+// The horn shares the skull basis. The tip turns back toward the ears.
+function hornCurve(s){
+  const p=s.nose.map((v,i)=>v-s.chin[i]), n=Math.hypot(...p)
+  const y=p[1]/n, z=p[2]/n
+  return Array.from({length:9},(_,i)=>{
+    const t=i/8,h=.33+.67*t,front=.085+.07*Math.sin(Math.PI*t)-.16*t*t
+    return [s.head[0],s.head[1]+h*y-front*z,s.head[2]+h*z+front*y]
+  })
+}
+
+// Orthographic inspection of articulated space curves, in metres.
+function drawPose(s, mode, opt, move){
+ const {cos,sin,PI,hypot,abs}=Math
+ const [a,b,k]=[[.085,.125,83],[.91,.285,74],[PI/2,.13,82],[0,PI/2,55],[-.71,.30,76]][mode]
+ const dst=mode===2?0:1.5
+ const P=([x,y,z])=>[480+k*(sin(a)*x+cos(a)*(z+dst)),210-k*(cos(b)*(y-1.64)-sin(b)*(sin(a)*(z+dst)-cos(a)*x))]
+ const shift=(p,x,y,z)=>[p[0]+x,p[1]+y,p[2]+z]
+ const blend=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t)
+ const fmt=p=>P(p).map(x=>x.toFixed(2)).join(',')
+ let g='<defs><radialGradient id="gl"><stop stop-color="#f9de99" stop-opacity=".86"/><stop offset="1" stop-color="#c28b5b" stop-opacity=".02"/></radialGradient></defs>'
+ function line(ps,c,w=2,opacity=1){
+   g+='<polyline points="'+ps.map(fmt).join(' ')+'" fill="none" stroke="'+c+'" opacity="'+opacity+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+ }
+ function dot(p,r,c,stroke='none',w=1){
+   const [x,y]=P(p)
+   g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+ }
+ function band(p,q,r,h,color){
+   const [x,y]=P(p),[X,Y]=P(q),th=Math.atan2(Y-y,X-x)
+   const dx=sin(th)*k,dy=-cos(th)*k
+   const xy=(a,b,R)=>[a+R*dx,b+R*dy].join(',')
+   g+='<polygon fill="'+color+'" points="'+[xy(x,y,r),xy(X,Y,h),xy(X,Y,-h),xy(x,y,-r)].join(' ')+'"/>'
+   dot(p,r*k,color);dot(q,h*k,color)
+ }
+ const ochre='#d19a64',lit='#ffdd9c',fine='#e9dcc4',ink='#152e2b',slate='#528076',teal='#8dd3ba',stone='#607770'
+ for(let i=-14;i<14;i++){
+   const z=i-s.root%1
+   line([[-11,0,z],[11,0,z]],'#a1beb1',1,.105)
+   line([[i,0,-13],[i,0,13]],'#a1beb1',1,.09)
+ }
+ line([[0,0,-12],[0,0,12]],'#a1beb1',1.3,.35)
+ const {hip,chest,head,neck,nose,chin}=s
+ const feet=['LH','LF','RH','RF']
+ function ellipse(p,rx,rz,c,w=1.6){
+   line(Array.from({length:33},(_,i)=>shift(p,rx*cos(i*PI/16),0,rz*sin(i*PI/16))),c,w,.9)
+ }
+ for(const f of feet){
+   const v=s[f][3],p=[v[0],0,v[2]]
+   if(v[1]>.0001){line([v,p],stone,1.25,.9);ellipse(p,.16,.21,stone)}
+   else{dot(p,17,'url(#gl)');ellipse(p,.29,.345,teal,2.5)}
+ }
+ if(move==='bite'){
+   const z=Math.min(3.17,Math.max(2.75,(nose[2]+chin[2])*.5))
+   line([[0,.035,z-.28],[0,.04,z+.3]],'#cca680',6)
+ }
+ function limb(f,back,bones){
+   const front=f[1]==='F',[h,l,w,p]=s[f],c=back?'#58746c':(front?'#ca8655':'#af7552')
+   const pad=shift(p,0,.118,.01),toe=shift(p,0,.094,.21)
+   if(!bones&&opt.mass){
+     band(h,l,front?.32:.45,front?.20:.28,c)
+     band(l,w,front?.213:.23,.124,c)
+     band(w,pad,.12,.14,c);band(pad,toe,.135,.087,c)
+   }
+   if(bones&&opt.bones){
+     line([h,l,w,p],back?'#93bcae':fine,back?1.5:2)
+     for(const a of [h,l,w])dot(a,back?3:3.85,ink,back?'#a5c5b7':fine,1.3)
+   }
+   if(bones)dot(p,5.1,p[1]<.0001?teal:ink,p[1]<.0001?ink:fine,1.6)
+ }
+ if(opt.tails){
+    const ls=s.tail.map((ps,i)=>[ps,i])
+    for(const [ps,i] of ls.reverse()){
+      const c=[teal,lit,'#f19056',ochre,slate][i]
+      if(opt.mass){
+        for(let l=1;l<ps.length;l++)band(ps[l-1],ps[l],.14-.008*l,.132-.008*l,c)
+      }else line(ps,c,i===2?4:2.7)
+      if(opt.bones) for(let n=1;n<10;n+=2) dot(ps[n],2.3,ink,c)
+      line([ps[9],ps[10]],fine,5)
+      dot(ps[10],3.8,fine)
+    }
+ }
+ const far=mode===4?['LF','LH']:['RF','RH'],close=mode===4?['RH','RF']:['LH','LF']
+ if(move==='slam'||move==='swipe') {far.splice(0,2,'LH','LF');close.splice(0,2,'RH','RF')}
+ for(const f of far)limb(f,true,false)
+ const rib=shift(blend(hip,chest,.65),0,.055,0),belly=shift(blend(hip,chest,.32),0,.12,0)
+ const muzzle=blend(head,nose,.56),ear=shift(head,0,.305,-.15)
+ if(opt.mass){
+   band(hip,belly,.595,.47,'#98654a')
+   band(belly,rib,.45,.643,'#ae744d');band(rib,chest,.648,.70,'#bf8050')
+   band(chest,neck,.59,.41,'#cd8954')
+   band(neck,head,.407,.45,'#d9995a')
+   band(head,muzzle,.385,.19,'#e2a665');band(muzzle,nose,.19,.084,'#e5a867')
+   band(shift(head,0,-.145,-.082),chin,.20,.055,'#b97750')
+ }
+ for(const f of close)limb(f,false,false)
+ const horn=hornCurve(s)
+ for(let i=0;i<8;i++)band(horn[i],horn[i+1],.14-i*.016,.124-i*.016,lit)
+ for(const d of [-1,1]){
+   dot(shift(ear,.264*d,0,-.055),.113*k,ink,ochre,2.8)
+   const eye=shift(blend(head,nose,.32),.265*d,.094,0)
+   if(mode===2 || mode===1 || d<0) dot(eye,4,lit,ink,2)
+ }
+ if(opt.bones){
+   line([s.tail[2][0],hip,belly,rib,chest,neck,head,nose],fine,2.1)
+   line([head,chin],lit,2.5)
+   for(const p of [hip,belly,rib,chest,neck,head])dot(p,4.4,ink,lit,1.6)
+ }
+ for(const f of far)limb(f,true,true)
+ for(const f of close)limb(f,false,true)
+ dot(nose,5.4,ink,lit,1)
+ dot(chin,3.2,fine)
+ return g
+}
+
+// Standalone study, sharing only the original volume III pose and drawing functions.
+const studyClips={
+ walk:['四拍走',1.2],run:['奔跑',.6],swipe:['挥掌',1],bite:['撕咬',1.8],
+ slam:['拍地',1.1],horn:['上挑',1.4],lash:['蛇探',1.9]
+}
+const legs4=['LF','RF','LH','RH']
+const gap3=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
+const jointSet=p=>[p.hip,p.chest,p.neck,p.head,p.nose,p.chin,...legs4.flatMap(f=>p[f]),...p.tail.flat(),...hornCurve(p)]
+function measurePair(a,b){
+ const left=jointSet(a),right=jointSet(b)
+ return {paw:Math.max(...legs4.map(f=>gap3(a[f][3],b[f][3]))),chest:gap3(a.chest,b.chest),
+  nose:gap3(a.nose,b.nose),tail:gap3(a.tail[2][10],b.tail[2][10]),
+  max:Math.max(...left.map((p,i)=>gap3(p,right[i])))}
+}
+// The bridge is specific to two fully planted moments. Do not interpolate
+// arbitrary poses, infer load, or try to correct a running stop by this method.
+const phaseOut=.72,phaseIn=.18,epsilon=.0001
+function channels(p){
+ const jaw=p.nose.map((v,i)=>(v+p.chin[i])*.5)
+ const pitch=Math.atan2(p.nose[2]-p.chin[2],p.nose[1]-p.chin[1])
+ const tilt=(p.RF[0][1]-p.LF[0][1])*.5,turn=(p.RF[0][2]-p.LF[0][2])*.5
+ const links=p.tail.flatMap(c=>c.slice(1).flatMap((q,i)=>q.map((v,k)=>v-c[i][k])))
+ return [...p.chest,...p.hip,...jaw,pitch,tilt,turn,...links]
+}
+const c0=channels(fieldPose('slam',phaseOut)),c1=channels(fieldPose('horn',phaseIn))
+const cm=channels(fieldPose('slam',phaseOut-epsilon/studyClips.slam[1]))
+const cp=channels(fieldPose('horn',phaseIn+epsilon/studyClips.horn[1]))
+function bridge(u,seconds=.24){
+ const u2=u*u,u3=u2*u
+ const c=c0.map((v,i)=>v+(c1[i]-v)*(3*u2-2*u3)+seconds/epsilon*
+     ((v-cm[i])*(u3-2*u2+u)+(cp[i]-c1[i])*(u3-u2)))
+ // Four pads stay planted. The book's solver recomputes all limb joints.
+ const p=zhengPose('swipe',0,{chest:c.slice(0,3),hip:c.slice(3,6),jaw:c.slice(6,9),
+                             pitch:c[9],tilt:c[10],turn:c[11]})
+ let cursor=12
+ p.tail.forEach((chain,i)=>{
+   const length=(4.5-.45*Math.abs(i-2))/10
+   for(let j=1;j<chain.length;j++){
+     const v=c.slice(cursor,cursor+3);cursor+=3
+     const s=length/Math.hypot(...v)
+     chain[j]=chain[j-1].map((x,k)=>x+s*v[k])
+   }
+ })
+ return p
+}
+// Matched running times. A holds the last pose; B continues into a planted transition.
+function sceneAt(t,joined,seconds=.24){
+ if(t<0)return fieldPose('slam',Math.max(0,phaseOut+t/studyClips.slam[1]))
+ if(t<seconds)return joined?bridge(t/seconds,seconds):fieldPose('slam',phaseOut)
+ return fieldPose('horn',Math.min(1,phaseIn+(t-seconds)/studyClips.horn[1]))
+}
+
+;(()=>{
+ const el=id=>document.getElementById(id)
+ const results={"points": 86, "clips": ["walk", "run", "swipe", "bite", "slam", "horn", "lash"], "endpointMaxCm": [[0, 110.765, 70.2, 70.2, 70.2, 70.2, 70.2], [110.765, 0, 107.173, 107.173, 107.173, 107.173, 107.173], [70.2, 107.173, 0, 0, 0, 0, 0], [70.2, 107.173, 0, 0, 0, 0, 0], [70.2, 107.173, 0, 0, 0, 0, 0], [70.2, 107.173, 0, 0, 0, 0, 0], [70.2, 107.173, 0, 0, 0, 0, 0]], "frames": [{"seconds": 0.16, "fps": 30, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 13.566, "maxCm": 31.891}}, {"seconds": 0.16, "fps": 60, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 6.844, "maxCm": 17.884}}, {"seconds": 0.16, "fps": 120, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 3.444, "maxCm": 9.314}}, {"seconds": 0.24, "fps": 30, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 9.126, "maxCm": 35.348}}, {"seconds": 0.24, "fps": 60, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 4.58, "maxCm": 18.343}}, {"seconds": 0.24, "fps": 120, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 2.297, "maxCm": 9.074}}, {"seconds": 0.32, "fps": 30, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 6.842, "maxCm": 35.133}}, {"seconds": 0.32, "fps": 60, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 3.443, "maxCm": 18.441}}, {"seconds": 0.32, "fps": 120, "hold": {"noseCm": 44.152, "maxCm": 88.22}, "bridge": {"noseCm": 1.722, "maxCm": 9.295}}], "directCm": {"paw": 0, "chest": 27.884, "nose": 44.152, "tail": 55.716, "max": 88.22}}
+ let seconds=.24,time=.15,mode=0,lines=false,request=0,preview=true
+ const bg=el('seek')
+ function draw(){
+   for(const [letter,joined] of [['A',false],['B',true]]){
+     const state=sceneAt(time,joined,seconds)
+     el('svg'+letter).innerHTML=drawPose(state,mode,{bones:true,mass:!lines,tails:true},'horn')
+       .replaceAll('id="gl"','id="gl'+letter+'"').replaceAll('url(#gl)','url(#gl'+letter+')')
+     el('label'+letter).textContent=time<0?'拍地':time>=seconds?'上挑':joined?'保持接续':'保持原姿势'
+   }
+   bg.value=Math.round(time*1000)
+   el('moment').textContent=(time>0?'+':'')+time.toFixed(3)+' s'
+ }
+ function update(){
+   seconds=Number(el('span').value)/1000
+   bg.max=Math.round((seconds+.868)*1000)
+   const sample=results.frames.find(f=>f.seconds===seconds&&f.fps===60)
+   el('peakA').textContent=sample.hold.noseCm.toFixed(1)+' cm'
+   el('peakB').textContent=sample.bridge.noseCm.toFixed(1)+' cm'
+   for(const [id,t] of [['out',0],['enter',seconds]])el(id).style.left=(t+.45)*100/(seconds+.868+.45)+'%'
+   jump(seconds*.65);preview=true
+ }
+ function stop(){
+   if(request)cancelAnimationFrame(request)
+   request=0;el('play').textContent='播放对照'
+ }
+ function jump(t){stop();preview=false;time=t;draw()}
+ el('span').onchange=update
+ bg.oninput=()=>jump(Number(bg.value)/1000)
+ el('before').onclick=()=>jump(seconds-1/60)
+ el('after').onclick=()=>jump(seconds)
+ el('play').onclick=()=>{
+   if(request)return stop()
+   if(preview||time>=seconds+.867){time=-.45;preview=false;draw()}
+   let then=performance.now()
+   function loop(now){
+     time+=Math.max(0,Math.min(.08,(now-then)/1000))*Number(el('speed').value);then=now
+     if(time>=seconds+.868)return jump(seconds+.868)
+     draw();request=requestAnimationFrame(loop)
+   }
+   el('play').textContent='暂停';request=requestAnimationFrame(loop)
+ }
+ for(const b of document.querySelectorAll('[data-camera]'))b.onclick=()=>{
+   mode=Number(b.getAttribute('data-camera'))
+   for(const v of document.querySelectorAll('[data-camera]'))v.setAttribute('aria-pressed',String(v===b))
+   draw()
+ }
+ el('bones').onclick=()=>{lines=!lines;el('bones').setAttribute('aria-pressed',String(lines));draw()}
+ function page(){
+   const panels=Array.from(document.querySelectorAll('main>section'))
+   const active=panels.find(p=>p.id===location.hash.slice(1))||el('lab')
+   for(const p of panels)p.hidden=p!==active
+   for(const a of document.querySelectorAll('nav a')){
+    if(a.getAttribute('href')==='#'+active.id)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+   }
+   stop();window.scrollTo(0,0)
+ }
+ window.addEventListener('hashchange',page)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ update();page()
+})()
+</script></body></html>
