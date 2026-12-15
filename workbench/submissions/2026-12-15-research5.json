@@ -12,18 +12,5 @@
       {"label":"两档实测","path":"outputs/Shanhai-Research-V.html#perf"},
       {"label":"成像实验","path":"outputs/Shanhai-Research-V.html#isolated"}
     ]
-  },
-  {
-    "id":"s9-qa","role":"qa","slot":"qa","version":"V10","date":"2026-12-15",
-    "title":"渲染 04 · 跑过水岸的六秒钟",
-    "summary":"沿用 03 的动作和相机，固定 180 帧，观察树影、衣摆、踏水和转向。录像按固定步长生成，实时帧间隔在对照台单独测量。",
-    "ask":"哪一秒出现了可见的闪烁、穿插、残影或光照跳变？",
-    "cover":"work/engine4/frames/path-B.jpg",
-    "links":[
-      {"label":"六秒录像","path":"outputs/Shanhai-Render-IV-River.mp4"},
-      {"label":"跟拍复验","path":"outputs/Shanhai-Render-IV.html#run"},
-      {"label":"离屏检查","path":"work/engine4/check/measurements.md"},
-      {"label":"计时口径","path":"work/engine4/meter/README.md"}
-    ]
   }
 ]
