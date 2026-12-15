@@ -11,12 +11,15 @@ import re
 from tempfile import TemporaryDirectory
 from threading import Thread, Barrier
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlsplit
 
 if __package__:
-    from .server import Desk, identity
+    from . import catalog
+    from .server import Desk, check_live, identity
 else:
-    from server import Desk, identity
+    import catalog
+    from server import Desk, check_live, identity
 
 ROOT = Path(__file__).resolve().parents[1]
 V9_STUDY = {
@@ -232,6 +235,80 @@ class ServerTests(unittest.TestCase):
                 self.assertIn("旧稿 " + item["id"], brief)
             for item in changed:
                 self.assertNotIn(item["id"], brief)
+
+    def test_v10_and_volume_three_recover_unknown_creature_roles(self):
+        # Freeze just the affected spans of the two releases, independent of later submissions.
+        affected = {
+            "2026-12-15-v10.json": (10, 11, 13, 14, 16, 17, 19, 20, 22, 23),
+            "2026-12-15-v10-study3.json": (1, 2, 3, 4, 5),
+        }
+        missing_ids, warnings = set(), []
+        for name, numbers in affected.items():
+            source = ROOT / "workbench/submissions" / name
+            rows = json.loads(source.read_bytes())[:max(numbers)]
+            for n in numbers:
+                missing_ids.add(rows[n-1]["id"])
+                warnings.append(f"{name} 第 {n} 条 · 未知岗位")
+            # Only media paths are fixtures. Keep each original role, slot, id and row number.
+            for row in rows:
+                row.update(cover="design/" + self.cover.name,
+                           links=[dict(label="测试稿", path="outputs/Shanhai-IX.html")])
+            (self.submissions / name).write_text(json.dumps(rows), encoding="utf-8")
+
+        with running(self.root, self.data) as desk:
+            self.post(desk, "/api/save", self.review(itemId="d2-zheng-art", version="卷二"))
+            saved = self.post(desk, "/api/save", self.review(itemId="d3-zheng-moves", version="卷三", revision=1))
+            current = self.state(desk)
+            self.assertEqual(current["alerts"], [])
+            registry = catalog.load_roles()
+            legacy = {k: v for k, v in registry.items() if k not in ("creature_art", "creature_motion")}
+            role_file = self.root / "workbench/roles.json"
+            with patch.object(catalog, "ROLE_FILE", role_file):
+                role_file.write_text(json.dumps(legacy), encoding="utf-8")
+                old = self.state(desk)
+                # Updating the registry must repair this same running process.
+                role_file.write_text(json.dumps(registry), encoding="utf-8")
+                self.assertEqual(self.state(desk), current)
+            self.assertCountEqual(old["alerts"], warnings)
+            self.assertEqual({i["id"] for i in current["items"]} - {i["id"] for i in old["items"]}, missing_ids)
+            self.assertEqual(old["reviews"], saved["reviews"])
+
+        # Reopen the same private review store with today's roles and one genuine typo.
+        typo = dict(rows[0], id="typo", role="creature_moiton")
+        (self.submissions / "2026-12-16-typo.json").write_text(json.dumps([typo]), encoding="utf-8")
+        with running(self.root, self.data) as desk:
+            restored = self.state(desk)
+            self.assertEqual(restored["alerts"], ["2026-12-16-typo.json 第 1 条 · 未知岗位"])
+            self.assertEqual(restored["items"], current["items"])
+            self.assertEqual(restored["reviews"], saved["reviews"])
+            self.assertEqual(restored["revision"], 2)
+            for animal in VOLUME_TWO_ANIMALS:
+                latest = [i["id"] for i in restored["items"]
+                          if i["latest"] and i["role"] in CREATURE_ROLES and i["slot"] == animal]
+                self.assertCountEqual(latest, [f"d2-{animal}-origin", f"d2-{animal}-art", f"d3-{animal}-moves"])
+
+    def test_live_check_detects_stale_service_even_when_disk_is_clean(self):
+        disk = catalog.Catalog(ROOT)
+        role_file = self.root / "workbench/roles.json"
+        registry = catalog.load_roles()
+        del registry["creature_art"], registry["creature_motion"]
+        role_file.write_text(json.dumps(registry), encoding="utf-8")
+        with running(ROOT, self.data) as desk:
+            with patch.object(catalog, "ROLE_FILE", role_file):
+                with self.assertRaisesRegex(RuntimeError, "缺少岗位 creature_art, creature_motion"):
+                    check_live(desk.server_port, disk)
+            self.assertIn("0 条告警", check_live(desk.server_port, disk))
+
+    def test_broken_registry_is_reported_once_and_recovers(self):
+        role_file = self.root / "workbench/roles.json"
+        with running(self.root, self.data) as desk:
+            current = self.state(desk)
+            with patch.object(catalog, "ROLE_FILE", role_file):
+                for broken in ("{", "{}", '{"lead":{"group":"bad"}}'):
+                    role_file.write_text(broken, encoding="utf-8")
+                    raw, _ = self.request(desk, "/api/state", expected=503)
+                    self.assertIn("roles.json", json.loads(raw)["error"])
+            self.assertEqual(self.state(desk), current)
 
     def test_real_video_seek(self):
         with running(ROOT, self.data) as desk:

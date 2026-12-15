@@ -11,6 +11,75 @@ const server=spawn('python3',['-B','-u','-c',[
  ' finally:s.shutdown();t.join()'
 ].join('\n')],{cwd:base,stdio:['pipe','pipe','inherit']})
 server.stdout.once('data',line=>test(line.toString().trim()).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.stdin.end('\n')))
+async function testLegacyRefresh(ctx,run,$,st,initial){
+ // Both addresses are simulated. No requests go to an existing local workbench.
+ const old='http://127.0.0.1:57319/',fresh='http://127.0.0.1:57320/'
+ const moved=[],requests=[],target=run('legacyTarget'),hasDrafts=run('hasDrafts')
+ const loc=(base,hash)=>Object.assign(new URL(base+'?review=private&token=secret'+hash),{
+   replace:dest=>moved.push(dest)
+ })
+ const {creature_art,creature_motion,...roles}=initial.roles
+ const legacy={...initial,roles,items:initial.items.filter(i=>i.role in roles),
+   alerts:['2026-12-15-v10.json 第 10 条 · 未知岗位','2026-12-15-v10-study3.json 第 1 条 · 未知岗位']}
+ let reply=legacy
+ ctx.fetch=async (route,options)=>{
+   requests.push([route,options.method||'GET'])
+   return {ok:true,json:async()=>JSON.parse(JSON.stringify(reply))}
+ }
+ for(const hash of ['','#home','#next','#builds'])assert.equal(target(legacy,loc(old,hash)),fresh+hash)
+ for(const hash of ['#next?token=secret','#private','#//other.example/','#%6eext'])
+   assert.equal(target(legacy,loc(old,hash)),fresh)
+ st.clear()
+ st.set('shanhai.desk.layout','list')
+ st.set('draft.other','unrelated')
+ assert.equal(hasDrafts(),false)
+ const typo={...initial,alerts:['2026-12-16-typo.json 第 1 条 · 未知岗位']}
+ for(const [base,data] of [
+   [fresh,legacy],['http://localhost:57319/',legacy],[old,initial],[old,typo],
+   [old,{...legacy,alerts:[]}],[old,{...legacy,alerts:['封面缺失']}],
+   [old,{...legacy,roles:{...roles,creature_art}}],[old,{...legacy,roles:{...roles,creature_motion}}]
+ ]){
+   ctx.location=loc(base,'#next')
+   reply=data
+   assert.equal(target(reply,ctx.location),'')
+   await run('refresh(true)')
+   assert.equal($('light').className,'on',$('warning').textContent)
+   assert.equal($('warning').querySelectorAll('a').length,0)
+   assert.equal($('warning').textContent,reply.alerts.join('　/　'))
+   assert.deepEqual(moved,[])
+ }
+ ctx.location=loc(old,'#builds')
+ reply=legacy
+ run("openReview('project')")
+ const message='保留旧地址的未提交意见'
+ $('text').value=message;$('text').oninput();run('closeEditor()')
+ const key='shanhai.desk.draft.project.'+initial.project.version
+ const saved=st.get(key)
+ assert.equal(JSON.parse(saved).text,message)
+ assert.equal(hasDrafts(),true)
+ await run('refresh()')
+ assert.deepEqual(moved,[])
+ assert.equal(st.get(key),saved)
+ assert.equal($('warning').hidden,false)
+ const link=$('warning').querySelector('a')
+ assert.equal(link.getAttribute('href'),fresh+'#builds')
+ assert.equal(link.getAttribute('target'),'_blank')
+ assert.equal(link.getAttribute('rel'),'noopener')
+ assert($('warning').querySelector('details').textContent.includes(legacy.alerts[0]))
+ run("openReview('project')")
+ assert.equal($('text').value,message)
+ $('discard').click();run('closeEditor()')
+ assert.equal(hasDrafts(),false)
+ const storage=ctx.localStorage
+ ctx.localStorage={get length(){throw Error('storage unavailable')}}
+ assert.equal(hasDrafts(),true)
+ await run('refresh(true)')
+ assert.deepEqual(moved,[])
+ ctx.localStorage=storage
+ await run('refresh()')
+ assert.deepEqual(moved,[fresh+'#builds'])
+ assert(requests.every(([route,method])=>route==='/api/state'&&method==='GET'))
+}
 async function test(url){
  const w=dom.createWindow(await(await fetch(url)).text(),url+'/')
  const d=w.document, $=id=>d.getElementById(id)
@@ -23,12 +92,15 @@ async function test(url){
    Object.defineProperty($(id),'close',{value:()=>{$(id).open=false}})
  }
  const st=new Map()
- const ctx=vm.createContext({document:d,window:w,location:w.location,localStorage:{setItem:(k,v)=>st.set(k,v),getItem:k=>st.get(k),removeItem:k=>st.delete(k)},
+ const ctx=vm.createContext({document:d,window:w,location:w.location,localStorage:{
+ get length(){return st.size},key:n=>Array.from(st.keys())[n]??null,
+ setItem:(k,v)=>st.set(k,v),getItem:k=>st.get(k),removeItem:k=>st.delete(k)},
  fetch:(route,init={})=>fetch(url+route,{...init,headers:{...init.headers,...(init.method?{Origin:url}:{})}}),console,setInterval:()=>{},setTimeout:()=>{},clearTimeout:()=>{}})
  const fn=await(await fetch(url+'/desk.js')).text()
  const run=code=>vm.runInContext(code,ctx)
  await run(fn)
  assert.equal($('waiting').hidden,true,$('warning').textContent)
+ const initial=JSON.parse(JSON.stringify(run('state')))
  const builds=run('state.builds'),latest=run('state.items.filter(x=>x.latest)')
  const current=builds[0],previous=builds[1],hunter=latest.find(i=>i.role==='character'&&i.slot==='hunter')
  const count=()=>d.querySelectorAll('#cards article').length
@@ -131,5 +203,6 @@ async function test(url){
      }
    }
  }
- console.log('Dashboard, filters, drafts, feedback, escaping, handoff, global direction and stable pin passed.')
+ await testLegacyRefresh(ctx,run,$,st,initial)
+ console.log('Dashboard, filters, drafts, feedback, escaping, handoff, global direction, stable pin and legacy refresh passed.')
 }

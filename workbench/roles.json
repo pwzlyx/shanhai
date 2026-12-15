@@ -1,0 +1,64 @@
+{
+  "character": {
+    "name": "角色美术",
+    "group": "dev",
+    "recheck": "同视角比较灰模、材质和运动中最明显的一帧。",
+    "brief": "角色与物品美术"
+  },
+  "environment": {
+    "name": "场景美术",
+    "group": "dev",
+    "recheck": "用同一路线复查近岸细节、落脚处和遮挡。",
+    "brief": "场景与环境美术"
+  },
+  "animation": {
+    "name": "动画与骨架",
+    "group": "dev",
+    "recheck": "按同一输入看原速回放，再定格检查支撑、发力和恢复。"
+  },
+  "camera": {
+    "name": "镜头与渲染",
+    "group": "dev",
+    "recheck": "同路线对照主体边距、跟随和遮挡。"
+  },
+  "gameplay": {
+    "name": "玩法与交互",
+    "group": "dev",
+    "recheck": "重放玩家输入，检查操作反馈与恢复控制的时机。"
+  },
+  "qa": {
+    "name": "独立验收",
+    "group": "dev",
+    "recheck": "附失败样本、修正前后的结果及仍未覆盖的情况。"
+  },
+  "lead": {
+    "name": "制作统筹",
+    "group": "dev",
+    "recheck": "标明本轮采用和暂缓的范围，附可试玩版本及保留问题。"
+  },
+  "creature_design": {
+    "name": "异兽原型",
+    "group": "creature",
+    "recheck": "核对原典与改编的边界，用轮廓、栖地和日常行为验证生态与故事能否相互解释。"
+  },
+  "creature_art": {
+    "name": "异兽细部美术",
+    "group": "creature",
+    "recheck": "对照全身与部位原画，逐一核对比例、材质、连接和受力变化，在游戏视距复查辨识度。"
+  },
+  "creature_motion": {
+    "name": "异兽动作设计",
+    "group": "creature",
+    "recheck": "按步态复查走跑跳的支撑和落地，逐招对齐预兆、判定、收势与玩家可应对的时间。"
+  },
+  "world_design": {
+    "name": "猎场设计",
+    "group": "design",
+    "recheck": "对照场景布局、主视线和交手空间。"
+  },
+  "weapon_design": {
+    "name": "武器设计",
+    "group": "weapon",
+    "recheck": "用同一次遭遇检查外观辨识度、核心选择和失误代价。"
+  }
+}

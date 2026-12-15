@@ -6,20 +6,12 @@ import hashlib
 import json
 import re
 
-CREATURE_ROLES = {
-    'creature_design': '异兽原型', 'creature_art': '异兽细部美术', 'creature_motion': '异兽动作设计',
-}
+ROLE_FILE = Path(__file__).with_name('roles.json')
 SPECIES = {'zheng': '狰', 'gudiao': '蛊雕', 'kui': '夔', 'xuangui': '旋龟', 'changyou': '长右'}
 WEAPONS = {'greatsword': '巨剑', 'tangdao': '唐刀', 'bow': '弓'}
 # First-edition collective plates keep their original item and review keys.
 # Only the selection of the latest card uses the successor's slot.
 SUCCESSORS = {'v9-creatures': 'zheng', 'v9-relics': 'greatsword'}
-DESIGN_ROLES = {**CREATURE_ROLES, 'world_design': '猎场设计', 'weapon_design': '武器设计'}
-ROLES = {
-    'character': '角色美术', 'environment': '场景美术', 'animation': '动画与骨架',
-    'camera': '镜头与渲染', 'gameplay': '玩法与交互', 'qa': '独立验收', 'lead': '制作统筹',
-    **DESIGN_ROLES,
-}
 BUILD_NAMES = {1:'初版狩猎', 2:'雾谷伏狰 · 贰', 3:'材质研究', 4:'动作与骨骼',
                5:'自由练习', 6:'摆臂与镜头', 7:'跑动与环境', 8:'练功服与跟拍', 9:'形体与蒙皮',
                10:'毛皮、衣料与岩面'}
@@ -47,6 +39,25 @@ def build_number(name):
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
+class RoleConfigError(RuntimeError):
+    """Reject a broken registry before classifying submissions or writing the brief."""
+
+def load_roles():
+    # Read the same versioned file as the submission list on each refresh.
+    try:
+        roles=read_json(ROLE_FILE)
+    except (OSError, ValueError) as exc:
+        raise RoleConfigError('无法读取工作台岗位表，请检查 workbench/roles.json。') from exc
+    if not isinstance(roles,dict) or 'lead' not in roles:
+        raise RoleConfigError('workbench/roles.json 需要包含制作统筹岗位。')
+    for key,entry in roles.items():
+        if (not re.fullmatch('[a-z][a-z0-9_]{0,39}',key) or not isinstance(entry,dict)
+            or entry.get('group') not in ('dev','design','creature','weapon')
+            or any(not isinstance(entry.get(k),str) or not entry[k].strip()
+                   for k in ('name','recheck','brief') if k!='brief' or k in entry)):
+            raise RoleConfigError('workbench/roles.json 岗位定义无效 · '+key)
+    return roles
+
 def valid_asset(root, rel):
     if not isinstance(rel, str) or not rel or '\\' in rel: raise ValueError('无效文件名')
     p=Path(rel)
@@ -62,6 +73,8 @@ def valid_asset(root, rel):
 class Catalog:
     def __init__(self, root):
         self.root=Path(root).resolve()
+        self.registry=load_roles()
+        self.roles={key:r['name'] for key,r in self.registry.items()}
         self.files={}
         self.items={}
         self.alerts=[]
@@ -140,16 +153,17 @@ class Catalog:
             val=x.get(k)
             if not isinstance(val,str) or not 0<len(val.strip())<=limit:raise ValueError('请检查 '+k)
             item[k]=val.strip()
-        if item['role'] not in ROLES:raise ValueError('未知岗位')
+        if item['role'] not in self.roles:raise ValueError('未知岗位')
         slot=x.get('slot',item['role'])
         if (not isinstance(slot,str) or not re.fullmatch('[A-Za-z0-9_-]{1,60}',slot) or
             not re.fullmatch('[a-zA-Z0-9_-]{1,72}',item['id']) or item['id']=='project'):
             raise ValueError('无效编号')
         item['slot']=slot
-        item['group']='design' if item['role'] in DESIGN_ROLES else 'dev'
-        if item['role'] in CREATURE_ROLES and slot in SPECIES:
+        group=self.registry[item['role']]['group']
+        item['group']='dev' if group=='dev' else 'design'
+        if group=='creature' and slot in SPECIES:
             item['species']=SPECIES[slot]
-        if item['role']=='weapon_design' and slot in WEAPONS:
+        if group=='weapon' and slot in WEAPONS:
             item['weapon']=WEAPONS[slot]
         dt=x.get('date',path.name[:10])
         item['date']=datetime.strptime(dt,'%Y-%m-%d').strftime('%Y-%m-%d')

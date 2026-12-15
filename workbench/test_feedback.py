@@ -169,10 +169,11 @@ class FeedbackTests(unittest.TestCase):
             item = dict(ITEM, id=role, role=role, version="卷二")
             self.store.save(payload(rev, itemId=role), item)
         md = self.read_next()
-        self.assertEqual(len(set(feedback.RECHECK[r] for r in roles)), len(roles))
+        registry = feedback.load_roles()
+        self.assertEqual(len(set(registry[r]["recheck"] for r in roles)), len(roles))
         for role in roles:
-            self.assertIn(f"## P1 · {feedback.ROLES[role]} · {role}", md)
-            self.assertIn(feedback.RECHECK[role], md)
+            self.assertIn(f"## P1 · {registry[role]['name']} · {role}", md)
+            self.assertIn(registry[role]["recheck"], md)
 
 
 if __name__ == "__main__":

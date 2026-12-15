@@ -59,6 +59,22 @@ function connect(ok){
  $('light').className=ok?'on':'off'
  $('syncText').textContent=ok?'本地已连接':'重新连接'
 }
+// The pre-split server keeps its original role table in memory, but serves
+// these browser files from disk. Never forward reviews, tokens or query data.
+function legacyTarget(next,loc){
+ if(loc.origin!=='http://127.0.0.1:57319'||!next.roles.creature_design||
+    next.roles.creature_art||next.roles.creature_motion||
+    !next.alerts.some(a=>a.endsWith(' · 未知岗位')))return ''
+ const hash=['#next','#builds','#home'].includes(loc.hash)?loc.hash:''
+ return 'http://127.0.0.1:57320/'+hash
+}
+function hasDrafts(){
+ try{
+  for(let n=0;n<localStorage.length;n++)
+   if(localStorage.key(n)?.startsWith('shanhai.desk.draft.'))return true
+  return false
+ }catch{return true}
+}
 async function refresh(manual=false){
  if(loading||editing||saving)return
  loading=true
@@ -67,13 +83,26 @@ async function refresh(manual=false){
  try{
   const next=await request('/api/state')
   if(editing||saving||mutation!==stamp)return
+  const target=legacyTarget(next,location)
+  if(target&&!hasDrafts()){
+   location.replace(target)
+   return
+  }
   connect(true)
-  const changed=JSON.stringify(state)!==JSON.stringify(next)
   // Older long-running local servers still use the previous display label.
   if(next.roles.creature_motion==='异兽技能动作')next.roles.creature_motion='异兽动作设计'
+  const changed=JSON.stringify(state)!==JSON.stringify(next)
   state=next
   $('waiting').hidden=true;$('global').disabled=false
   $('warning').hidden=!state.alerts.length;$('warning').textContent=state.alerts.join('　/　')
+  if(target){
+   const warning=$('warning'),details=document.createElement('details')
+   details.innerHTML='<summary>查看旧版诊断</summary>'
+   details.appendChild(document.createTextNode(warning.textContent))
+   warning.innerHTML='旧版工作台缺少异兽岗位。未提交的草稿只保存在此地址，请先在此页保存。 '+
+    external(target,'打开完整工作台 ↗','btn outline')
+   warning.appendChild(details)
+  }
   if(changed||manual){render();renderPage()}
   if(manual)notify(changed?'已读取最新成果':'已是最新内容')
  }catch(e){

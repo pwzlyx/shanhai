@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 if __package__:
-    from .catalog import DESIGN_ROLES
+    from .catalog import load_roles
 else:
-    from catalog import DESIGN_ROLES
+    from catalog import load_roles
 
 if os.name == "nt":
     import msvcrt
@@ -28,26 +28,7 @@ class StorageError(RuntimeError):
     """Damage or a failed write requires attention, never an automatic reset."""
 
 
-ROLES = {
-    "lead": "制作统筹", "character": "角色与物品美术", "environment": "场景与环境美术",
-    "animation": "动画与骨架", "camera": "镜头与渲染", "gameplay": "玩法与交互",
-    "qa": "独立验收", **DESIGN_ROLES,
-}
 VERDICTS = {"approve": "认可", "revise": "需调整", "hold": "暂缓"}
-RECHECK = {
-    "lead": "标明本轮采用和暂缓的范围，附可试玩版本及保留问题。",
-    "character": "同视角比较灰模、材质和运动中最明显的一帧。",
-    "environment": "用同一路线复查近岸细节、落脚处和遮挡。",
-    "animation": "按同一输入看原速回放，再定格检查支撑、发力和恢复。",
-    "camera": "同路线对照主体边距、跟随和遮挡。",
-    "gameplay": "重放玩家输入，检查操作反馈与恢复控制的时机。",
-    "qa": "附失败样本、修正前后的结果及仍未覆盖的情况。",
-    "creature_design": "核对原典与改编的边界，用轮廓、栖地和日常行为验证生态与故事能否相互解释。",
-    "creature_art": "对照全身与部位原画，逐一核对比例、材质、连接和受力变化，在游戏视距复查辨识度。",
-    "creature_motion": "按步态复查走跑跳的支撑和落地，逐招对齐预兆、判定、收势与玩家可应对的时间。",
-    "world_design": "对照场景布局、主视线和交手空间。",
-    "weapon_design": "用同一次遭遇检查外观辨识度、核心选择和失误代价。",
-}
 FIELDS = {"id", "itemId", "role", "version", "title", "rating", "verdict",
           "priority", "text", "status", "createdAt", "updatedAt"}
 _PROCESS_LOCK = threading.RLock()
@@ -123,8 +104,10 @@ def _inline(value):
 def _next(state):
     """Render data as literal text, even when a player pastes Markdown or HTML."""
     queue = [r for r in state["reviews"] if r["status"] == "open"]
-    order = list(ROLES)
-    queue.sort(key=lambda r: (r["priority"], order.index(r["role"]) if r["role"] in ROLES else len(order),
+    registry = load_roles()
+    names = {key: entry.get("brief", entry["name"]) for key, entry in registry.items()}
+    order = ["lead"] + [key for key in names if key != "lead"]
+    queue.sort(key=lambda r: (r["priority"], order.index(r["role"]) if r["role"] in names else len(order),
                               r["role"], r["createdAt"]))
     lines = [
         "# 山海行 · 下一轮方向", "",
@@ -141,10 +124,10 @@ def _next(state):
         group = (r["priority"], r["role"])
         if group != last:
             role = r["role"]
-            key = role if role in ROLES else _inline(role)
-            lines.extend([f"## {r['priority']} · {ROLES.get(role, '其他岗位')} · {key}", ""])
-            if role in RECHECK:
-                lines.extend(["复验建议　" + RECHECK[role], ""])
+            key = role if role in names else _inline(role)
+            lines.extend([f"## {r['priority']} · {names.get(role, '其他岗位')} · {key}", ""])
+            if role in registry:
+                lines.extend(["复验建议　" + registry[role]["recheck"], ""])
             last = group
         rating = f"{r['rating']} / 5" if r["rating"] else "未评分"
         body = r["text"].replace("\r\n", "\n").replace("\r", "\n")

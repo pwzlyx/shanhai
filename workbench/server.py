@@ -6,10 +6,10 @@ from datetime import datetime
 from html import escape
 import argparse, hashlib, http.client, json, mimetypes, os, re, secrets, subprocess, sys, threading, time, traceback
 if __package__:
-    from .catalog import Catalog, ROLES, read_json, valid_asset
+    from .catalog import Catalog, RoleConfigError, read_json, valid_asset
     from .feedback import FeedbackStore, Conflict, StorageError
 else:
-    from catalog import Catalog, ROLES, read_json, valid_asset
+    from catalog import Catalog, RoleConfigError, read_json, valid_asset
     from feedback import FeedbackStore, Conflict, StorageError
 
 HERE=Path(__file__).resolve().parent
@@ -86,7 +86,7 @@ class Desk(ThreadingHTTPServer):
             alerts=list(c.alerts)
             if self.pin['version'] and not any(b['version']==self.pin['version'] for b in c.builds):
                 alerts.append('已标记的稳定版文件缺失，请核对版本库。')
-            return dict(self.reviews.snapshot(),items=c.ordered,roles=ROLES,builds=c.builds,
+            return dict(self.reviews.snapshot(),items=c.ordered,roles=c.roles,builds=c.builds,
                         project=c.project,cover=c.cover,alerts=alerts,pin=self.pin,token=self.secret)
     def change(self,path,payload):
         with self.mutex:
@@ -174,7 +174,7 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, TimeoutError):pass
         except Conflict as e:self.error(409,str(e))
         except (ValueError,TypeError,UnicodeError):self.error(400,'输入不完整，请核对评分、评价和优先级。')
-        except StorageError as e:self.error(503,str(e))
+        except (StorageError, RoleConfigError) as e:self.error(503,str(e))
         except Exception:
             traceback.print_exc()
             self.error(500,'无法读写项目文件，请检查本机工作目录。')
@@ -219,6 +219,29 @@ def active(port):
     except OSError:return False
     finally:conn.close()
 
+def check_live(port,catalog):
+    """Compare the running desk with disk, without printing player data or tokens."""
+    if not active(port):
+        raise RuntimeError(f'端口 {port} 没有本项目的工作台，请先启动。')
+    conn=http.client.HTTPConnection(HOST,port,timeout=5)
+    try:
+        conn.request('GET','/api/state')
+        response=conn.getresponse()
+        if response.status!=200:
+            raise RuntimeError(f'工作台状态读取失败（HTTP {response.status}）。')
+        state=json.loads(response.read())
+    finally:
+        conn.close()
+    missing=catalog.roles.keys()-state['roles'].keys()
+    extra=state['roles'].keys()-catalog.roles.keys()
+    ids={item['id'] for item in state['items']}
+    if missing or extra or ids!=catalog.items.keys() or state['alerts']:
+        reason='缺少岗位 '+', '.join(sorted(missing))+'，' if missing else ''
+        if extra:reason+='多出岗位 '+', '.join(sorted(extra))+'，'
+        raise RuntimeError(f"端口 {port} · {reason}缺少 {len(catalog.items.keys()-ids)} 份交付，"
+                           f"多出 {len(ids-catalog.items.keys())} 份交付，{len(state['alerts'])} 条告警。")
+    return f"端口 {port} · {len(state['roles'])} 个岗位，{len(ids)} 份交付，0 条告警"
+
 def launch(port,open_tab):
     if not active(port):
         logdir=HERE/'data'
@@ -242,12 +265,19 @@ def main():
     parser.add_argument('--open',action='store_true')
     parser.add_argument('--start',action='store_true')
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--live',action='store_true',help='配合 --check 核对正在运行的工作台')
     args=parser.parse_args()
+    if args.live and not args.check:parser.error('--live 需配合 --check 使用')
     if args.check:
-        c=Catalog(ROOT)
+        try:c=Catalog(ROOT)
+        except RoleConfigError as exc:sys.exit(str(exc))
         print(len(c.builds),'个可玩版本，',len(c.items),'份交付，',len(c.files),'个文件')
         for alert in c.alerts:print(alert)
         if c.alerts or not c.items or not c.builds:sys.exit(1)
+        if args.live:
+            try:print(check_live(args.port,c))
+            except (RuntimeError,OSError,ValueError,KeyError,http.client.HTTPException) as exc:
+                sys.exit(f'在线核对未通过 · {exc}')
         return
     if args.open or args.start:return launch(args.port,args.open)
     with Desk(args.port) as server:
