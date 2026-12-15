@@ -33,6 +33,12 @@ async function test(url){
  const current=builds[0],previous=builds[1],hunter=latest.find(i=>i.role==='character'&&i.slot==='hunter')
  const count=()=>d.querySelectorAll('#cards article').length
  assert.equal(count(),latest.length)
+ const studies=latest.filter(x=>/^s[0-9]+-/.test(x.id)&&['animation','character','environment','camera'].includes(x.role))
+ assert.equal($('studies').querySelectorAll('a').length,studies.length)
+ for (const study of studies){
+   assert([...$('studies').querySelectorAll('a')].some(a=>a.getAttribute('href')===study.links[0].url))
+   assert($('cards').querySelector('[data-item="'+study.id+'"] .stamp').textContent.includes('研究'))
+ }
  assert.equal(d.querySelectorAll('#versions article').length,builds.length)
  assert($('hero').textContent.includes('上一版 '+previous.version))
  assert.equal($('hero').querySelector('a').getAttribute('href'),current.play)

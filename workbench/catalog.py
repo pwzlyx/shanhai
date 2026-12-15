@@ -7,7 +7,7 @@ import json
 import re
 
 CREATURE_ROLES = {
-    'creature_design': '异兽原型', 'creature_art': '异兽细部美术', 'creature_motion': '异兽技能动作',
+    'creature_design': '异兽原型', 'creature_art': '异兽细部美术', 'creature_motion': '异兽动作设计',
 }
 SPECIES = {'zheng': '狰', 'gudiao': '蛊雕', 'kui': '夔', 'xuangui': '旋龟', 'changyou': '长右'}
 WEAPONS = {'greatsword': '巨剑', 'tangdao': '唐刀', 'bow': '弓'}

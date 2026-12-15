@@ -10,6 +10,8 @@
 
 2026-12-15 的美术决策见[模型精度与实机画面标准](work/v10/Shanhai-X-src/Shanhai-Model-Standard.md)。以 SALTLINE 为观感参照，优先验证正常游戏镜头中的模型形体和运动变形，沿用离线 Three.js。S07 材质基线保留 V9 形体与判定，近看毛向、衣料、断岸三向投影，正常视距复看。待玩家复验，保留 ST-02 未达标记录。
 
-独立设计组从[卷二手册](design/vol2/README.md)接续。creature_design 管原型生态和故事，creature_art 管部位细节，creature_motion 管动作与技能。world_design 管猎场美术，weapon_design 管装备。按兽种或装备和岗位独立收件。每次改技能要同时检查正文、moves.json、可见预兆和相关武器章。
+先读[两组并行研发及已知限制](work/lab3/README.md)和[卷三动作谱](design/vol3/README.md)。暂停事项按依赖范围执行。本阶段先做怪物自身动作，人兽交互与其联调暂缓。角色、动画、场景、镜头、独立验收按原职责并行，使用最后确认的网格、姿势表和固定机位独立交样。开发岗不转去代写设计稿。每次迭代保留各岗的验证结果和失败记录。运行 `python3 -B work/lab3/check.py`，分组缺件不阻塞其他检查。
 
-主协调人负责方案、任务分配、接口、依赖、验收和集成。按固定岗位划分工作，独立内容可并行，避免多人同时修改同一文件。可操控基线为 [Shanhai-IX.html](outputs/Shanhai-X.html)，独立实验明确标注。
+creature_design 管原型生态和故事，creature_art 管部位细节，creature_motion 管异兽自身的基础动作、特色动作与分相。world_design 管猎场美术，weapon_design 管装备的核心玩法和基础动作组合。五兽按身体结构和生态设计，在没有对手时独立完成起止与接续。武器先做空场动作。造型与世界观继承[卷二](design/vol2/README.md)，卷二技能表、moves.json 和额外蓄积设计归档，不作新开发依据。
+
+主协调人负责方案、任务分配、接口、依赖、验收和集成。按固定岗位划分工作，独立内容可并行，避免多人同时修改同一文件。可操控基线为 [Shanhai-X.html](outputs/Shanhai-X.html)，独立实验明确标注。

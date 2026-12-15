@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 卷三 · 异兽动作与并行研发
+
+[狰的动作台与五兽动作谱](outputs/Shanhai-Design-III.html) · [五兽设计稿](design/vol3/README.md) · [岗位交接与结论](work/lab3/README.md)
+
+[前肢模型 A/B](outputs/Shanhai-Zheng-Lab.html) · [断岸投影](outputs/Shanhai-Shore-Lab.html) · [同机位局部对照](outputs/Shanhai-Camera-Lab.html)
+
+下载后离线打开，或从本地工作台首页的开发组研究样件进入。狰可看七段骨架示意，五兽各有独立动作设计。开发组单独验证几何、镜头与场景。实验没有改变 V10 试玩。卷二的招式表只保留作历史参考。
+
 ## 启动
 
 下载整个项目并解压。在 Mac 上双击 [Shanhai-Desk.command](outputs/Shanhai-Desk.command)。也可以从仓库根目录执行以下命令，使用 Python 3.9 或更新版。

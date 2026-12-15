@@ -1,0 +1,265 @@
+[
+  {
+    "id": "d3-zheng-moves",
+    "role": "creature_motion",
+    "slot": "zheng",
+    "version": "卷三",
+    "title": "狰 · 前身定向，后身分路",
+    "summary": "四拍走和两次腾空起步。横挥、撕咬、拍地各有完整起落。独角随胸颈上挑，三尾依次蛇探，两外尾稳髋。 卷三设计稿。",
+    "ask": "独角抬起时是否像颅骨的一部分？中尾与左右内尾有分别弹出的感觉吗？",
+    "cover": "design/vol2/art/zheng-action.png",
+    "links": [
+      {
+        "label": "读动作分相",
+        "path": "outputs/Shanhai-Design-III.html#zheng-moves"
+      },
+      {
+        "label": "独角与五尾",
+        "path": "outputs/Shanhai-Design-III.html#identity"
+      },
+      {
+        "label": "七段动作示意",
+        "path": "outputs/Shanhai-Design-III.html#studio"
+      },
+      {
+        "label": "形体原画",
+        "path": "outputs/Shanhai-Design-II.html#zheng-art"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d3-gudiao-moves",
+    "role": "creature_motion",
+    "slot": "gudiao",
+    "version": "卷三",
+    "title": "蛊雕 · 宽翼截势，角喙接力",
+    "summary": "先在泥里拔足，迎风时骤然放翼。单翼斜竖后角从翼缘挑出，喙接着反扣。 卷三设计稿。",
+    "ask": "翼张与收能否解释角、喙和两足为何能走不同的路线？",
+    "cover": "design/vol2/art/gudiao-action.png",
+    "links": [
+      {
+        "label": "读动作分相",
+        "path": "outputs/Shanhai-Design-III.html#gudiao-moves"
+      },
+      {
+        "label": "五兽对照",
+        "path": "outputs/Shanhai-Design-III.html#principles"
+      },
+      {
+        "label": "形体原画",
+        "path": "outputs/Shanhai-Design-II.html#gudiao-art"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d3-kui-moves",
+    "role": "creature_motion",
+    "slot": "kui",
+    "version": "卷三",
+    "title": "夔 · 一蹄换压，离岩放开全身",
+    "summary": "低挪、短跃和转肩都靠一枚蹄印。单瓣压岩蓄扭，蹄一离岩才整肩甩开。 卷三设计稿。",
+    "ask": "哪一段会让你觉得独蹄也站得稳？哪一段像凭空转身？",
+    "cover": "design/vol2/art/kui-action.png",
+    "links": [
+      {
+        "label": "读动作分相",
+        "path": "outputs/Shanhai-Design-III.html#kui-moves"
+      },
+      {
+        "label": "五兽对照",
+        "path": "outputs/Shanhai-Design-III.html#principles"
+      },
+      {
+        "label": "形体原画",
+        "path": "outputs/Shanhai-Design-II.html#kui-art"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d3-xuangui-moves",
+    "role": "creature_motion",
+    "slot": "xuangui",
+    "version": "卷三",
+    "title": "旋龟 · 一片硬甲，两个不同步的末端",
+    "summary": "三足托甲，鸟颈回折探出，同侧两足让甲缘斜落。甲停了，蛇尾的反弯才完全抽开。 卷三设计稿。",
+    "ask": "肩颈、甲壳和尾梢的先后，能否让你感到甲壳沉重？",
+    "cover": "design/vol2/art/xuangui-action.png",
+    "links": [
+      {
+        "label": "读动作分相",
+        "path": "outputs/Shanhai-Design-III.html#xuangui-moves"
+      },
+      {
+        "label": "五兽对照",
+        "path": "outputs/Shanhai-Design-III.html#principles"
+      },
+      {
+        "label": "形体原画",
+        "path": "outputs/Shanhai-Design-II.html#xuangui-art"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d3-changyou-moves",
+    "role": "creature_motion",
+    "slot": "changyou",
+    "version": "卷三",
+    "title": "长右 · 四耳分听，四肢轮换悬点",
+    "summary": "耳先转向身后，身体沿单臂吊转。双膝与足趾另找支撑，松手后才能完成倒悬合拍。 卷三设计稿。",
+    "ask": "换手换脚过程中，哪一处还看不清它靠什么挂住身体？",
+    "cover": "design/vol2/art/changyou-action.png",
+    "links": [
+      {
+        "label": "读动作分相",
+        "path": "outputs/Shanhai-Design-III.html#changyou-moves"
+      },
+      {
+        "label": "五兽对照",
+        "path": "outputs/Shanhai-Design-III.html#principles"
+      },
+      {
+        "label": "形体原画",
+        "path": "outputs/Shanhai-Design-II.html#changyou-art"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s3-motion",
+    "role": "animation",
+    "slot": "animation",
+    "version": "V10",
+    "title": "狰 · 七段可拖动的骨架示意",
+    "summary": "五种基础动作，两种独有动作。可看慢放、切换视角、隐藏体块和追踪落足。骨点试验独立于 V10。",
+    "ask": "挥掌和拍地从哪个姿态开始分开？快跑的两次腾空能否看出区别？",
+    "cover": "work/v10/review/tested/side.png",
+    "links": [
+      {
+        "label": "打开动作台",
+        "path": "outputs/Shanhai-Design-III.html#studio"
+      },
+      {
+        "label": "独角与五尾",
+        "path": "outputs/Shanhai-Design-III.html#identity"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s3-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "title": "同机位看肩、腕和掌",
+    "summary": "在 V9、V10 和 V10 灰模之间切换，检查局部像素差和同倍率细节。色差只说明变化的位置。",
+    "ask": "正常视距和放大后，你最想修的是哪处轮廓？",
+    "cover": "work/v10/review/tested/tails.png",
+    "links": [
+      {
+        "label": "打开局部对照",
+        "path": "outputs/Shanhai-Camera-Lab.html"
+      },
+      {
+        "label": "测量记录",
+        "path": "work/lab3/camera/Frame-Audit.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s3-shore",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "title": "断岸在镜头里有多大",
+    "summary": "实测四种机位的断岸投影，比较绕场心转动 12° 的实验布局。只算覆盖上限，B 是投影假设。",
+    "ask": "整岸与跟拍两处画面，你更希望先改善哪一段岸线？",
+    "cover": "work/v10/review/tested/stone.png",
+    "links": [
+      {
+        "label": "看断岸投影",
+        "path": "outputs/Shanhai-Shore-Lab.html"
+      },
+      {
+        "label": "读场景研究",
+        "path": "work/lab3/environment/Valley-Study.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s3-character",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "title": "狰 · 前肢灰模 A/B 研究样件",
+    "summary": "单独检查肩肘、腕掌和趾根的立体关系。独立几何样件，未合入试玩。",
+    "ask": "前肢哪里还像拼装零件？在哪个角度最明显？",
+    "cover": "work/v10/review/tested/eye.png",
+    "links": [
+      {
+        "label": "打开几何样件",
+        "path": "outputs/Shanhai-Zheng-Lab.html"
+      },
+      {
+        "label": "原模型诊断",
+        "path": "outputs/Shanhai-Design-III.html#character"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s3-lead",
+    "role": "lead",
+    "slot": "lead",
+    "version": "V10",
+    "title": "五兽动作与并行研发",
+    "summary": "五兽 13 段特色动作进入分相评审。角色、场景、镜头与骨架各自交样，试玩仍为 V10。",
+    "ask": "哪一条最像这头异兽，哪一条还可以任意换给别的兽？",
+    "cover": "work/v10/review/tested/lock.png",
+    "links": [
+      {
+        "label": "动作台",
+        "path": "outputs/Shanhai-Design-III.html#studio"
+      },
+      {
+        "label": "并行研发记录",
+        "path": "work/lab3/README.md"
+      },
+      {
+        "label": "五兽内核",
+        "path": "outputs/Shanhai-Design-III.html#principles"
+      },
+      {
+        "label": "V10 试玩",
+        "path": "outputs/Shanhai-X.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s3-qa",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "title": "7,007 个姿态采样与复测入口",
+    "summary": "七段骨点每段检查 1,001 个时点。分别复核掌印、腾空、颌点、角尖与五条尾链。实机蒙皮和受力仍待验证。",
+    "ask": "骨点通过后，原速观察最不自然的是哪一拍？",
+    "cover": "work/v10/review/tested/clay-beast.png",
+    "links": [
+      {
+        "label": "复测入口",
+        "path": "work/lab3/CHECKS.md"
+      },
+      {
+        "label": "动作台",
+        "path": "outputs/Shanhai-Design-III.html#studio"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

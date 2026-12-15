@@ -26,7 +26,7 @@ V9_STUDY = {
 CREATURE_ROLES = {
     "creature_design": ("origin", "异兽原型"),
     "creature_art": ("art", "异兽细部美术"),
-    "creature_motion": ("moves", "异兽技能动作"),
+    "creature_motion": ("moves", "异兽动作设计"),
 }
 VOLUME_TWO_ANIMALS = ("zheng", "gudiao", "kui", "xuangui", "changyou")
 VOLUME_TWO_WEAPONS = ("greatsword", "tangdao", "bow")

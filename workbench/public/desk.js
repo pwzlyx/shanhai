@@ -69,6 +69,8 @@ async function refresh(manual=false){
   if(editing||saving||mutation!==stamp)return
   connect(true)
   const changed=JSON.stringify(state)!==JSON.stringify(next)
+  // Older long-running local servers still use the previous display label.
+  if(next.roles.creature_motion==='异兽技能动作')next.roles.creature_motion='异兽动作设计'
   state=next
   $('waiting').hidden=true;$('global').disabled=false
   $('warning').hidden=!state.alerts.length;$('warning').textContent=state.alerts.join('　/　')
@@ -111,6 +113,18 @@ function hero(){
   </div>
   ${state.cover?'<div class="credit">设定原画　/　洄水滩</div>':''}`
 }
+const isStudy=item=>item.group==='dev' && /^s[0-9]+-/.test(item.id)
+function studies(){
+ const host=$('studies')
+ const slots=['animation','character','environment','camera']
+ const latest=state.items.filter(i=>i.latest&&isStudy(i))
+ const links=slots.flatMap(r=>latest.filter(i=>i.role===r)).map(i=>{
+  const first=i.links[0]
+  return external(first.url,esc(first.label)+icon('out'),'studyLink')
+ })
+ host.hidden=!links.length
+ host.innerHTML=links.length?'<strong>开发组研究样件</strong><span>独立于试玩</span>'+links.join(''):''
+}
 const mine=id=>state.reviews.filter(x=>x.itemId===id)
 const itemById=id=>id==='project'?state.project:state.items.find(i=>i.id===id)
 function tab(label,value,n,chosen,attr){
@@ -131,7 +145,7 @@ function card(item){
  const flag=r?`<span class="flag ${r.verdict}">${r.rating?icon('star')+' '+r.rating+' · ':''}${labels[r.verdict]}</span>`:'<span class="flag"><b></b>待评价</span>'
  return `<article class="card" data-item="${item.id}">
   <button class="thumb" data-edit="${item.id}" aria-label="查看并评价 ${esc(item.title)}">
-   ${itemImg(item)}<span class="stamp">${isDesign?'设定':'实机'} · ${esc(item.version)}</span>
+   ${itemImg(item)}<span class="stamp">${isDesign?'设定':isStudy(item)?'研究':'实机'} · ${esc(item.version)}</span>
   </button>
   <div class="inner">
    <div class="owner"><span>${icon(isDesign?'pen':'cube')}${titleFor(item)}</span>${flag}</div>
@@ -216,7 +230,7 @@ function render(){
  const n=state.reviews.filter(x=>x.status==='open').length
  $('num').textContent=n;$('num').hidden=!n
  roleOptions($('role'));roleOptions($('reviewRole'))
- hero();renderCards();renderQueue();versions()
+ hero();studies();renderCards();renderQueue();versions()
 }
 function textHint(msg){
  $('formMessage').textContent=msg;$('formMessage').hidden=!msg

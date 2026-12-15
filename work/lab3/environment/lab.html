@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>山海行 · 洄水滩断岸投影实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--night:#0d1618;--card:#162326;--edge:#324144;--text:#eee9da;--quiet:#adbfbd;--a:#ffd079;--b:#58e0ce;--shared:#e6edee;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 0 0,#233635 0%,transparent 57%),var(--night);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(94%,1460px);margin:auto;padding:26px 0 42px}
+h1,h2,h3,p,figure{margin:0}
+header,.line,.readout,.tools,.row,.legend,.heading{display:flex;align-items:center;gap:12px}
+header,.tools,.line,.heading{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;gap:13px;align-items:center;color:var(--text);font:600 19px/1.2 var(--serif);letter-spacing:.14em}
+.stamp{display:grid;place-items:center;width:35px;height:35px;border:1px solid #d07958;color:#ffdac1;background:#853820;box-shadow:inset 0 0 0 2px #713120;font:600 20px var(--serif);letter-spacing:0;transform:rotate(-4deg)}
+.eyebrow{font-size:12px;color:var(--quiet);letter-spacing:.14em}
+.num{font:500 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.heading{padding:20px 0 19px}
+h1{font:500 clamp(26px,2.6vw,38px)/1.35 var(--serif);letter-spacing:.055em}
+.heading p{color:var(--quiet);margin-top:5px}
+strong{color:var(--text);font-weight:600}
+small{color:var(--quiet);font-size:12px}
+button{appearance:none;font:inherit;font-size:14px;cursor:pointer;color:var(--text);background:none;border:0;line-height:1.3}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+button:hover{background-color:#ffffff0c}
+.panel{background:#111c1eee;border:1px solid var(--edge);min-width:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,354px);gap:16px;align-items:start}
+.tools{padding:11px 15px;flex-wrap:wrap}
+.tools .num{color:var(--a)}
+h2,h3{font-size:16px;letter-spacing:.025em;font-weight:550}
+.modes{display:flex;gap:3px;background:#0a1315;border:1px solid var(--edge);padding:3px;border-radius:6px}
+.modes button{padding:7px 11px;border-radius:3px;color:var(--quiet)}
+.modes button[aria-pressed=true]{background:#354447;color:white}
+.modes button[data-mode=A][aria-pressed=true]{color:var(--a);background:#513e24}
+.modes button[data-mode=B][aria-pressed=true]{color:var(--b);background:#184743}
+.frame{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#080e10;user-select:none;touch-action:pan-y;cursor:crosshair}
+.frame img,.frame canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.frame canvas{opacity:.62}
+.legend{flex-wrap:wrap;gap:12px;font-size:13px;color:var(--quiet)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:currentColor}
+.a{color:var(--a)}.b{color:var(--b)}.shared{color:var(--shared)}
+.controls{padding:11px 16px 7px;flex-wrap:wrap}
+label{white-space:nowrap;color:var(--quiet);font-size:13px;display:flex;align-items:center;gap:8px}
+input{width:100px;accent-color:var(--a)}
+output{min-width:35px}
+.caption{font-size:13px;color:var(--quiet);line-height:1.65;padding:0 16px 13px;min-height:34px}
+#hint{color:#f0dcc1}
+aside .line{padding:14px 15px 8px}
+nav{padding:0 7px 8px;display:grid;gap:3px}
+.shot{display:flex;align-items:center;text-align:left;width:100%;gap:12px;min-height:72px;padding:9px;border:1px solid transparent;border-radius:3px}
+.shot[aria-pressed=true]{border-color:#927346;background:#352f2466}
+.shot img{width:30%;aspect-ratio:16/9;object-fit:cover;border:1px solid #77817d42}
+.shot .stats{flex:1;min-width:0;display:grid;gap:4px}
+.shot .name{font-size:14px;color:var(--text);font-weight:550}
+.shot[aria-pressed=true] .name{color:var(--a)}
+.shot .value{display:grid;grid-template-columns:9px 1fr 56px;align-items:center;gap:6px;text-align:right;font-size:12px}
+.track{height:3px;background:#ffffff0e}
+.track i{display:block;background:currentColor;height:100%}
+.readout{background:linear-gradient(110deg,#23302d,#182628);padding:15px 17px;display:grid;gap:5px;border-top:1px solid var(--edge)}
+#difference{font-size:clamp(23px,2vw,28px);font-weight:500;line-height:1.4}
+#difference span{font:inherit;font-family:var(--mono);font-size:1.12em}
+#interpretation{color:#d7dfd9;font-size:14px;margin-top:4px}
+#pixelCount{font-size:12px;color:#a9b9b7}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.plan,.next{padding:19px 21px}
+.plan{display:grid;grid-template-columns:minmax(140px,34%) 1fr;gap:18px;align-items:center}
+#map{width:100%;aspect-ratio:1;display:block;background:#0e1b1d;border:1px solid #324648}
+.study h2{font:600 21px/1.45 var(--serif);margin-bottom:7px}
+.study p,.method{font-size:14px;color:var(--quiet)}
+.plan .legend{margin-top:8px;font-size:12px}
+.next{display:grid;align-content:center}
+.next .eyebrow{color:var(--a);margin-bottom:6px}
+details{margin-top:18px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:12px 4px}
+summary{width:fit-content;cursor:pointer;color:#d9ddd4;font-size:14px}
+.method{max-width:95ch;line-height:1.9}
+.method p{margin:10px 0}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;color:var(--quiet);font-size:12px}
+@media(max-width:1060px){
+ .workspace{grid-template-columns:minmax(0,1fr) 265px;gap:10px}
+ main{width:96%;padding-top:15px}
+ .shot{min-height:63px;gap:9px;padding:7px}
+ .tools{padding:9px}
+ .modes button{padding:7px}
+ .readout{padding:12px}
+ .study{gap:10px}
+ .plan,.next{padding:14px}
+ .plan{grid-template-columns:125px 1fr;gap:12px}
+}
+@media(max-width:860px){
+ .workspace,.study{grid-template-columns:1fr}
+ .workspace{display:flex;flex-direction:column}
+ .workspace>*{width:100%}
+ aside{display:grid;grid-template-columns:1fr}
+ nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .shot{display:grid;gap:6px}
+ .shot img{width:100%}
+ .shot .stats{width:100%}
+ .plan{grid-template-columns:minmax(120px,26%) 1fr}
+ .heading{padding:14px 4px}
+ .heading .eyebrow{display:none}
+ .study{margin-top:10px}
+}
+@media(max-width:560px){
+ body{font-size:14px}
+ main{width:94%}
+ header{padding-bottom:11px}
+ .brand{font-size:17px;letter-spacing:.05em;gap:10px}
+ .eyebrow{font-size:11px;letter-spacing:.05em}
+ .stamp{width:30px;height:30px}
+ .tools{gap:6px}
+ .modes{width:100%}
+ .modes button{font-size:13px;flex:1;white-space:nowrap;padding:8px 4px}
+ .controls{padding:9px 11px;gap:6px}
+ .caption{padding:0 11px 12px}
+ .legend{font-size:12px;gap:7px}
+ .shot{padding:4px}
+ .shot .name{font-size:13px}
+ .shot .value{grid-template-columns:8px 1fr 47px;font-size:11px;gap:2px}
+ .plan{grid-template-columns:1fr}
+ #map{width:min(76%,235px);margin:auto}
+ .study h2{font-size:19px}
+ .heading p{font-size:13px}
+}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="stamp" aria-hidden="true">山</span>山海行 · 洄水滩</div><span class="eyebrow">环境研究　/　V10</span></header>
+<div class="heading"><div><h1>断岸占了多少画面？</h1>
+<p>同一段岩岸，特写中的投影约为锁定镜头的 <strong id="magnification">15 倍</strong>。试试把它往西挪。</p></div>
+<span class="eyebrow">22,777 个三角面　·　1280 × 720</span></div>
+<div class="workspace">
+<section class="panel">
+  <div class="tools"><div class="row"><span class="num" id="sequence">01</span><h2 id="shotTitle">交锋锁定</h2></div>
+    <div class="modes" aria-label="显示图层">
+      <button data-mode="photo">原帧</button>
+      <button data-mode="A" aria-pressed="true">A 现状</button>
+      <button data-mode="B">B 西移</button>
+      <button data-mode="delta">差异</button>
+    </div>
+  </div>
+  <figure>
+   <div class="frame" id="stage"><img id="photo" alt="V10 交锋锁定的原始离屏帧" draggable="false"><canvas id="overlay" width="1280" height="720" aria-hidden="true"></canvas></div>
+   <figcaption>
+    <div class="line controls"><div id="legend" class="legend"></div>
+      <label>遮罩浓度<input type="range" id="alpha" min="0" max="100" value="62" step="1"><output class="num" id="percent" for="alpha">62%</output></label></div>
+    <div class="caption"><span id="hint"></span> <span id="context"></span></div>
+   </figcaption>
+  </figure>
+</section>
+<aside class="panel">
+ <div class="line"><h2>投影面积上限</h2><small>占全帧比例</small></div>
+ <nav aria-label="选择研究机位" id="shots"></nav>
+ <div class="readout" aria-live="polite">
+  <small>西移 12° 后的变化</small>
+  <div id="difference"></div><div class="num" id="pixelCount"></div>
+  <p id="interpretation"></p>
+ </div>
+</aside>
+</div>
+<div class="study">
+ <section class="panel plan">
+   <canvas id="map" width="512" height="512" role="img" aria-label="断岸俯视图，标出原位置、西移位置及当前相机方向"></canvas>
+   <div><h2>只挪岩石，镜头不动</h2>
+   <p>把断岸绕场心向西转 12°，高度和半径不变。底图始终是 V10 原帧，B 只展示几何投影。水路、树木和光照没有跟着重排。</p>
+   <div class="legend"><span class="a"><i></i>A 现状</span><span class="b"><i></i>B 西移</span><span>△ 镜头朝向</span></div>
+   </div>
+ </section>
+ <section class="panel next">
+  <div class="eyebrow">试验结论</div>
+  <h2>整段西移，收益集中在侧跑</h2>
+  <p>锁定时增加不足 1 个百分点，岩面特写却少了近四分之一幅画面。建议保留主岩位置，先在六米浅湾试排矮石，打断近水处重复的白穗。横移三米，看近石能否遮住再露出岩下亮水。</p>
+ </section>
+</div>
+<details>
+ <summary>测量方法和适用范围</summary>
+ <div class="method">
+  <p>四张底图取自《山海行》V10 材质对照页中的原版彩色帧。A 采用原位置。B 把标记为 studyStone 的断岸网格绕世界坐标正 Y 轴旋转 12°，重算每个三角面的投影。两组共用原相机和原始动作时刻，没有生成 B 的游戏画面。</p>
+  <p>按 60 帧每秒重放，侧跑取第 84 帧，另三张取第 90 帧。剔除水下部分，在相机近远平面裁剪，按像素中心统计三角面并集。每个像素只计一次，分母为 921,600。数值按未四舍五入的面积相减。</p>
+  <p>投影包含被植被、猎人和狰挡住的部分，不含阴影、倒影和其他岸石。人物上的色带表示断岸位于相同视线方向。面积上限不能代替可见像素、清晰度或帧率。俯视图上方为北，网格间距 5 米，白点为场心。</p>
+ </div>
+</details>
+<footer><span>山海行　/　章莪山 · 西北岸</span><span>按住画面查看原帧　·　数字键 1–4 切换机位</span></footer>
+</main>
+<script id="measurements" type="application/json">__SHORE_MEASUREMENTS__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const {width,height,views,map}=JSON.parse($('measurements').textContent)
+const copies={
+ lock:['交锋锁定','留意狰背后的色带。','西移后，投影多落在左侧林地。脚下泥滩的轮廓仍然不变。'],
+ side:['侧面跟跑','沿腰际追踪岸线。','西端转进镜头，白穗后的岩影变宽。实际露出多少仍取决于芒草和树丛的遮挡。'],
+ bank:['断岸全景','看岩下露水的空隙。','主岩向画面左侧偏移。右侧让出的空间，需要连同水流和植被重新安排。'],
+ stone:['岩面特写','看中央断口的长度。','固定的观物镜头偏离主岩。特写损失最大，不能用这张图推断整片水岸会更空。']
+}
+const colors={A:[255,208,121],B:[88,224,206],shared:[230,237,238]}
+const legends={photo:[],A:[['a','原位投影']],B:[['b','西移投影 · 假设']],delta:[['a','仅 A'],['b','仅 B'],['shared','重合']]}
+let mode='A', hold=false
+const modeButtons=Array.from(document.querySelectorAll('[data-mode]'))
+const area=width*height
+const share=n=>(n*100/area).toFixed(2)+'%'
+function unpack(str,size){
+ const bytes=Uint8Array.from(atob(str),c=>c.charCodeAt(0))
+ const view=new DataView(bytes.buffer),mask=new Uint8Array(size)
+ for(let i=0;i<bytes.length;i+=8){
+  const start=view.getUint32(i,true),count=view.getUint32(i+4,true)
+  mask.fill(1,start,start+count)
+ }
+ return mask
+}
+function decode(obj,size){
+ return {A:unpack(obj.A,size),B:unpack(obj.B,size)}
+}
+function paint(canvas,bits,layer){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height
+ ctx.clearRect(0,0,w,h)
+ if(layer==='photo')return
+ const image=ctx.createImageData(w,h), data=image.data
+ for(let i=0;i<bits.A.length;i++){
+  const a=bits.A[i],b=bits.B[i]
+  if(layer==='delta'?!(a||b):!bits[layer][i])continue
+  const key=layer==='delta'?(a&&b?'shared':a?'A':'B'):layer
+  const rgb=colors[key],m=key==='shared'?null:bits[key]
+  const edge=m&&(!m[i-w]||!m[i+w]||i%w===0||i%w===w-1||!m[i-1]||!m[i+1])
+  data[4*i]=rgb[0];data[4*i+1]=rgb[1];data[4*i+2]=rgb[2]
+  data[4*i+3]=edge?255:key==='shared'?138:207
+ }
+ ctx.putImageData(image,0,0)
+}
+const planMask=document.createElement('canvas')
+planMask.width=planMask.height=map.mapSize
+paint(planMask,decode(map,map.mapSize**2),'delta')
+function plan({origin,heading}){
+ const canvas=$('map'),ctx=canvas.getContext('2d'),s=canvas.width
+ const xy=v=>(.5+(v-map.center)/map.span)*s
+ ctx.clearRect(0,0,s,s)
+ ctx.lineWidth=2
+ ctx.strokeStyle='#304448';ctx.beginPath()
+ for(let v=-25;v<=10;v+=5){
+  ctx.moveTo(xy(v),0);ctx.lineTo(xy(v),s);ctx.moveTo(0,xy(v));ctx.lineTo(s,xy(v))
+ }
+ ctx.stroke();ctx.drawImage(planMask,0,0)
+ ctx.fillStyle='#f6ebd8';ctx.font='600 32px system-ui';ctx.fillText('N ↑',19,43)
+ ctx.beginPath();ctx.arc(xy(0),xy(0),6,0,2*Math.PI);ctx.fill()
+ ctx.save();ctx.translate(xy(origin[0]),xy(origin[1]));ctx.rotate(heading)
+ ctx.beginPath();ctx.moveTo(0,-28);ctx.lineTo(17,17);ctx.lineTo(0,9);ctx.lineTo(-17,17);ctx.closePath()
+ ctx.strokeStyle='#0d171a';ctx.lineWidth=7;ctx.stroke();ctx.fill()
+ ctx.restore()
+}
+let bits
+function opacity(){
+ const value=Number($('alpha').value)
+ $('percent').textContent=value+'%'
+ $('overlay').style.opacity=hold?0:value/100
+}
+function layer(m){
+ mode=m;hold=false
+ modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(m===b.getAttribute('data-mode'))))
+ $('alpha').disabled=m==='photo'
+ $('legend').innerHTML=legends[m].map(([type,label])=>'<span class="'+type+'"><i></i>'+label+'</span>').join('')||'V10 原始离屏帧'
+ $('context').textContent=m==='photo'?'选择 A 或 B 叠加断岸投影。':m==='A'?'投影包含被遮挡的部分，按住画面看原帧。':'B 只模拟断岸位置，底图始终为 A 的原帧。'
+ paint($('overlay'),bits,mode);opacity()
+}
+const nav=$('shots')
+for(const [i,v] of views.entries()){
+ const btn=document.createElement('button')
+ btn.className='shot'
+ const img=new Image();img.src=v.frame;img.alt='';btn.appendChild(img)
+ const s=document.createElement('span');s.className='stats'
+ s.innerHTML='<span class="name">'+copies[v.id][0]+'</span>'+['A','B'].map(k=>'<span class="value num '+k.toLowerCase()+'"><span>'+k+'</span><span class="track"><i style="width:'+share(v['area'+k])+'"></i></span><span>'+share(v['area'+k])+'</span></span>').join('')
+ btn.setAttribute('aria-label',copies[v.id][0]+'，A '+share(v.areaA)+'，B '+share(v.areaB))
+ btn.appendChild(s);btn.onclick=()=>select(i);nav.appendChild(btn)
+}
+function select(i){
+ const v=views[i],words=copies[v.id]
+ $('photo').src=v.frame
+ $('photo').alt='V10 '+words[0]+'的原始离屏帧'
+ $('shotTitle').textContent=words[0]
+ $('sequence').textContent='0'+(i+1)
+ for(const [j,btn] of Array.from(nav.children).entries())btn.setAttribute('aria-pressed',String(j===i))
+ const change=v.areaB-v.areaA
+ $('difference').innerHTML='<span class="'+(change>0?'b':'a')+'">'+(change>=0?'+':'−')+(Math.abs(change)*100/area).toFixed(2)+'</span> 个百分点'
+ $('pixelCount').textContent='A '+v.areaA.toLocaleString('en-US')+' px  →  B '+v.areaB.toLocaleString('en-US')+' px'
+ $('hint').textContent=words[1];$('interpretation').textContent=words[2]
+ bits=decode(v,area);plan(v);layer(mode)
+}
+modeButtons.forEach(button=>button.onclick=()=>layer(button.getAttribute('data-mode')))
+$('alpha').oninput=opacity
+$('stage').onpointerdown=e=>{if(e.button===0){$('stage').setPointerCapture(e.pointerId);hold=true;opacity()}}
+function release(){hold=false;opacity()}
+$('stage').onlostpointercapture=release
+$('stage').onpointerup=release
+$('stage').onpointercancel=release
+window.addEventListener('blur',release)
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(/^[1-4]$/.test(e.key)){select(Number(e.key)-1);e.preventDefault()}
+})
+const requested=views.findIndex(v=>v.id===location.hash.slice(1))
+select(requested<0?0:requested)
+</script>
+</body></html>
