@@ -164,13 +164,14 @@ class FeedbackTests(unittest.TestCase):
             restarted.save(payload(), ITEM)
 
     def test_design_roles_have_distinct_handoffs(self):
-        roles = ["world_design", "weapon_design", "creature_design"]
+        roles = ["world_design", "weapon_design", "creature_design", "creature_art", "creature_motion"]
         for rev, role in enumerate(roles):
-            item = dict(ITEM, id=role, role=role, version="卷一")
+            item = dict(ITEM, id=role, role=role, version="卷二")
             self.store.save(payload(rev, itemId=role), item)
         md = self.read_next()
+        self.assertEqual(len(set(feedback.RECHECK[r] for r in roles)), len(roles))
         for role in roles:
-            self.assertIn(role, md)
+            self.assertIn(f"## P1 · {feedback.ROLES[role]} · {role}", md)
             self.assertIn(feedback.RECHECK[role], md)
 
 

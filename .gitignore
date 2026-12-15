@@ -18,3 +18,8 @@ work/v9/review/tested/*
 !work/v9/review/tested/*.jpg
 outputs/*.bundle
 outputs/*Workbench*.zip
+work/v10/verify/
+work/v10/review/*
+!work/v10/review/tested/
+work/v10/review/tested/*
+!work/v10/review/tested/*.png

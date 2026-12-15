@@ -9,6 +9,11 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+if __package__:
+    from .catalog import DESIGN_ROLES
+else:
+    from catalog import DESIGN_ROLES
+
 if os.name == "nt":
     import msvcrt
 else:
@@ -26,8 +31,7 @@ class StorageError(RuntimeError):
 ROLES = {
     "lead": "制作统筹", "character": "角色与物品美术", "environment": "场景与环境美术",
     "animation": "动画与骨架", "camera": "镜头与渲染", "gameplay": "玩法与交互",
-    "qa": "独立验收", "creature_design": "异兽设计", "world_design": "猎场美术",
-    "weapon_design": "装备与玩法",
+    "qa": "独立验收", **DESIGN_ROLES,
 }
 VERDICTS = {"approve": "认可", "revise": "需调整", "hold": "暂缓"}
 RECHECK = {
@@ -38,7 +42,9 @@ RECHECK = {
     "camera": "同路线对照主体边距、跟随和遮挡。",
     "gameplay": "重放玩家输入，检查操作反馈与恢复控制的时机。",
     "qa": "附失败样本、修正前后的结果及仍未覆盖的情况。",
-    "creature_design": "对照异兽轮廓、动作预兆和玩家可辨认的应对时机。",
+    "creature_design": "核对原典与改编的边界，用轮廓、栖地和日常行为验证生态与故事能否相互解释。",
+    "creature_art": "对照全身与部位原画，逐一核对比例、材质、连接和受力变化，在游戏视距复查辨识度。",
+    "creature_motion": "按步态复查走跑跳的支撑和落地，逐招对齐预兆、判定、收势与玩家可应对的时间。",
     "world_design": "对照场景布局、主视线和交手空间。",
     "weapon_design": "用同一次遭遇检查外观辨识度、核心选择和失误代价。",
 }

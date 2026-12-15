@@ -1,0 +1,295 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>山海行 · 雾谷伏狰 ︱ 拾</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--ink:#071d23;--gold:#f7daa0;--white:#fff4d9;--song:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--kai:"Kaiti SC",STKaiti,KaiTi,var(--song);--s:clamp(13px,1.95vh,22px)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--white);font:var(--s) var(--song);touch-action:none}
+[hidden]{display:none!important}
+canvas,#film,#wash,#vignette,#hit,#intro,#fight,#float,#modal,#load{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#world{pointer-events:auto;display:block;outline:none}
+#film{opacity:.029;mix-blend-mode:overlay}
+#vignette{background:radial-gradient(ellipse 78% 78% at 50% 42%,transparent 56%,#1016184f 100%),linear-gradient(#10141920,transparent 16%,transparent 75%,#0e131a34)}
+#intro{background:linear-gradient(90deg,rgba(2,21,24,.91) -4%,rgba(4,24,27,.61) 11%,rgba(3,22,27,.15) 27%,transparent 46%),linear-gradient(0deg,#021519bd,transparent 23%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;pointer-events:auto;transition:filter .2s,transform .2s,color .2s}
+button:focus-visible{outline:1px solid var(--gold);outline-offset:5px}
+button:hover{filter:brightness(1.2);color:#fff;transform:translateY(-2px)}
+button:active{transform:translateY(1px)}
+#tools{position:absolute;right:3.1vw;top:4.6vh;display:flex;gap:.88em;align-items:center;z-index:4}
+.icon{width:2.53em;height:2.53em;display:grid;place-items:center;background:#061d25a8;border:1px solid #fff2c589;border-radius:50%;box-shadow:0 1px 8px #0b16151a}
+.icon svg{stroke:currentColor;stroke-width:1.5;fill:none;width:1.36em;height:1.36em;stroke-linejoin:round;stroke-linecap:round}
+#sound.off .soundwave,#sound:not(.off) .mute{display:none}
+#mast{position:absolute;top:7.7vh;left:4.75vw;display:flex;gap:.62em;align-items:flex-start}
+#logo{width:19.5vh;height:49vh;filter:drop-shadow(0 .4em .65em #0015187a);margin-left:-1.15vh}
+#logo svg{height:100%;width:100%;overflow:visible;filter:url(#brush)}
+#seal{font:700 1.24em var(--kai);writing-mode:vertical-rl;padding:.15em .08em .22em;margin-top:2.3vh;color:#ffdfb6;letter-spacing:.13em;border:2px solid #ed552e;box-shadow:inset 0 0 0 1px #f9b680;background:#b22b19;border-radius:.2em;transform:rotate(5deg)}
+#chapter{writing-mode:vertical-rl;letter-spacing:.26em;margin-top:2.4vh;font-size:1.08em;text-shadow:0 1px 5px #052025}
+#menu{position:absolute;left:4.6vw;top:62%;width:clamp(165px,26.5vh,310px);text-align:center}
+.cta{font:700 1.46em var(--kai);letter-spacing:.19em;padding-left:.19em;position:relative;width:100%;height:2.66em;text-shadow:1px 1px 3px #641404;isolation:isolate}
+.cta:before,.cta:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(96deg,#a82b15,#cc4221 51%,#9c2714);clip-path:polygon(0 12%,10% 8%,5% 4%,78% 2%,95% 0,89% 6%,100% 7%,96% 43%,99% 36%,95% 76%,98% 91%,80% 92%,87% 96%,10% 100%,15% 94%,0 95%,4% 60%,1% 62%,4% 32%)}
+.cta:after{inset:9% 4% 10%;border-block:1px solid #f5c3789c;clip-path:none;background:none}
+.cta span{display:inline-block;font:normal .9em var(--song);color:var(--gold);margin-left:.3em}
+.link{font-size:1.07em;letter-spacing:.14em;padding:.48em;color:var(--white);text-shadow:0 1px 4px #031718}
+#help{margin-top:1.1vh;font-weight:bold}
+#help:before,#help:after{content:"";width:1.33em;height:1px;background:#efcf998e;display:inline-block;vertical-align:middle;margin:0 .6em}
+#difficulty{color:#f6d9a7;display:block;margin:.5vh auto 0;font-size:.94em}
+#quote{position:absolute;bottom:6vh;right:4.15vw;text-align:right;text-shadow:0 2px 6px #001a1c,0 0 15px #001a1c}
+#quote strong{font:normal 4.8em "STXingkai","Xingkai SC",var(--kai);display:inline-block;margin-right:.08em}
+#quote small{font:normal .94em var(--song);letter-spacing:.35em;border-left:1px solid #f9db9c;padding:.38em 0 .38em 1em;vertical-align:1.4em;color:var(--gold)}
+#quote p{font:1.1em var(--kai);letter-spacing:.1em;margin:.44em 0}
+#quote footer{font-size:.82em;letter-spacing:.22em;color:var(--gold);margin-top:1.2em}
+#demo{position:absolute;left:4.8vw;bottom:4vh;font-size:.94em;color:var(--gold);letter-spacing:.14em}
+#demo:before{content:"▷";font-size:1.25em;margin-right:.56em}
+#take{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:.58em 1.3em;background:#081f25be;color:var(--gold);border:1px solid #ead39c84;letter-spacing:.12em}
+#best{position:absolute;left:50%;transform:translateX(-50%);bottom:4.6vh;color:var(--gold);letter-spacing:.12em}
+#fight{background:linear-gradient(#0a141857,transparent 16%,transparent 82%,#09171a65);text-shadow:0 1px 4px #0009}
+#boss{position:absolute;left:50%;transform:translateX(-50%);width:min(42vw,68vh);text-align:center;top:2.6vh}
+#boss strong{font:700 1.82em var(--kai);vertical-align:middle;margin:0 .55em}
+#boss .orn{display:inline-block;vertical-align:middle;width:18%;height:1px;background:linear-gradient(90deg,transparent,var(--gold));position:relative}
+#boss .orn:after{content:"";width:.41em;height:.41em;background:var(--gold);transform:rotate(45deg);position:absolute;right:0;top:-.19em}
+#boss .orn:last-child{transform:rotate(180deg)}
+.bar{position:relative;background:#061419db;box-shadow:0 0 0 1px #ebd598a6,0 2px 5px #0006;height:.58em;margin:.57em 0;transform:skewX(-19deg);padding:1px}
+.bar b{display:block;height:100%;transform-origin:left;transition:transform .11s;background:linear-gradient(90deg,#8f1f18,#fa5738)}
+#stagger{height:.29em;width:68%;margin:.49em auto 0}
+#stagger b{background:#ffdd8a}
+#bstate{color:#ffe7b0;font:bold 1.13em var(--kai);letter-spacing:.16em;margin-top:.56em;display:inline-block;background:linear-gradient(90deg,transparent,#10222caa 26%,#10222caa 74%,transparent);padding:.29em 2em}
+#bstate:empty{display:none}
+#status{position:absolute;left:3.4vw;top:4vh;min-width:16vw}
+#status .blade{font:700 1.33em var(--kai);color:#ffedc2}
+#status .bar{width:19vw;height:.7em}
+#status #stamina{width:14vw;height:.4em}
+#hp{background:linear-gradient(90deg,#398d81,#8dffe5)}
+#sp{background:#ffce6d}
+#hpnum{float:right;font:1em Georgia,serif;padding-top:.24em;font-variant-numeric:tabular-nums}
+#clock{font:1em Georgia;letter-spacing:.09em}
+#flask{position:absolute;bottom:5.5vh;left:3.45vw;display:flex;align-items:center;gap:.63em;font:1.1em var(--kai)}
+#flask svg{height:2.85em;width:2.85em}
+#flask b{font:1.38em Georgia;color:var(--gold)}
+kbd{font:600 .87em system-ui;display:inline-block;letter-spacing:.05em;background:#091b1d91;border:1px solid #efdcb073;border-radius:3px;padding:.12em .44em;margin-right:.36em;color:#fff2da;box-shadow:0 1px 2px #0113;text-shadow:none}
+#hints{position:absolute;bottom:5.8vh;right:3.45vw;display:flex;align-items:center;gap:1.33em;font-size:.94em}
+#notice,#charging{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#notice{top:21%;font:700 1.58em var(--kai);text-shadow:0 2px 4px #01171d,0 0 15px #041f22;letter-spacing:.15em;white-space:nowrap;transition:opacity .2s;color:#ffebbe}
+#charging{bottom:12vh;width:min(20em,24vw);font:1.2em var(--kai)}
+#charging .bar{height:.36em}
+#charging b{background:#92fcf4;transition:none}
+#chargeText{background:linear-gradient(90deg,transparent,#00141a88 20%,#00141a88 80%,transparent);padding:0 1.8em}
+#hit{box-shadow:inset 0 0 12vh 4vh #da321eaa;opacity:0}
+.floater{position:absolute;will-change:transform;top:0;left:0;font:italic bold 2em Georgia;color:#fff2c4;text-align:center;text-shadow:1px 2px #371409,0 0 8px #561900}
+.floater.big{color:#ffcd58;font-size:3.4em}
+.floater small{display:block;font:600 .49em var(--kai);letter-spacing:.1em}
+#modal{display:grid;place-items:center;background:#00191eb5;backdrop-filter:blur(6px);pointer-events:auto}
+.sheet{text-align:center;max-height:95vh;width:min(92vw,37em);overflow:auto;padding:2.4em 2.1em;position:relative;background:linear-gradient(90deg,transparent,#031c22aa 18%,#031c22aa 82%,transparent);border-image:linear-gradient(90deg,transparent,#e5c688,transparent) 1;border-block:1px solid}
+.eyebrow{color:var(--gold);letter-spacing:.32em;font-size:.86em}
+h1{font:normal 3.5em "Xingkai SC","STXingkai",var(--kai);margin:.3em 0 .45em;letter-spacing:.1em}
+.sheet .cta{display:block;margin:1.1em auto .36em;width:10em}
+dl{display:grid;grid-template-columns:38% auto;text-align:left;line-height:2.15em;margin:0 auto .9em;width:95%}
+dl dt{color:var(--gold);white-space:nowrap}
+dl dd{margin:0}
+.sheet p{font:1.02em/1.72 var(--kai);color:#f9e3bc;margin:.8em 0}
+.stats{display:flex;justify-content:space-evenly;padding:1.2em 0;border-block:1px solid #f7dfa339}
+.stats b{display:block;font:1.86em Georgia;padding-bottom:.31em}
+#load{background:#081f25;display:grid;place-items:center;font:1.3em var(--kai);padding:10%;text-align:center;letter-spacing:.2em;z-index:6}
+#mobile{display:none}
+@media(max-aspect-ratio: 7/5){#menu{left:2vw}#mast{left:3.3vw}#quote{right:3vw}#hints{gap:.7em}#tools{gap:.38em}}
+@media(pointer:coarse){
+#mobile{display:block}#hints,#flask kbd{display:none}#flask{bottom:auto;top:17%}
+#pad{position:absolute;left:5vw;bottom:8vh;height:25vh;width:25vh;border:1px solid #ffe8b892;background:#0416194f;border-radius:50%;pointer-events:auto;touch-action:none}
+#knob{position:absolute;inset:29%;border:1px solid #ffebbc;background:#eed5ac76;border-radius:50%}
+.round{width:14vh;height:14vh;border-radius:50%;font:1.32em var(--kai);position:absolute;background:#0416198f;border:1px solid var(--gold);bottom:8vh;right:5vw}
+#attack{width:20vh;height:20vh;background:#96351caa}
+#dodge{right:calc(5vw + 21vh)}
+#medicine{bottom:30vh}
+}
+@media(max-height:530px){:root{--s:11px}#menu{width:146px;top:56%}#demo{left:auto;right:4vw;bottom:auto;top:19vh;text-shadow:0 1px 4px #001e1f}.sheet{padding:.9em 1em}h1{font-size:2.4em;margin:.22em}dl{line-height:1.75em}.sheet .cta{margin:.44em auto}.sheet p{margin:.32em 0}#best{display:none}}
+@media(orientation:portrait){#demo{left:5vw;bottom:7%;top:auto;right:auto}#logo{width:26vw;height:66vw}#menu{width:44vw;top:auto;bottom:14%}#quote{bottom:2%;font-size:2.7vw}#best{display:none}#boss{top:12%;width:69vw}#status .bar{width:35vw}#status #stamina{width:29vw}#tools{top:3.6vh}#tools button{font-size:.88em}#clock{display:none}#hpnum{font-size:.85em}#pad{width:30vw;height:30vw}.round{width:14vw;height:14vw}#attack{width:20vw;height:20vw}#dodge{right:28vw}#medicine{bottom:calc(8vh + 23vw)}#charging{bottom:28vh;width:51vw}#notice{top:26%}#hints{display:none}#flask{top:13%;font-size:.85em}#flask svg{display:none}#flask span{display:none}.sheet{font-size:3.2vw;padding:3em .6em}}
+
+:root{--gold:#cfb88b;--white:#ede7d9}
+#intro{background:linear-gradient(90deg,#101414d9,rgba(20,18,15,.33) 20%,transparent 40%),linear-gradient(0deg,#090e10bd,transparent 25%)}
+#vignette{background:linear-gradient(0deg,#050a0e52,transparent 14%,transparent 86%,#050a0e33)}
+#logo{width:15.8vh;height:40vh;opacity:.97}
+#mast{left:5.8vw;top:10.8vh}
+#chapter{font-size:.92em;letter-spacing:.28em}
+#seal{font-size:1.05em;background:#762918;border-color:#95351d;color:#ffead3}
+#menu{top:59%;left:4.35vw}
+.cta:before{background:linear-gradient(90deg,#672215,#893521 50%,#6a1c0d)}
+#quote p{font-size:1em}
+#sound,#pause,#screen{border:0;background:#10110e4f;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);width:2.7em;height:2.7em}
+#boss{width:min(29vw,54vh)}
+#boss strong{font-size:1.36em}
+#fight{background:linear-gradient(#08101144,transparent 13%,transparent 87%,#02040459)}
+#flask{bottom:4.6vh}
+#hints{font: .88em system-ui;transition:opacity .9s}
+#hints i{font-style:normal}
+#notice{top:auto;bottom:20vh;font:1.13em var(--kai);color:#ffe9bd}
+#posture{font:normal .86em var(--song);margin-left:1em;letter-spacing:.18em;color:#e4d1aa}
+#status .bar{height:.44em;width:17vw;box-shadow:0 0 0 1px #17171199;margin:.34em 0;background:#16160fcc}
+#hp{background:linear-gradient(90deg,#59693a,#b6ca78)}#sp{background:#d7b359}
+#status #stamina{height:.4em;width:13vw}
+#hpnum{font-size:.85em;opacity:.9}
+#fallback{position:absolute;top:15%;left:0;right:0;text-align:center;color:#f2e6cc;text-shadow:0 1px 6px #16120c}#offscreen{position:absolute;font:2.4em Georgia;color:#e9d7aa;text-shadow:0 0 8px #000}
+.floater{font-size:1.37em;font-style:normal;color:#e8e3d9}
+.floater.big{font-size:2.11em;color:#efc580}
+#charging{width:13em;font-size:.99em}
+#charging .bar{height:.24em}
+#charging #chargeText{color:#fff4d8}
+#modal .sheet{padding:1.4em 2.1em;width:min(94vw,42em)}
+.sheet dl{line-height:1.85em}
+#cameraPanel{border-block:1px solid #eac78938;padding:.3em 0}#cameraPanel button{color:var(--gold);margin:0 .35em;padding:.35em .6em}
+#modal .sheet h1{font-size:2.55em}
+#modal .sheet .cta{margin-top:.55em}
+#take{font-size:.94em;background:#14130eaa}
+#tools{top:3.36vh}
+#demo{left:5vw}
+@media(pointer:coarse){#block{bottom:28vh;right:calc(5vw + 17vh)}#cut{bottom:21vh;right:calc(5vw + 31vh)}}
+@media(orientation:portrait){#mast{left:4vw;top:5vh}#logo{width:20vw;height:54vw}#menu{left:1vw;bottom:13%;top:auto}#demo{bottom:7%}#block{bottom:calc(8vh + 22vw);right:25vw}#cut{bottom:calc(8vh + 15vw);right:40vw}#status .bar{width:34vw}#status #stamina{width:28vw}#charging{bottom:30vh}#notice{bottom:36vh}#quote p{font-size:.92em}}
+@media(max-height:545px){#menu{top:54%}#demo{left:auto}#hints{font-size:.82em}#modal .sheet{font-size:.96em;padding:.8em}}
+#study,#practice{display:flex;align-items:center;gap:.65em;font:1.06em var(--kai);letter-spacing:.18em;padding:.45em .86em;border-block:1px solid #ecd7a956;color:#e9d7b0;background:linear-gradient(90deg,transparent,#0e171b69,transparent);text-shadow:0 1px 4px #000}
+#study:before,#practice:before{content:"◇";color:#f6cb86;letter-spacing:0}
+#observatory{position:absolute;inset:0;z-index:3;pointer-events:none;text-shadow:0 1px 5px #080d10;background:linear-gradient(0deg,#030a0ed9,transparent 19%,transparent 88%,#0a111583)}
+#observatory nav{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}
+#observatory nav button{font:1.2em var(--kai);padding:.5em 1em;letter-spacing:.12em;border-bottom:1px solid #e5d2b75c;text-shadow:0 1px 5px #02090b}
+#observatory nav [aria-pressed=true]{border-color:#f0c785;color:var(--gold);background:linear-gradient(0deg,#c5905547,transparent)}
+#unfold,#quality{position:absolute;top:4.5vh;color:var(--white);padding:.4em .8em;text-shadow:0 1px 4px #03090c;letter-spacing:.12em}
+#unfold{left:3.4vw}#quality{left:50%;transform:translateX(-50%);color:var(--gold);font-size:.88em}
+#observatory small{position:absolute;bottom:1.65vh;left:0;width:100%;text-align:center;letter-spacing:.1em;color:#e7dfcc}
+@media(max-width:650px){#observatory nav{gap:.45em}#observatory nav button{padding:.55em .7em;font-size:1.07em}#observatory small{font-size:.7em}#quality{font-size:.84em}}
+@media(max-height:540px){#observatory nav{bottom:6.65vh}#observatory small{bottom:1.4vh}}
+#practice:before{content:"◆";font-size:.82em;color:#d8a360}
+#drill{position:absolute;inset:0;z-index:3;pointer-events:none;text-shadow:0 1px 4px #07100f;color:var(--white);background:linear-gradient(0deg,#030a0ef2,transparent 22%,transparent 86%,#0a11158f)}
+#drill button{letter-spacing:.13em;text-shadow:inherit}
+#drillBack{position:absolute;top:4.5vh;left:3.4vw;padding:.4em .8em}
+#drill header{position:absolute;left:50%;top:4.3vh;transform:translateX(-50%);white-space:nowrap;letter-spacing:.22em;color:var(--gold);font:1.02em var(--kai)}
+#drillState{font:1.52em var(--kai);color:var(--white);vertical-align:middle}
+#drillFooter{position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#drill nav,#drillControl{display:flex;justify-content:center;gap:.65em;align-items:center}
+#drill nav button{font:1.16em var(--kai);padding:.5em .95em;border-bottom:1px solid #f5dfb256}
+#drill nav [aria-pressed=true]{border-color:#efc37e;color:#ffdc9f;background:linear-gradient(0deg,#ce935e56,transparent)}
+#drillControl{margin-top:.34em}
+#drillControl button{font-size:.94em;padding:.48em .82em;background:#08131340;min-width:4.85em}
+#drillControl [aria-pressed=true]{color:#ffdda9;background:#8b3c26a1}
+#drillControl button:disabled{opacity:.48;cursor:default;transform:none;filter:none}
+#drillSpeed{min-width:7.9em!important}
+#drillMeter{display:block;height:2px;background:#e9c68e38;overflow:hidden;margin:.32em 0 .1em}
+#drillMark{display:block;background:var(--gold);height:100%;transform-origin:left}
+#drill small{font-size:.75em;letter-spacing:.14em;color:#d6cdba}
+@media(max-height:540px){#drillFooter{bottom:1.4vh}#drill nav button,#drillControl button{padding:.35em .85em}#drill small{display:none}}
+@media(max-width:570px){#drillFooter{width:94vw;font-size:min(3.24vw,15px)}#drill nav,#drillControl{gap:.24em}#drill nav button,#drillControl button{padding:.62em .66em}#drillBack{left:2vw;font-size:.9em;letter-spacing:.06em!important}#drill header{font-size:.87em}#drill small{font-size:.74em}}
+@media(pointer:coarse){#drill small{display:none}}
+#frameMeter{position:absolute;top:14.5vh;right:3.6vw;z-index:7;pointer-events:none;padding:.45em .85em;background:#081616b8;color:#f1dfbc;letter-spacing:.03em;font:.85em system-ui;white-space:pre;border-left:2px solid #e7bf78}
+#training{display:block;width:92%;margin:.55em auto .16em;letter-spacing:.21em;padding:.52em 0 .52em .21em;font:1.17em var(--kai);color:var(--gold);text-shadow:0 1px 3px #152420;border-block:1px solid #dcb9808f;background:linear-gradient(90deg,transparent,#0b2629a6,transparent)}
+#menu .options{display:flex;align-items:center;justify-content:center}
+#menu .options button{display:inline-block;margin:0;padding:.48em .32em;font-size:1em;letter-spacing:.08em}
+#help:before,#help:after{display:none}
+#soloBanner{position:absolute;top:4.2vh;left:50%;transform:translateX(-50%);font:1.14em var(--kai);color:#f1d4a2;letter-spacing:.19em;border-inline:1px solid #eac78987;padding:.15em 1.15em;text-shadow:0 1px 4px #071314}
+#hints{max-width:77vw;flex-wrap:wrap;row-gap:.55em;justify-content:flex-end}
+#hints span{white-space:nowrap}
+@media(pointer:coarse){#leap{right:calc(5vw + 37vh);bottom:5vh}}
+@media(orientation:portrait){#leap{right:44vw;bottom:5vh}#soloBanner{top:15vh}#menu{bottom:13.6%}}
+@media(max-height:540px){#menu{top:52%}#training{margin:.25em auto;padding:.28em 0}#menu .options button{padding:.26em}#hints{max-width:73vw}}
+#clay,#outfit{display:flex;align-items:center;gap:.35em;min-width:5.65em;justify-content:center;font:1.06em var(--kai);letter-spacing:.1em;padding:.42em .5em;border-block:1px solid #ecd7a956;color:#e9d7b0;background:linear-gradient(90deg,transparent,#0e171b80,transparent);text-shadow:0 1px 4px #000;white-space:nowrap}
+#clay kbd,#outfit kbd{font-size:.75em;margin:0}
+body:not(.frameStudy) #modal:not([hidden])~#tools #outfit,body:not(.frameStudy) #modal:not([hidden])~#tools #clay{display:none}
+#tools #clay{min-width:4em}
+#clay[aria-pressed=true]{color:#ffedc5;background:#734330c9;border-color:#ebb982}
+@media(max-width:760px){#clay kbd{display:none}#observatory nav{gap:.1em}#observatory nav button{padding:.44em .54em}}
+@media(max-width:570px){#tools #clay{min-width:2em}#observatory nav button{font-size:.94em;padding-inline:.33em}}
+#cameraPanel .link{font-size:1em;padding:.4em;white-space:nowrap}
+#cameraPanel #outfitSelect{color:#ffe3ad}
+#hints:not(.training) .studyOnly,#hints.training .huntOnly{display:none}
+#hints.training{max-width:96vw;right:50%;transform:translateX(50%);width:max-content;justify-content:center;bottom:4vh}
+#soloBanner{white-space:nowrap}
+@media(max-aspect-ratio:5/4),(max-width:760px){
+ #clock,#outfit kbd{display:none}
+ #tools{gap:.32em}
+ #outfit{min-width:4em}
+ #hints.training{font-size:.8em;gap:.55em}
+}
+@media(max-width:570px){
+ #tools{right:2vw;font-size:min(3.45vw,15px)}
+ #study,#practice{padding:.41em .48em;letter-spacing:.08em;gap:.3em}
+ #drill:not([hidden])~#tools,#observatory:not([hidden])~#tools{top:10vh}
+ #drill header{letter-spacing:.08em}
+}
+body.frameStudy #modal,body.frameStudy #fight,body.frameStudy #float,body.frameStudy #frameMeter{display:none!important}
+#frameMenu{display:none;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#0c171cc9;border:1px solid #ddc1986b;color:#f2d7a6;z-index:5;padding:.48em 1.1em;letter-spacing:.1em;white-space:nowrap;pointer-events:auto}
+body.frameStudy #frameMenu{display:block}
+body.panorama #fight,body.panorama #tools,body.panorama #frameMeter{visibility:hidden}
+@media(max-width:860px){#observatory nav{max-width:97vw;width:max-content;justify-content:center;flex-wrap:wrap;gap:.12em}#observatory nav button{font-size:clamp(12px,2.2vw,16px);padding:.5em .46em}}
+</style></head>
+<body>
+<canvas id="world" tabindex="0"></canvas>
+<output id="frameMeter" hidden aria-live="off"></output>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="brush" x="-12%" y="-10%" width="124%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency=".26 .13" numOctaves="3" seed="12" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3.6" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+<div id="vignette"></div><canvas id="film"></canvas>
+<section id="intro">
+<div id="mast"><div id="logo" aria-label="山海行"><!--logo--></div><span id="seal">西山</span><span id="chapter">章莪之山　雾谷伏狰</span></div>
+<div id="menu"><button id="start" class="cta">入山狩猎<span>›</span></button><button id="training" title="自由练习 (T)">自由练习</button><div class="options"><button class="link" id="help">手札</button><button class="link" id="difficulty" title="切换难度">‹　初猎　›</button></div></div>
+<div id="quote"><strong>狰</strong><small>西山经</small><p>其状如赤豹，五尾一角，其音如击石。</p></div>
+<button id="demo">观战演示</button><div id="best"></div>
+</section>
+<div id="fight" hidden>
+ <div id="status"><span class="blade">断岳</span><em id="posture">收刀</em><span id="hpnum">100 / 100</span><div class="bar"><b id="hp"></b></div><div id="stamina" class="bar"><b id="sp"></b></div></div>
+ <div id="boss"><div><i class="orn"></i><strong id="bossname">狰</strong><i class="orn"></i></div><div class="bar"><b id="bhp"></b></div><div class="bar" id="stagger"><b id="bpoise"></b></div><span id="bstate"></span></div>
+ <div id="flask"><svg viewBox="0 0 60 60"><path d="M30 1L59 30 30 59 1 30Z" stroke="#deb77d" fill="#041c20b5"/><g transform="rotate(23 30 30)" stroke="#f6dc9e"><path d="M27 13H33V18 Q42 22 36 28 C50 39 35 48 30 48 C22 48 12 39 24 28 Q19 22 27 18Z" fill="#366c60"/><path d="M25 14H35M25 12H35M23 28H37L40 40" fill="none" stroke="#eb7c44" stroke-width="2"/><circle cx="30" cy="38" r="4" fill="#ffd088"/></g></svg><span><kbd>E</kbd>回春露</span><b id="stock">3</b></div>
+ <div id="fallback"></div><div id="offscreen" hidden>⌃</div>
+ <div id="soloBanner" hidden>自由练习</div><div id="hints"><span><kbd id="focusKey">Tab</kbd><i id="focus">自由</i></span><span><kbd>V</kbd><i id="shotName">标准镜头</i></span><span><kbd>C</kbd>慢走</span><span><kbd>Shift</kbd>疾跑</span><span><kbd>X</kbd>跳跃</span><span class="studyOnly"><kbd>O</kbd><i id="studyHint">跟拍</i></span><span class="studyOnly"><kbd>1</kbd><i id="speedHint">慢放</i></span><span class="studyOnly"><kbd>U</kbd>界面</span><span class="huntOnly"><kbd>左键</kbd>纵斩 · 蓄力</span><span class="huntOnly"><kbd>右键</kbd>横扫</span><span class="huntOnly"><kbd>K</kbd>格挡 · 肩撞</span><span class="huntOnly"><kbd>空格</kbd>翻滚</span></div>
+ <div id="charging" hidden><span id="chargeText">蓄力</span><div class="bar"><b id="power"></b></div></div>
+ <button id="take" hidden>结束演示 · 亲自挑战</button><div id="notice"></div><div id="hit"></div><div id="float"></div>
+ <div id="mobile"><div id="pad"><i id="knob"></i></div><button class="round" id="block">御</button><button class="round" id="cut">扫</button><button class="round" id="attack">斩</button><button class="round" id="leap">跃</button><button class="round" id="dodge">闪</button><button class="round" id="medicine">药</button></div>
+</div>
+<button id="frameMenu" aria-keyshortcuts="U">定格中　·　U 返回菜单　 P 继续</button>
+<div id="modal" hidden><div class="sheet">
+ <div class="eyebrow" id="eyebrow">章 莪 之 山</div>
+ <h1 id="caption">狩猎手札</h1>
+ <div id="guide">
+ <dl><dt>WASD / C / Shift</dt><dd>移动，按住 C 慢走，按住 Shift 疾跑</dd>
+ <dt>X　/　B</dt><dd>跳跃，落地后可接招。自由练习按 B 看骨架</dd>
+ <dt>G</dt><dd>切换练功服与战甲　　0　灰模对照</dd>
+ <dt>O　/　1</dt><dd>自由练习中切换侧面、正面、背后跟拍，按 1 慢放或恢复</dd>
+ <dt>鼠标　/　滚轮</dt><dd>转动视角，滚轮调节距离</dd>
+ <dt>V　/　Z　/　N</dt><dd>切换镜头，回正视角，开关震动</dd>
+ <dt>Tab　/　鼠标中键</dt><dd>切换自由视角与锁定狰</dd>
+ <dt>左键　/　J</dt><dd>纵斩。长按蓄力，松开出剑</dd>
+ <dt>右键　/　L</dt><dd>横扫。收招时接下一剑，第三剑最重</dd>
+ <dt>K　/　空格</dt><dd>正面格挡，蓄力中按 K 肩撞。空格翻滚</dd>
+ <dt>R　/　E</dt><dd>收刀或拔刀，E 饮用回春露</dd>
+ <dt>H / Q / I / P / U</dt><dd>血条、画质、帧率、暂停、隐藏界面</dd></dl>
+ <div id="cameraPanel" hidden><button class="link" id="shotSelect">镜头 · 标准</button><button class="link" id="centerShot">回正视角</button><button class="link" id="cameraShake">震动 · 开</button><button class="link" id="outfitSelect" title="切换衣着 (G)">衣着 · 练功服</button>
+  <button class="link" id="frameSelect">定格 · U</button><button class="link" id="claySelect">看灰模</button><div id="soloSelect" hidden><button class="link" id="studySelect" title="切换跟拍方向 (O)">跟拍 · 关</button><button class="link" id="studySpeed" title="切换慢放 (1)">常速 1×</button></div></div>
+ <p>自由视角下，移动时朝走位方向出刀，站定时朝镜头前方出刀。<br>观察狰的沉肩和甩尾。击腿可助倒地，断角可削弱冲撞。</p>
+  </div>
+ <div id="report" hidden></div>
+ <button class="cta" id="primary">返回</button>
+ <button class="link" id="retry">重新挑战</button><button class="link" id="home">返回山门</button>
+</div></div>
+<section id="observatory" aria-label="观物" hidden>
+<button id="unfold">‹　返回山门</button><button id="quality" title="切换画质 (Q)">高画质</button>
+<nav aria-label="选择观赏对象"><button id="view0">断岳</button><button id="view1">人物</button><button id="view2">狰</button><button id="view3">洄水滩</button><button id="view4">断岸</button><button id="view5">五尾</button><button id="view6">衣料</button><button id="view7">面容</button></nav>
+<small>拖动旋转　·　滚轮缩放　·　0 灰模　·　左右键切换　·　Esc 返回</small>
+</section>
+<section id="drill" aria-label="断岳演武" hidden>
+ <button id="drillBack" title="返回山门 (Esc)">‹　返回山门</button>
+ <header>演武　·　<span id="drillState"></span></header>
+ <div id="drillFooter">
+  <nav aria-label="演武招式">
+   <button id="drill0" title="三连斩 (1)">三连斩</button><button id="drill1" title="蓄力斩 (2)">蓄力斩</button>
+   <button id="drill2" title="格挡与翻滚 (3)">格挡翻滚</button><button id="drill3" title="步法 (4)">步法</button>
+  </nav>
+  <div id="drillMeter"><i id="drillMark"></i></div>
+  <div id="drillControl">
+   <button id="drillPause" title="暂停或继续 (空格)">暂停</button><button id="drillStep" title="暂停后推进一帧 (.)">逐帧</button>
+   <button id="drillSpeed" title="切换慢放 (S)">常速 1×</button><button id="drillBones" title="显示或隐藏骨架 (B)">骨架</button>
+  </div>
+  <small>拖动旋转　·　滚轮缩放　·　左右键换招　·　空格暂停</small>
+ </div>
+</section>
+<div id="tools"><span id="clock" hidden></span><button id="clay" title="灰模对照 (0)" aria-label="灰模对照" aria-pressed="false" aria-keyshortcuts="0"><kbd>0</kbd><span id="clayLabel">灰模</span></button><button id="outfit" title="换上战甲 (G)" aria-keyshortcuts="G"><kbd>G</kbd><span id="garment">练功服</span></button><button id="practice" title="演武 (Y)">演武</button><button id="study" title="近看材质 (C)">观物</button>
+<button class="icon" id="sound" title="音效与配乐 (M)" aria-label="音效与配乐"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path class="soundwave" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="mute" d="M16 9L22 15M22 9L16 15"/></svg></button>
+<button class="icon" id="screen" title="全屏 (F)" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg></button>
+<button class="icon" id="pause" title="暂停 (P)" aria-label="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8.5 5V19M15.5 5V19" stroke-width="3"/></svg></button></div>
+<div id="load">山海行　·　正入章莪山</div>
+<script>
+window.addEventListener('error',function(e){var l=document.getElementById('load');l.hidden=false;l.textContent='山海行　·　加载异常，请用新版 Chrome 或 Safari 打开。 '+e.message})
+</script><script>/*bundle*/</script></body></html>

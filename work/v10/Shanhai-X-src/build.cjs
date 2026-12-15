@@ -1,0 +1,10 @@
+const fs=require('fs')
+const {execFileSync}=require('child_process')
+const read=f=>fs.readFileSync(f,'utf8')
+const exe=process.env.ESBUILD_BINARY_PATH||require('path').join(__dirname,'node_modules','.bin',process.platform==='win32'?'esbuild.cmd':'esbuild')
+const options=['--bundle','--target=es2020','--minify','--legal-comments=none','--outfile=game.js']
+if(process.env.ESBUILD_BINARY_PATH)execFileSync(exe,['app.js',...options])
+else require('esbuild').buildSync({entryPoints:['app.js'],bundle:true,target:'es2020',minify:true,legalComments:'none',outfile:'game.js'})
+const page=read('shell.html').replace('<!--logo-->',()=>read('title.svg')).replace('/*bundle*/',()=> '/*\n'+read('LICENSE-three.txt')+'*/\n'+read('game.js').replace(/<\/script/gi,'<\\/script'))
+fs.writeFileSync('Shanhai-X.html',page)
+fs.unlinkSync('game.js')

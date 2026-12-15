@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {spawn}=require('node:child_process')
 const base=path.resolve(__dirname,'../..')
-const dom=require(require.resolve('@mixmark-io/domino',{paths:[base+'/work/v9/Shanhai-IX-src',base+'/work']}))
+const dom=require(require.resolve('@mixmark-io/domino',{paths:[base+'/work/v10/Shanhai-X-src',base+'/work/v9/Shanhai-IX-src',base+'/work']}))
 const server=spawn('python3',['-B','-u','-c',[
  'from workbench.server import Desk','from tempfile import TemporaryDirectory','from threading import Thread',
  'with TemporaryDirectory() as tmp, Desk(0,data=tmp) as s:',
@@ -29,20 +29,63 @@ async function test(url){
  const run=code=>vm.runInContext(code,ctx)
  await run(fn)
  assert.equal($('waiting').hidden,true,$('warning').textContent)
- assert.equal(d.querySelectorAll('#cards article').length,11)
- assert.equal(d.querySelectorAll('#versions article').length,9)
- assert($('hero').textContent.includes('上一版 V8'))
- assert.equal($('hero').querySelector('a').getAttribute('href').split('/').pop(),'Shanhai-IX.html')
+ const builds=run('state.builds'),latest=run('state.items.filter(x=>x.latest)')
+ const current=builds[0],previous=builds[1],hunter=latest.find(i=>i.role==='character'&&i.slot==='hunter')
+ const count=()=>d.querySelectorAll('#cards article').length
+ assert.equal(count(),latest.length)
+ assert.equal(d.querySelectorAll('#versions article').length,builds.length)
+ assert($('hero').textContent.includes('上一版 '+previous.version))
+ assert.equal($('hero').querySelector('a').getAttribute('href'),current.play)
+ if(current.compare)assert($('hero').querySelector('a[href="'+current.compare+'"]'))
  const click=q=>{let el=d.querySelector(q);assert(el,'missing '+q);el.click()}
  click('[data-group="design"]')
- assert.equal(d.querySelectorAll('#cards article').length,3)
- $('query').value='七种起势';$('query').oninput();assert.equal(d.querySelectorAll('#cards article').length,1)
+ const designs=latest.filter(i=>i.group==='design')
+ assert.equal(count(),designs.length)
+ if(designs.some(i=>i.species)){
+   assert.equal($('species').hidden,false)
+   const animals=new Set(designs.filter(i=>i.species).map(i=>i.slot))
+   assert.equal(d.querySelectorAll('#species [data-species]').length,animals.size)
+   for(const species of animals){
+     click('[data-species="'+species+'"]')
+     const roles=['creature_design','creature_art','creature_motion']
+     assert.equal(count(),roles.length)
+     for(const role of roles){
+       const item=designs.find(x=>x.slot===species&&x.role===role)
+       assert(item)
+       const card=$('cards').querySelector('[data-item="'+item.id+'"]')
+       assert(card.querySelector('img.plate'))
+       assert(card.textContent.includes(run('state.roles')[role]))
+       assert.equal(card.querySelector('a').getAttribute('href'),item.links[0].url)
+     }
+   }
+   assert($('archive').querySelector('[data-item="v9-creatures"] img.cat'))
+   const weapons=designs.filter(x=>x.weapon)
+   assert.equal(d.querySelectorAll('#species [data-weapon]').length,weapons.length)
+   for(const weapon of weapons){
+     click('[data-weapon="'+weapon.slot+'"]')
+     assert.equal(count(),1)
+     assert($('cards').querySelector('[data-item="'+weapon.id+'"] img.plate'))
+     assert.equal($('cards').querySelector('a').getAttribute('href'),weapon.links[0].url)
+   }
+   if(weapons.length){
+     assert($('archive').querySelector('[data-item="v9-relics"]'))
+     $('role').value='weapon_design';$('role').onchange()
+     assert.equal(count(),weapons.length)
+   }
+   $('role').value='creature_art';$('role').onchange()
+   assert.equal(count(),designs.filter(x=>x.role==='creature_art').length)
+   $('role').value='';$('role').onchange()
+   assert.equal(count(),designs.length)
+ }
+ $('query').value=designs[0].title;$('query').oninput();assert.equal(count(),1)
  $('query').value='';click('[data-group="dev"]')
- click('[data-edit="v9-hunter"]');assert($('editor').open)
+ assert($('species').hidden)
+ const editHunter='#cards [data-edit="'+hunter.id+'"]'
+ click(editHunter);assert($('editor').open)
  click('[data-score="4"]')
  const msg='定格看肩肘 <script>alert(123)</script>'
  $('text').value=msg;$('text').oninput()
- run('closeEditor()');click('[data-edit="v9-hunter"]')
+ run('closeEditor()');click(editHunter)
  assert.equal($('text').value,msg)
  await run("saveReview({preventDefault(){}})")
  assert.equal($('editor').open,false,$('formMessage').textContent)
@@ -63,5 +106,24 @@ async function test(url){
  await run("setStable('V7')");assert($('hero').textContent.includes('稳定版 V7'))
  await run('refresh(true)');assert($('hero').textContent.includes('稳定版 V7'))
  assert.equal(run('state.reviews.length'),2)
+ const papers=designs.filter(i=>i.species||i.weapon)
+ for(const paper of papers){
+   run('openReview('+JSON.stringify(paper.id)+')')
+   $('text').value='仅检查 '+paper.id;$('text').oninput()
+   await run("saveReview({preventDefault(){}})")
+   assert.equal(run('state.reviews[0].itemId'),paper.id)
+ }
+ if(papers.length){
+   click('[data-filter="open"]')
+   const next=await(await fetch(url+'/api/next')).text()
+   for(const role of new Set(papers.map(i=>i.role))){
+     $('reviewRole').value=role;$('reviewRole').onchange()
+     assert.equal($('queue').querySelectorAll('article').length,papers.filter(i=>i.role===role).length)
+     for(const paper of papers){
+       assert(next.includes('仅检查 '+paper.id))
+       assert.equal($('queue').textContent.includes('仅检查 '+paper.id),paper.role===role)
+     }
+   }
+ }
  console.log('Dashboard, filters, drafts, feedback, escaping, handoff, global direction and stable pin passed.')
 }

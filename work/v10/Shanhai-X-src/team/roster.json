@@ -1,0 +1,90 @@
+{
+  "roles": {
+    "lead": {
+      "name":"主程与制作统筹","modules":["A0","C1","C2"],
+      "scope":"版本目标、骨架和动作公共协议、角色与世界装配、跨岗接口、整包发布",
+      "extra":["build.cjs","package.json","team/index.mjs","team/roster.json","Shanhai-Architecture.md","Shanhai-Model-Standard.md","PLAYTEST.md"],
+      "review":"qa","tests":["test:modules","test:team"]
+    },
+    "animation": {
+      "name":"动画与骨架","modules":["M0","M2","M3","A1","Q0","Q1"],
+      "scope":"共用时钟、双足与四足步态、身体动作、逆向运动学、角色与异兽专用动作",
+      "extra":["MOTION.md","quality/stride.mjs","quality/running.mjs"],
+      "review":"character","tests":["test:running","test:arms","test:stride"]
+    },
+    "character": {
+      "name":"角色与物品美术","modules":["R1","R2","R3","R4","R5","R6"],
+      "scope":"人体与异兽模型、蒙皮、服饰和物品材质、换装及挂接外观",
+      "extra":["test-assets.mjs"],
+      "review":"animation","tests":["test:fit","test:modules"]
+    },
+    "environment": {
+      "name":"场景与环境美术","modules":["E1","E2"],
+      "scope":"地表、水域、植被、岩壁、山谷天际与瀑布，维护落脚反馈所需的地面数据",
+      "extra":[],
+      "review":"camera","tests":["test:surface","test:modules"]
+    },
+    "camera": {
+      "name":"镜头与渲染","modules":["K1","L1","V1"],
+      "scope":"构图、跟拍、遮挡、日光、倒影、后处理、音画反馈和画面性能",
+      "extra":["CAMERA.md","ART.md","quality/side-camera.mjs","quality/camera.mjs","quality/surface.mjs"],
+      "review":"environment","tests":["test:camera","test:study","test:surface"]
+    },
+    "gameplay": {
+      "name":"玩法与交互","modules":["M1","G1","G2","I1"],
+      "scope":"移动规则、战斗时序和判定、狩猎、练习、演武、键鼠与手柄输入、界面",
+      "extra":["shell.html","title.svg","quality/controls.cjs","test-movement.mjs","testduel.mjs","test-practice.mjs"],
+      "review":"camera","tests":["test:controls","test:base"]
+    },
+    "qa": {
+      "name":"独立验收","modules":[],
+      "scope":"独立反例、基线回放、阈值与质量报告。复查各岗成果，维护余下的测试文件",
+      "extra":["quality/modules.json","quality/policy.mjs","quality/run.mjs","quality/fit.mjs","quality/arms.mjs","quality/input.mjs","quality/locomotion.mjs","quality/foundation.mjs","quality/stance.mjs","quality/stance-solver.mjs","quality/stance-plan.json","quality/quadruped-reference.mjs","quality/cadence.mjs","quality/focus.mjs","test-motion.mjs","test-gait.mjs","test-architecture.mjs","test-beast.mjs","test-actions.mjs","test-ankle.mjs","perf-check.mjs","Shanhai-Standard.md"],
+      "review":"lead","tests":["quality","quality:strict"]
+    }
+  },
+  "practices": [
+    {
+      "id":"P01","origin":"qa","apply":["character","animation","gameplay","camera","environment"],
+      "title":"同一段输入，留一份不切换的对照",
+      "rule":"保留一份全程原状态的样本。在暂停、首帧、切换后和恢复后，对比原状态与切回状态。对比可测量的骨骼、顶点或事件，不用按钮文案代替实际结果。",
+      "evidence":"玩法与验收分别发现暂停换甲时衣摆消失。SK-04 在修复前 8 次均失败，修复后 80 片次布料与全程穿甲的对照一致。","checks":["SK-03","SK-04"]
+    },
+    {
+      "id":"P02","origin":"animation","apply":["qa","gameplay","camera"],
+      "title":"把输入放在不同帧之间复测",
+      "rule":"模拟维持 120 Hz。将同一操作移到动作周期的多个位置，重放 30、60、120 Hz 的表现采样。镜头、落地和输入打断都要记录表现最差的一条。",
+      "evidence":"BR 使用 18 个松键时点、三种速度、两套体型，共 324 条。V7 低速双脚离地超限 228 条，V8 为 0。三个档位覆盖常用采样，无法代表所有设备。","checks":["BR-01","BR-02","CM-09"]
+    },
+    {
+      "id":"P03","origin":"camera","apply":["character","animation","qa"],
+      "title":"用最终投影检查动作能否被看清",
+      "rule":"站姿、冲刺、跳跃各保留正侧背视角。把发髻、手肘和鞋底投到最终画面，检查边距，再看实际网格。发型、鞋型或体型变化时重标参考点。",
+      "evidence":"CM-08 用三机位、三画幅、三档采样测 27 组。画面边缘留白仍需结合极限缩放和真实网格复核。","checks":["CM-08","CM-10"]
+    },
+    {
+      "id":"P04","origin":"environment","apply":["character","camera","qa"],
+      "title":"固定种子与机位，每次只替换一个变量",
+      "rule":"比较不同材质或场景前固定世界种子、输入、画幅、机位与画质，单项替换后再做整包对照。分别记录三角面数、绘制次数与实机帧间隔。",
+      "evidence":"环境岗固定旧人物只换山谷，原八机位绘制次数不变。角色换装用同姿态对照。绘制次数不表示设备帧率。","checks":["VL-01","VL-02","SK-03"]
+    },
+    {
+      "id":"P05","origin":"character","apply":["animation","camera","qa"],
+      "title":"统一绑定空间，独立验证还原",
+      "rule":"在静止骨架上绑定蒙皮，只应用一次角色缩放。装备、阴影和遮挡轮廓沿用同一骨架。用另一副未播放动作的骨架验证逆绑定和顶点权重。",
+      "evidence":"SK-01 对标准与缩放体型逐顶点检查。SK-02 再检查动作中的变形，局部穿插另看画面。","checks":["SK-01","SK-02"]
+    },
+    {
+      "id":"P06","origin":"gameplay","apply":["qa","camera","animation"],
+      "title":"跨模式切换后检查输入与时间",
+      "rule":"同一按键在练习、暂停、演武与狩猎中可能有不同含义。检查长按、退出、重试和返回时的按键、时钟与控制方向，覆盖打包后的入口。",
+      "evidence":"自由练习的数字 1 用于慢放，演武仍用它选择第一招。跟拍改观察方向，移动保留原参考方向。UI 模拟检查还需配合实机体验。","checks":["CM-09","SK-04"],"scripts":["test:controls"]
+    },
+    {
+      "id":"P07","origin":"lead","apply":["character","environment","animation","camera","gameplay","qa"],
+      "title":"在常用视距下检查模型的形体和变形",
+      "rule":"参考 SALTLINE 选择最影响画面的结构。固定机位、光照与动作，先对比灰模，再恢复材质。局部三角面数只计成本。原有检查保护蒙皮与构图，形体质量由玩家和美术复核。",
+      "evidence":"V8 单侧练功服臂手共 4160 面，掌指 2112 面均只受手骨驱动。几何加密无法产生独立指节运动。复核方法与适用范围见 Shanhai-Model-Standard.md。S06 验证双臂六路形态、狰九骨权重、灰模来回还原。玩家评价待收集。","checks":["SK-01","SK-02","CM-04","VL-02","VL-04","VL-05"]
+    }
+  ]
+}

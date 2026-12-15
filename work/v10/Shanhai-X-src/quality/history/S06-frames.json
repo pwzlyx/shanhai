@@ -1,0 +1,169 @@
+{
+  "V8": [
+    {
+      "name": "lock",
+      "calls": 227,
+      "triangles": 1220393,
+      "textures": 26
+    },
+    {
+      "name": "beast",
+      "calls": 176,
+      "triangles": 1024411,
+      "textures": 26
+    },
+    {
+      "name": "front",
+      "calls": 61,
+      "triangles": 644602,
+      "textures": 26
+    },
+    {
+      "name": "back",
+      "calls": 65,
+      "triangles": 726958,
+      "textures": 26
+    },
+    {
+      "name": "side",
+      "calls": 61,
+      "triangles": 670038,
+      "textures": 26
+    },
+    {
+      "name": "hold",
+      "calls": 66,
+      "triangles": 667682,
+      "textures": 28
+    },
+    {
+      "name": "attack",
+      "calls": 70,
+      "triangles": 693222,
+      "textures": 29
+    },
+    {
+      "name": "bank",
+      "calls": 106,
+      "triangles": 829547,
+      "textures": 29
+    },
+    {
+      "name": "title",
+      "calls": 229,
+      "triangles": 1239589,
+      "textures": 29
+    }
+  ],
+  "V9": [
+    {
+      "name": "lock",
+      "calls": 216,
+      "triangles": 1381327,
+      "textures": 28
+    },
+    {
+      "name": "beast",
+      "calls": 177,
+      "triangles": 1193486,
+      "textures": 28
+    },
+    {
+      "name": "front",
+      "calls": 66,
+      "triangles": 746693,
+      "textures": 28
+    },
+    {
+      "name": "back",
+      "calls": 70,
+      "triangles": 829049,
+      "textures": 28
+    },
+    {
+      "name": "side",
+      "calls": 66,
+      "triangles": 772129,
+      "textures": 28
+    },
+    {
+      "name": "hold",
+      "calls": 67,
+      "triangles": 724215,
+      "textures": 30
+    },
+    {
+      "name": "attack",
+      "calls": 72,
+      "triangles": 795307,
+      "textures": 31
+    },
+    {
+      "name": "bank",
+      "calls": 109,
+      "triangles": 1054607,
+      "textures": 31
+    },
+    {
+      "name": "title",
+      "calls": 224,
+      "triangles": 1400535,
+      "textures": 31
+    },
+    {
+      "name": "clay-lock",
+      "calls": 217,
+      "triangles": 1167825,
+      "textures": 31
+    },
+    {
+      "name": "clay-beast",
+      "calls": 175,
+      "triangles": 1016721,
+      "textures": 31
+    },
+    {
+      "name": "clay-front",
+      "calls": 64,
+      "triangles": 746689,
+      "textures": 31
+    },
+    {
+      "name": "clay-back",
+      "calls": 70,
+      "triangles": 829049,
+      "textures": 31
+    },
+    {
+      "name": "clay-side",
+      "calls": 66,
+      "triangles": 772129,
+      "textures": 31
+    },
+    {
+      "name": "clay-hold",
+      "calls": 67,
+      "triangles": 724215,
+      "textures": 31
+    },
+    {
+      "name": "clay-attack",
+      "calls": 73,
+      "triangles": 795309,
+      "textures": 31
+    },
+    {
+      "name": "clay-bank",
+      "calls": 107,
+      "triangles": 943655,
+      "textures": 31
+    },
+    {
+      "name": "clay-title",
+      "calls": 226,
+      "triangles": 1186063,
+      "textures": 31
+    }
+  ],
+  "method": "1280×720, high, offscreen. Camera preset for bank added to V8 replay only. Cumulative texture count. Includes repeat passes. No device timing."
+}

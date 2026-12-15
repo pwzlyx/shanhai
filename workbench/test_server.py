@@ -23,6 +23,18 @@ V9_STUDY = {
     "lock": "交锋", "beast": "狰", "front": "正面", "back": "背面", "side": "侧跑",
     "hold": "持剑", "attack": "出招", "bank": "断岸", "title": "山门",
 }
+CREATURE_ROLES = {
+    "creature_design": ("origin", "异兽原型"),
+    "creature_art": ("art", "异兽细部美术"),
+    "creature_motion": ("moves", "异兽技能动作"),
+}
+VOLUME_TWO_ANIMALS = ("zheng", "gudiao", "kui", "xuangui", "changyou")
+VOLUME_TWO_WEAPONS = ("greatsword", "tangdao", "bow")
+VOLUME_TWO = {
+    **{f"{animal}-{slug}": (role, animal) for animal in VOLUME_TWO_ANIMALS
+       for role, (slug, _) in CREATURE_ROLES.items()},
+    **{f"{kind}-weapon": ("weapon_design", kind) for kind in VOLUME_TWO_WEAPONS},
+}
 
 
 @contextmanager
@@ -111,18 +123,26 @@ class ServerTests(unittest.TestCase):
             versions = [b["number"] for b in state["builds"]]
             self.assertEqual(versions, sorted(set(versions), reverse=True))
             self.assertTrue({8, 9}.issubset(versions))
-            self.assertTrue(set(state["roles"]).issubset({i["role"] for i in state["items"]}))
+            self.assertTrue({i["role"] for i in state["items"]}.issubset(state["roles"]))
+            expected = set(state["roles"])
+            if not any(i["id"].startswith("d2-") for i in state["items"]):
+                expected -= {"creature_art", "creature_motion"}
+            self.assertTrue(expected.issubset({i["role"] for i in state["items"]}))
+            for role, (_, name) in CREATURE_ROLES.items():
+                self.assertEqual(state["roles"][role], name)
             for b in state["builds"]:
                 data, headers = self.request(desk, b["play"], "HEAD")
                 self.assertEqual(headers.get_content_type(), "text/html")
                 self.assertGreater(int(headers["Content-Length"]), 0)
-            v9 = next(b for b in state["builds"] if b["number"] == 9)
-            for attr, mime in [("source", "application/zip"), ("report", "text/html"),
-                               ("manual", "text/html"), ("video", "video/mp4")]:
-                _, headers = self.request(desk, v9[attr], "HEAD")
-                self.assertEqual(headers.get_content_type(), mime)
-            page, _ = self.request(desk, v9["play"])
-            self.assertTrue(page == (ROOT / "outputs/Shanhai-IX.html").read_bytes())
+            for b in state["builds"]:
+                if b["number"] not in (9, 10): continue
+                if not any(i["version"] == b["version"] for i in state["items"]): continue
+                for attr, mime in [("source", "application/zip"), ("report", "text/html"),
+                                   ("manual", "text/html"), ("video", "video/mp4"), ("compare", "text/html")]:
+                    _, headers = self.request(desk, b[attr], "HEAD")
+                    self.assertEqual(headers.get_content_type(), mime)
+                page, _ = self.request(desk, b["play"])
+                self.assertTrue(page == (ROOT / "outputs" / Path(b["play"]).name).read_bytes())
 
     def test_real_study_scene_indices_and_design_anchors(self):
         with running(ROOT, self.data) as desk:
@@ -142,11 +162,76 @@ class ServerTests(unittest.TestCase):
             names = re.findall(r"['\"]([a-z]+)['\"]", scenes.group(1))
             shots = json.JSONDecoder().raw_decode(page.split("const shots=", 1)[1])[0]
             self.assertEqual([V9_STUDY[name] for name in names], [s[0] for s in shots])
-            designs = [u for u in links if "/Shanhai-Design-I.html#" in u]
-            self.assertTrue(designs)
-            book = self.request(desk, designs[0])[0].decode("utf-8")
-            anchors = set(re.findall(r' id="([^"]+)"', book))
-            self.assertTrue({urlsplit(u).fragment for u in designs}.issubset(anchors))
+            if any(i["version"] == "V10" for i in state["items"]):
+                study = next(b["compare"] for b in state["builds"] if b["number"] == 10)
+                scenes = {urlsplit(u).fragment for u in links if u.startswith(study + "#")}
+                self.assertTrue(scenes)
+                page = self.request(desk, study)[0].decode("utf-8")
+                self.assertIn("location.hash", page)
+                for scene in scenes:
+                    self.assertRegex(page, r'''["']''' + re.escape(scene) + r'''["']''')
+            books = {}
+            for url in links:
+                if "/Shanhai-Design-" in url and ".html#" in url:
+                    books.setdefault(urlsplit(url).path, set()).add(urlsplit(url).fragment)
+            self.assertTrue(books)
+            for path, chapters in books.items():
+                book = self.request(desk, path)[0].decode("utf-8")
+                anchors = set(re.findall(r''' id=["']([^"']+)["']''', book))
+                self.assertFalse(chapters - anchors, (path, chapters - anchors))
+            if any(i["id"].startswith("d2-") for i in state["items"]):
+                book2 = next(path for path in books if path.endswith("/Shanhai-Design-II.html"))
+                indexed = {i["id"]: i for i in state["items"]}
+                for chapter, (role, slot) in VOLUME_TWO.items():
+                    item = indexed["d2-" + chapter]
+                    self.assertEqual((item["role"], item["group"], item["slot"]), (role, "design", slot))
+                    self.assertIn(book2 + "#" + chapter, [x["url"] for x in item["links"]])
+                    self.assertTrue(item.get("species" if role in CREATURE_ROLES else "weapon"))
+                for key in ("v9-creatures", "v9-relics"):
+                    self.assertFalse(indexed[key]["latest"])
+                self.assertIn("v9-lands", indexed)
+
+    def test_monster_design_handoffs_stay_independent_across_editions(self):
+        def card(name, role, volume, **opts):
+            return dict(id=name, role=role, version=volume, title=name, summary="异兽", ask="观察哪些部位？",
+                        cover="design/" + self.cover.name, links=[dict(label="原稿", path="outputs/Shanhai-IX.html")],
+                        **opts)
+
+        legacy = [card("v9-creatures", "creature_design", "卷一"),
+                  card("v9-relics", "weapon_design", "卷一"),
+                  card("v9-lands", "world_design", "卷一")]
+        (self.submissions / "2026-12-15-v9-design.json").write_text(json.dumps(legacy))
+        with running(self.root, self.data) as desk:
+            for rev, item in enumerate(legacy):
+                old = self.post(desk, "/api/save", self.review(itemId=item["id"], version="卷一",
+                                                              revision=rev, text="旧稿 " + item["id"]))
+            papers = [card("d2-" + chapter, role, "卷二", slot=slot)
+                      for chapter, (role, slot) in VOLUME_TWO.items()]
+            (self.submissions / "2026-12-15-v10-design.json").write_text(json.dumps(papers))
+            state = self.state(desk)
+            current = {i["id"] for i in state["items"] if i["group"] == "design" and i["latest"]}
+            self.assertEqual(current, {i["id"] for i in papers} | {"v9-lands"})
+            self.assertEqual(state["reviews"], old["reviews"])
+            self.assertEqual({i["slot"] for i in state["items"] if i.get("species")}, set(VOLUME_TWO_ANIMALS))
+            self.assertEqual({i["slot"] for i in state["items"] if i.get("weapon")}, set(VOLUME_TWO_WEAPONS))
+            for rev, item in enumerate(papers, old["revision"]):
+                self.post(desk, "/api/save", self.review(itemId=item["id"], version=item["version"],
+                                                          revision=rev, text=item["id"]))
+            newer = {"d2-zheng-art", "d2-bow-weapon"}
+            changed = [dict(i, id=i["id"].replace("d2-", "d3-"), version="卷三")
+                       for i in papers if i["id"] in newer]
+            (self.submissions / "2026-12-16-v11-design.json").write_text(json.dumps(changed))
+            state = self.state(desk)
+            latest = {i["id"] for i in state["items"] if i["group"] == "design" and i["latest"]}
+            self.assertEqual(latest, (current - newer) | {i["id"] for i in changed})
+            self.assertEqual({r["itemId"] for r in state["reviews"]}, current | {"v9-creatures", "v9-relics"})
+            brief = self.request(desk, "/api/next")[0].decode("utf-8")
+            for role, (_, name) in CREATURE_ROLES.items():
+                self.assertIn(f"## P1 · {name} · {role}", brief)
+            for item in legacy:
+                self.assertIn("旧稿 " + item["id"], brief)
+            for item in changed:
+                self.assertNotIn(item["id"], brief)
 
     def test_real_video_seek(self):
         with running(ROOT, self.data) as desk:

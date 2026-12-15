@@ -6,13 +6,23 @@ import hashlib
 import json
 import re
 
+CREATURE_ROLES = {
+    'creature_design': '异兽原型', 'creature_art': '异兽细部美术', 'creature_motion': '异兽技能动作',
+}
+SPECIES = {'zheng': '狰', 'gudiao': '蛊雕', 'kui': '夔', 'xuangui': '旋龟', 'changyou': '长右'}
+WEAPONS = {'greatsword': '巨剑', 'tangdao': '唐刀', 'bow': '弓'}
+# First-edition collective plates keep their original item and review keys.
+# Only the selection of the latest card uses the successor's slot.
+SUCCESSORS = {'v9-creatures': 'zheng', 'v9-relics': 'greatsword'}
+DESIGN_ROLES = {**CREATURE_ROLES, 'world_design': '猎场设计', 'weapon_design': '武器设计'}
 ROLES = {
     'character': '角色美术', 'environment': '场景美术', 'animation': '动画与骨架',
     'camera': '镜头与渲染', 'gameplay': '玩法与交互', 'qa': '独立验收', 'lead': '制作统筹',
-    'creature_design': '异兽设计', 'world_design': '猎场设计', 'weapon_design': '武器设计',
+    **DESIGN_ROLES,
 }
 BUILD_NAMES = {1:'初版狩猎', 2:'雾谷伏狰 · 贰', 3:'材质研究', 4:'动作与骨骼',
-               5:'自由练习', 6:'摆臂与镜头', 7:'跑动与环境', 8:'练功服与跟拍', 9:'形体与蒙皮'}
+               5:'自由练习', 6:'摆臂与镜头', 7:'跑动与环境', 8:'练功服与跟拍', 9:'形体与蒙皮',
+               10:'毛皮、衣料与岩面'}
 TYPES = {'.html', '.md', '.txt', '.jpg', '.jpeg', '.png', '.webp', '.mp4', '.pdf', '.zip'}
 IMAGES = {'.jpg', '.jpeg', '.png', '.webp'}
 VERSION_RE = re.compile(r'Shanhai(?:-([IVXLCDM]+|V[1-9]\d*))?\.html$')
@@ -86,7 +96,7 @@ class Catalog:
         self.ordered=sorted(ordered,key=delivery_order,reverse=True)
         seen=set()
         for item in self.ordered:
-            slot=(item['role'],item['slot'])
+            slot=(item['role'],SUCCESSORS.get(item['id'],item['slot']))
             item['latest']=slot not in seen
             seen.add(slot)
         self.project={'id':'project','role':'lead','title':'全局方向','version':self.builds[0]['version'] if self.builds else '项目'}
@@ -136,7 +146,11 @@ class Catalog:
             not re.fullmatch('[a-zA-Z0-9_-]{1,72}',item['id']) or item['id']=='project'):
             raise ValueError('无效编号')
         item['slot']=slot
-        item['group']='design' if item['role'].endswith('_design') else 'dev'
+        item['group']='design' if item['role'] in DESIGN_ROLES else 'dev'
+        if item['role'] in CREATURE_ROLES and slot in SPECIES:
+            item['species']=SPECIES[slot]
+        if item['role']=='weapon_design' and slot in WEAPONS:
+            item['weapon']=WEAPONS[slot]
         dt=x.get('date',path.name[:10])
         item['date']=datetime.strptime(dt,'%Y-%m-%d').strftime('%Y-%m-%d')
         cover=x.get('cover','')

@@ -33,7 +33,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&
 const pressed=(el,v)=>el.setAttribute('aria-pressed',v?'true':'false')
 const read=k=>{try{return localStorage.getItem('shanhai.desk.'+k)}catch{return null}}
 const write=(k,v)=>{try{if(v==null)localStorage.removeItem('shanhai.desk.'+k);else localStorage.setItem('shanhai.desk.'+k,v);return true}catch{return false}}
-let state,group='all',statusFilter='open',pending=false,listMode=read('layout')==='list'
+let state,group='all',topic='all',statusFilter='open',pending=false,listMode=read('layout')==='list'
 let visible=[],editing=null,toastTimer,loading=false,saving=false,mutation=0
 function notify(message){
  clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false
@@ -93,7 +93,8 @@ function pin(){return state.builds.find(b=>b.version===state.pin.version)}
 function hero(){
  const [newest,previous]=state.builds,stable=pin(),old=stable&&stable!==newest?stable:previous
  if(!newest){$('hero').innerHTML=empty('暂无可玩版本','将正式试玩包放入 outputs 后刷新。');return}
- const lines=newest.number===9?'狰的头肩与前掌、猎人的肩背与肘部、洄水滩断岸':newest.name
+ const lines=({9:'狰的头肩与前掌、猎人的肩背与肘部、洄水滩断岸',
+               10:'近看狰的毛流与斑纹、猎人的布衣和水边的湿岩'})[newest.number]||newest.name
  const mainName=newest.version
  $('hero').innerHTML=`
   ${state.cover?'<div class="art"><img alt="" src="'+esc(state.cover)+'"></div>':''}
@@ -104,6 +105,7 @@ function hero(){
    <div class="heroActions">
     ${external(newest.play,icon('play')+'试玩 '+esc(mainName),'btn light')}
     ${old?external(old.play,icon('history')+(old===stable?'稳定版 ':'上一版 ')+esc(old.version),'btn glass'):''}
+    ${external(newest.compare,icon('compare')+'画面对照','btn ghost')}
     ${external(newest.video,icon('video')+'观看预览','btn ghost')}
    </div>
   </div>
@@ -121,7 +123,7 @@ function roleOptions(input){
 }
 function titleFor(item){return esc(state.roles[item.role])}
 function itemImg(item){
- const variant=item.role==='world_design'?'marsh':item.role==='creature_design'?'cat':''
+ const variant=item.id==='v9-lands'?'marsh':item.id==='v9-creatures'?'cat':(item.species||item.weapon)?'plate':''
  return `<img loading="lazy" class="${variant}" src="${esc(item.cover)}" alt="${esc(item.title)}">`
 }
 function card(item){
@@ -146,8 +148,21 @@ function renderCards(){
  const n=q=>q==='all'?all.length:all.filter(x=>x.group===q).length
  $('groups').innerHTML=tab('全部成果','all',n('all'),group,'group')+tab('开发组','dev',n('dev'),group,'group')+tab('设计组','design',n('design'),group,'group')
  const needle=$('query').value.toLowerCase().trim(),role=$('role').value
- const choices=all.filter(x=>(group==='all'||group===x.group)&&(!role||x.role===role)&&
-  [x.title,x.summary,x.version,state.roles[x.role],x.ask].join(' ').toLowerCase().includes(needle))
+ const inGroup=all.filter(x=>(group==='all'||group===x.group)&&(!role||x.role===role))
+ const topics=new Map()
+ if(group==='design')for(const item of inGroup){
+  const name=item.species||item.weapon||(item.role==='world_design'?'猎场':'')
+  if(!name)continue
+  if(!topics.has(item.slot))topics.set(item.slot,{name,attr:item.species?'species':item.weapon?'weapon':'topic',count:0})
+  topics.get(item.slot).count++
+ }
+ const rail=$('species')
+ rail.hidden=topics.size<2
+ if(rail.hidden||!topics.has(topic))topic='all'
+ rail.innerHTML=rail.hidden?'':tab('全部专题','all',inGroup.length,topic,'topic')+
+  Array.from(topics,([key,t])=>tab(esc(t.name),key,t.count,topic,t.attr)).join('')
+ const choices=inGroup.filter(x=>(topic==='all'||x.slot===topic)&&
+  [x.title,x.summary,x.version,state.roles[x.role],x.species,x.weapon,x.ask].join(' ').toLowerCase().includes(needle))
  const todo=choices.filter(x=>!mine(x.id).length)
  $('pendingCount').textContent=todo.length
  visible=pending?todo:choices
@@ -306,8 +321,9 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button')
  if(!t||t.disabled||!state)return
  const d=t.dataset
- if(d.group){group=d.group;$('role').value='';renderCards()}
- if(d.clear){group='all';pending=false;$('role').value='';$('query').value='';renderCards()}
+ if(d.group){group=d.group;topic='all';$('role').value='';renderCards()}
+ if(d.species||d.weapon||d.topic){topic=d.species||d.weapon||d.topic;renderCards()}
+ if(d.clear){group='all';topic='all';pending=false;$('role').value='';$('query').value='';renderCards()}
  if(d.edit)openReview(d.edit,d.id||null)
  if(d.filter){statusFilter=d.filter;renderQueue()}
  if(d.score&&editing){editing.rating=editing.rating===+d.score?0:+d.score;storeDraft()}
@@ -320,7 +336,12 @@ $('unpin').onclick=()=>setStable(null)
 $('prev').onclick=()=>navigate(-1);$('forward').onclick=()=>navigate(1)
 $('pending').onclick=()=>{pending=!pending;renderCards()}
 $('grid').onclick=()=>layout(false);$('list').onclick=()=>layout(true)
-$('role').onchange=()=>{group='all';renderCards()};$('query').oninput=renderCards
+$('role').onchange=()=>{
+ const role=$('role').value
+ if(role)group=state.items.find(x=>x.role===role)?.group||'all'
+ topic='all';renderCards()
+}
+$('query').oninput=renderCards
 $('reviewRole').onchange=$('prioFilter').onchange=renderQueue
 $('help').onclick=()=>$('info').showModal();$('closeHelp').onclick=()=>$('info').close()
 $('text').oninput=$('prio').onchange=$('carry').onchange=storeDraft

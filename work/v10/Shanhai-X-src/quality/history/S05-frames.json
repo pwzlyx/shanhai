@@ -1,0 +1,235 @@
+{
+  "resolution": [
+    1280,
+    720
+  ],
+  "rngSeed": 192938,
+  "engine": "Three.js r180 · ANGLE SwiftShader",
+  "fit": "练功服 高画质",
+  "armor": "战甲 高画质",
+  "low": "练功服 流畅画质",
+  "frames": {
+    "fit": [
+      {
+        "name": "side",
+        "calls": 61,
+        "triangles": 670038,
+        "textures": 24
+      },
+      {
+        "name": "front",
+        "calls": 63,
+        "triangles": 644606,
+        "textures": 24
+      },
+      {
+        "name": "back",
+        "calls": 65,
+        "triangles": 726958,
+        "textures": 24
+      },
+      {
+        "name": "stride",
+        "calls": 61,
+        "triangles": 669914,
+        "textures": 24
+      },
+      {
+        "name": "lean",
+        "calls": 63,
+        "triangles": 669858,
+        "textures": 24
+      },
+      {
+        "name": "jump",
+        "calls": 57,
+        "triangles": 669846,
+        "textures": 24
+      },
+      {
+        "name": "hold",
+        "calls": 66,
+        "triangles": 667682,
+        "textures": 26
+      },
+      {
+        "name": "attack",
+        "calls": 70,
+        "triangles": 693222,
+        "textures": 27
+      },
+      {
+        "name": "title",
+        "calls": 229,
+        "triangles": 1239589,
+        "textures": 29
+      },
+      {
+        "name": "lock",
+        "calls": 228,
+        "triangles": 1220395,
+        "textures": 29
+      },
+      {
+        "name": "ground",
+        "calls": 215,
+        "triangles": 1217937,
+        "textures": 29
+      },
+      {
+        "name": "sword",
+        "calls": 123,
+        "triangles": 900583,
+        "textures": 29
+      }
+    ],
+    "armor": [
+      {
+        "name": "side",
+        "calls": 172,
+        "triangles": 702506,
+        "textures": 61
+      },
+      {
+        "name": "front",
+        "calls": 171,
+        "triangles": 676686,
+        "textures": 61
+      },
+      {
+        "name": "back",
+        "calls": 177,
+        "triangles": 759762,
+        "textures": 61
+      },
+      {
+        "name": "stride",
+        "calls": 172,
+        "triangles": 702382,
+        "textures": 61
+      },
+      {
+        "name": "lean",
+        "calls": 173,
+        "triangles": 701990,
+        "textures": 61
+      },
+      {
+        "name": "jump",
+        "calls": 160,
+        "triangles": 693938,
+        "textures": 61
+      },
+      {
+        "name": "hold",
+        "calls": 167,
+        "triangles": 676542,
+        "textures": 61
+      },
+      {
+        "name": "attack",
+        "calls": 173,
+        "triangles": 702754,
+        "textures": 62
+      },
+      {
+        "name": "title",
+        "calls": 339,
+        "triangles": 1271721,
+        "textures": 64
+      },
+      {
+        "name": "lock",
+        "calls": 367,
+        "triangles": 1274805,
+        "textures": 64
+      },
+      {
+        "name": "ground",
+        "calls": 280,
+        "triangles": 1210207,
+        "textures": 64
+      },
+      {
+        "name": "sword",
+        "calls": 226,
+        "triangles": 929683,
+        "textures": 64
+      }
+    ],
+    "low": [
+      {
+        "name": "side",
+        "calls": 37,
+        "triangles": 485790,
+        "textures": 23
+      },
+      {
+        "name": "front",
+        "calls": 38,
+        "triangles": 473074,
+        "textures": 23
+      },
+      {
+        "name": "back",
+        "calls": 39,
+        "triangles": 514250,
+        "textures": 23
+      },
+      {
+        "name": "stride",
+        "calls": 37,
+        "triangles": 485728,
+        "textures": 23
+      },
+      {
+        "name": "lean",
+        "calls": 38,
+        "triangles": 485700,
+        "textures": 23
+      },
+      {
+        "name": "jump",
+        "calls": 35,
+        "triangles": 485694,
+        "textures": 23
+      },
+      {
+        "name": "hold",
+        "calls": 43,
+        "triangles": 490872,
+        "textures": 25
+      },
+      {
+        "name": "attack",
+        "calls": 45,
+        "triangles": 503642,
+        "textures": 26
+      },
+      {
+        "name": "title",
+        "calls": 146,
+        "triangles": 850118,
+        "textures": 28
+      },
+      {
+        "name": "lock",
+        "calls": 143,
+        "triangles": 830186,
+        "textures": 28
+      },
+      {
+        "name": "ground",
+        "calls": 134,
+        "triangles": 822324,
+        "textures": 28
+      },
+      {
+        "name": "sword",
+        "calls": 93,
+        "triangles": 680615,
+        "textures": 28
+      }
+    ]
+  }
+}

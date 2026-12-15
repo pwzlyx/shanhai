@@ -1,0 +1,668 @@
+[
+  {
+    "id": "v10-zheng",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "title": "毛流、豹斑与五尾墨环",
+    "summary": "吻部向两颊梳开，额角、湿鼻和眼周分开受光。五条尾巴各留一枚墨环与浅色尾梢。",
+    "ask": "近看颊毛像短毛还是硬片？退到交战距离，能一眼数清五个尾尖吗？",
+    "cover": "work/v10/review/tested/eye.png",
+    "links": [
+      {
+        "label": "看眼鼻",
+        "path": "outputs/Shanhai-X-study.html#eye"
+      },
+      {
+        "label": "看肩斑",
+        "path": "outputs/Shanhai-X-study.html#hide"
+      },
+      {
+        "label": "看五尾",
+        "path": "outputs/Shanhai-X-study.html#tails"
+      },
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-X.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "title": "交襟、麻布和肤质",
+    "summary": "经纬纹和染料分开处理。领边、腋窝与腰侧褶皱随身体变形，眼窝和下颌有独立明暗。汗渍与湿边仍是固定分布。",
+    "ask": "从面容切回正面跑动，皮肤和织物在哪个距离开始混在一起？",
+    "cover": "work/v10/review/tested/fabric.png",
+    "links": [
+      {
+        "label": "近看衣料",
+        "path": "outputs/Shanhai-X-study.html#fabric"
+      },
+      {
+        "label": "看面容",
+        "path": "outputs/Shanhai-X-study.html#face"
+      },
+      {
+        "label": "看正跑",
+        "path": "outputs/Shanhai-X-study.html#front"
+      },
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-X.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-bank",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "title": "水蚀岩壁的断纹与苔层",
+    "summary": "修正岸岩在转角处拉长的黑色横纹，补上细裂隙与湿边的粗糙度变化。",
+    "ask": "水线上的亮边是否像常年沾水的岩石？切到流畅画质再看一次。",
+    "cover": "work/v10/review/tested/stone.png",
+    "links": [
+      {
+        "label": "看岩面",
+        "path": "outputs/Shanhai-X-study.html#stone"
+      },
+      {
+        "label": "看全岸",
+        "path": "outputs/Shanhai-X-study.html#bank"
+      },
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-X.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-breath",
+    "role": "animation",
+    "slot": "animation",
+    "version": "V10",
+    "title": "侧跑与交锋中的纹理跟随",
+    "summary": "沿用原有骨架、碰撞和动作时序。检查衣料跟随、狰肩斑与承重前掌。后肢颜色过渡仍明显。",
+    "ask": "从侧跑转到背面，肩缝有没有滑过皮肤？狰抬掌时哪块毛色变形最明显？",
+    "cover": "work/v10/review/tested/side.png",
+    "links": [
+      {
+        "label": "看 12 秒回放",
+        "path": "outputs/Shanhai-X-preview.mp4"
+      },
+      {
+        "label": "看侧跑",
+        "path": "outputs/Shanhai-X-study.html#side"
+      },
+      {
+        "label": "看背跑",
+        "path": "outputs/Shanhai-X-study.html#back"
+      },
+      {
+        "label": "看交锋",
+        "path": "outputs/Shanhai-X-study.html#lock"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-view",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "title": "专门看五尾、衣料、面容",
+    "summary": "观物新增三个固定机位。按 C 进入，拖动旋转、滚轮缩放，按 0 切换素陶灰模。",
+    "ask": "五尾在典型画幅里能否完整入镜？面容靠近时还有哪些角度被遮挡？",
+    "cover": "work/v10/review/tested/tails.png",
+    "links": [
+      {
+        "label": "看五尾",
+        "path": "outputs/Shanhai-X-study.html#tails"
+      },
+      {
+        "label": "看面容",
+        "path": "outputs/Shanhai-X-study.html#face"
+      },
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-X.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-pause",
+    "role": "gameplay",
+    "slot": "gameplay",
+    "version": "V10",
+    "title": "八个观察位循环与暂停换装",
+    "summary": "键盘和手柄共用八个观物对象的顺序。保留练习中 P 暂停、U 定格、G 换装和原地继续。",
+    "ask": "从面容向右能否回到断岳？有无按键导致误退或丢失原姿？",
+    "cover": "work/v10/review/tested/back.png",
+    "links": [
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-X.html"
+      },
+      {
+        "label": "按键与说明",
+        "path": "work/v10/Shanhai-X-src/README.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-checks",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "title": "材质数据、尾环与滑移复测",
+    "summary": "新增四类纹理和五条尾链检查。63 个强制项通过。首招收势脚滑 98.717 mm，仍超过 5 mm 目标。",
+    "ask": "哪些画面瑕疵值得增加固定机位或回归用例？",
+    "cover": "work/v10/review/tested/clay-beast.png",
+    "links": [
+      {
+        "label": "验收报告",
+        "path": "outputs/Shanhai-X-Quality.md"
+      },
+      {
+        "label": "判定标准",
+        "path": "work/v10/Shanhai-X-src/Shanhai-Standard.md"
+      },
+      {
+        "label": "查看狰",
+        "path": "outputs/Shanhai-X-study.html#beast"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v10-lead",
+    "role": "lead",
+    "slot": "lead",
+    "version": "V10",
+    "title": "山海行 · 第十版",
+    "summary": "V10 保留洄水滩、狰和断岳。对照页提供 12 组材质与灰模。设计卷二独立展示五兽三兵。",
+    "ask": "下一轮优先修整哪处最影响真实感的表面或轮廓？",
+    "cover": "work/v10/review/tested/lock.png",
+    "links": [
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-X.html"
+      },
+      {
+        "label": "看 12 秒回放",
+        "path": "outputs/Shanhai-X-preview.mp4"
+      },
+      {
+        "label": "十二组对照",
+        "path": "outputs/Shanhai-X-study.html#eye"
+      },
+      {
+        "label": "设计卷二",
+        "path": "outputs/Shanhai-Design-II.html"
+      },
+      {
+        "label": "固定岗位",
+        "path": "outputs/Shanhai-X-Team.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-zheng-origin",
+    "role": "creature_design",
+    "slot": "zheng",
+    "version": "卷二",
+    "title": "狰 · 谁在瀑下应石",
+    "summary": "脚户误认瀑下石声。沿鹿道与藏食地追踪「应石」，读懂它为什么去压松石。",
+    "ask": "鹿道与藏食痕迹足够让你预见翻滩吗？",
+    "cover": "design/vol2/art/zheng-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#zheng-origin"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/zheng-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Zheng-Origin.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-zheng-art",
+    "role": "creature_art",
+    "slot": "zheng",
+    "version": "卷二",
+    "title": "狰 · 眉角、颊毛、足垫和五尾墨环",
+    "summary": "按部位核对色板、比例、表面变化与运动形变。尺标和美术修正见制作稿。",
+    "ask": "五个尾端能否在快速转身时分开辨认？",
+    "cover": "design/vol2/art/zheng-detail.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#zheng-art"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/zheng-detail.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Zheng-Art.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-zheng-moves",
+    "role": "creature_motion",
+    "slot": "zheng",
+    "version": "卷二",
+    "title": "狰 · 裂爪、穿林、五尾震、坠山、翻滩",
+    "summary": "先读承重掌，再读尾尖。对照四招现行判定与新增翻滩。 可拖动时间轴查看判定起止。",
+    "ask": "怎样区分准备跳起的坠山和即将压石的翻滩？",
+    "cover": "design/vol2/art/zheng-action.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#zheng-moves"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/zheng-action.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Zheng-Moves.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-gudiao-origin",
+    "role": "creature_design",
+    "slot": "gudiao",
+    "version": "卷二",
+    "title": "蛊雕 · 先过渡的是鱼",
+    "summary": "新开的水汊让鱼群与渡船走上同一路线。顺着旧渡与芦苇痕迹，找出它改变觅食方向的缘由。",
+    "ask": "第一次听见叫声时，你会去水边还是先观察苇口？",
+    "cover": "design/vol2/art/gudiao-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#gudiao-origin"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/gudiao-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Gudiao-Origin.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-gudiao-art",
+    "role": "creature_art",
+    "slot": "gudiao",
+    "version": "卷二",
+    "title": "蛊雕 · 双眉角、白喉、翼下浅带与趾鳞",
+    "summary": "按部位核对色板、比例、表面变化与运动形变。尺标和美术修正见制作稿。",
+    "ask": "白喉、翼带、喙部三个提示，哪个最容易被雾遮掉？",
+    "cover": "design/vol2/art/gudiao-detail.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#gudiao-art"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/gudiao-detail.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Gudiao-Art.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-gudiao-moves",
+    "role": "creature_motion",
+    "slot": "gudiao",
+    "version": "卷二",
+    "title": "蛊雕 · 分苇、折潮、顿落、跨汊",
+    "summary": "从涉水、起飞到急停，区分爪、翼、喙的先导姿态。 可拖动时间轴查看判定起止。",
+    "ask": "跨汊落在对岸前，哪一刻可以看清探喙的方向？",
+    "cover": "design/vol2/art/gudiao-action.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#gudiao-moves"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/gudiao-action.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Gudiao-Moves.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-kui-origin",
+    "role": "creature_design",
+    "slot": "kui",
+    "version": "卷二",
+    "title": "夔 · 提着月亮走的牛",
+    "summary": "从海边的两盏灯、陶瓦上的单列蹄迹和肩上的月牙找出夔的去路。",
+    "ask": "潮滩上的线索能解释它为什么只靠一足移动吗？",
+    "cover": "design/vol2/art/kui-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#kui-origin"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/kui-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Kui-Origin.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-kui-art",
+    "role": "creature_art",
+    "slot": "kui",
+    "version": "卷二",
+    "title": "夔 · 月牙短毛、湿皮与双瓣蹄",
+    "summary": "按部位核对色板、比例、表面变化与运动形变。尺标和美术修正见制作稿。",
+    "ask": "肩月与腹下唯一的蹄足能否同时读清？",
+    "cover": "design/vol2/art/kui-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#kui-art"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/kui-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Kui-Art.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-kui-moves",
+    "role": "creature_motion",
+    "slot": "kui",
+    "version": "卷二",
+    "title": "夔 · 落雷、犁潮、回岬、压礁",
+    "summary": "将慢行、提速与跳落区分为不同的压缩、离地和落蹄节奏。 可拖动时间轴查看判定起止。",
+    "ask": "单蹄离地前，能分辨直上重落和贴滩滑行吗？",
+    "cover": "design/vol2/art/kui-action.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#kui-moves"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/kui-action.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Kui-Moves.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-xuangui-origin",
+    "role": "creature_design",
+    "slot": "xuangui",
+    "version": "卷二",
+    "title": "旋龟 · 走失的第九块石头",
+    "summary": "桥上刻九的方石、旧甲与被改道的溪水串起一条觅食路线。",
+    "ask": "哪一处痕迹最能说明它对水流的依赖？",
+    "cover": "design/vol2/art/xuangui-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#xuangui-origin"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/xuangui-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Xuangui-Origin.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-xuangui-art",
+    "role": "creature_art",
+    "slot": "xuangui",
+    "version": "卷二",
+    "title": "旋龟 · 鸟喙、红甲缘、钝鳞与蛇尾",
+    "summary": "按部位核对色板、比例、表面变化与运动形变。尺标和美术修正见制作稿。",
+    "ask": "背甲在黑岩上会不会融成一块？右后甲缘的缺口够清楚吗？",
+    "cover": "design/vol2/art/xuangui-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#xuangui-art"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/xuangui-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Xuangui-Art.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-xuangui-moves",
+    "role": "creature_motion",
+    "slot": "xuangui",
+    "version": "卷二",
+    "title": "旋龟 · 探涧、拂砾、侧甲、截流",
+    "summary": "用缩颈、足爪支地和甲缘倾斜预告下一次转身。 可拖动时间轴查看判定起止。",
+    "ask": "尾扫与侧甲在转向前能否分清？",
+    "cover": "design/vol2/art/xuangui-action.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#xuangui-moves"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/xuangui-action.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Xuangui-Moves.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-changyou-origin",
+    "role": "creature_design",
+    "slot": "changyou",
+    "version": "卷二",
+    "title": "长右 · 挂在树上的水位",
+    "summary": "三匹白布上的泥掌印把洪水和迁徙连在一起。湿林设在长右山下游。",
+    "ask": "四耳辨声能否在遭遇之前就让你察觉水位正在变？",
+    "cover": "design/vol2/art/changyou-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#changyou-origin"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/changyou-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Changyou-Origin.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-changyou-art",
+    "role": "creature_art",
+    "slot": "changyou",
+    "version": "卷二",
+    "title": "长右 · 四耳、肩胛、长臂与抓握掌",
+    "summary": "按部位核对色板、比例、表面变化与运动形变。尺标和美术修正见制作稿。",
+    "ask": "侧面与正面能否读出上下两对耳朵独立转动？",
+    "cover": "design/vol2/art/changyou-form.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#changyou-art"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/changyou-form.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Changyou-Art.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-changyou-moves",
+    "role": "creature_motion",
+    "slot": "changyou",
+    "version": "卷二",
+    "title": "长右 · 叩根、摆渡、倒捞、拦洪",
+    "summary": "从四足移动切入攀枝、飞摆和倒悬。以耳朵、抓点和承重变化预告落点。 可拖动时间轴查看判定起止。",
+    "ask": "叩根首拳只作试探，能否靠动作读懂？",
+    "cover": "design/vol2/art/changyou-action.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#changyou-moves"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/changyou-action.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Changyou-Moves.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-greatsword-weapon",
+    "role": "weapon_design",
+    "slot": "greatsword",
+    "version": "卷二",
+    "title": "巨剑 · 断岳",
+    "summary": "层岩、旧铜和深靛缠色。对照现行四组动作帧序，评审「留山」提案与五兽应对。",
+    "ask": "你会在哪个前兆结束等待？失去时机的代价是否清楚？",
+    "cover": "design/vol2/art/greatsword-weapon.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#greatsword-weapon"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/greatsword-weapon.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Greatsword-Weapon.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-tangdao-weapon",
+    "role": "weapon_design",
+    "slot": "tangdao",
+    "version": "卷二",
+    "title": "唐刀 · 照汀",
+    "summary": "冷银水线与墨青漆鞘。合上月影的短暂停顿决定连段节奏，附五场试演。",
+    "ask": "水光与回声能不能让你主动停半拍？",
+    "cover": "design/vol2/art/tangdao-weapon.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#tangdao-weapon"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/tangdao-weapon.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Tangdao-Weapon.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "d2-bow-weapon",
+    "role": "weapon_design",
+    "slot": "bow",
+    "version": "卷二",
+    "title": "弓箭 · 候雁",
+    "summary": "以雁翼轮廓、旧铜羽片与靛漆形成剪影。三枚羽印牵动即时回报和等候时机。",
+    "ask": "遇到同一招，你会先消耗羽印还是等落地？",
+    "cover": "design/vol2/art/bow-weapon.png",
+    "links": [
+      {
+        "label": "查看本章",
+        "path": "outputs/Shanhai-Design-II.html#bow-weapon"
+      },
+      {
+        "label": "放大原画",
+        "path": "design/vol2/art/bow-weapon.png"
+      },
+      {
+        "label": "制作稿",
+        "path": "design/vol2/Bow-Weapon.md"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

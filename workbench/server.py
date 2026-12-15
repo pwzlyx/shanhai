@@ -15,7 +15,7 @@ else:
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 HOST='127.0.0.1'
-DEFAULT_PORT=57319
+DEFAULT_PORT=57320
 PUBLIC={'/':'index.html','/desk.css':'desk.css','/desk.js':'desk.js','/logo.svg':'logo.svg'}
 STUDY_SCRIPT="""<script>
 (function(){
