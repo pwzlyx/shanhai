@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 渲染 01 · 全场景光照与时域重建
+
+[离线对照台](outputs/Shanhai-Render-I.html) · [五机位验收与运行说明](work/engine1/README.md) · [技术研究](work/engine1/research.md)
+
+在同一张洄水滩地图上使用相同的模型、贴图、动作和机位。按 1、2 切换原管线和新管线，按 3 拖动分界。进入自由行走，按空格可在途中停下来对照。V10 仍是稳定试玩版。
+
+![谷口、林下和第三人称实拍，左侧 V10，右侧新管线](work/engine1/frames/compare.jpg)
+
 ## 狰 · 第五轮模型与画质
 
 [打开九机位对照台](outputs/Shanhai-Zheng-V.html) · [看并排实拍](work/lab5/frames/compare.jpg) · [实现、复验与已知限制](work/lab5/README.md)

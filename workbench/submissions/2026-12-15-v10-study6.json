@@ -1,0 +1,60 @@
+[
+  {
+    "id": "s6-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "title": "渲染 01 · 同一场景切换新旧管线",
+    "summary": "冻结模型和贴图。按 1、2 切管线，按 3 拖动分界。进入自由行走，观察镜头移动时树叶、水边与人物的边缘。",
+    "ask": "哪一处变化最明显？如果移动时有拖尾或闪烁，请记下机位和移动方向。",
+    "cover": "work/engine1/frames/valley-B.jpg",
+    "links": [
+      {
+        "label": "实时渲染对照",
+        "path": "outputs/Shanhai-Render-I.html"
+      },
+      {
+        "label": "第三人称",
+        "path": "outputs/Shanhai-Render-I.html#path"
+      },
+      {
+        "label": "固定机位实拍",
+        "path": "work/engine1/frames/compare.jpg"
+      },
+      {
+        "label": "管线与验收",
+        "path": "work/engine1/README.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s6-environment",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "title": "渲染 01 · 林下、浅滩与逆光",
+    "summary": "用日照图查看岩壁、树冠遮挡。逐项开关漫反射、近场遮蔽和大气散射，检查阴影里的细节、湿岸反光和瀑布轮廓。",
+    "ask": "背光岩面是否过暗？在谷口关掉大气散射后，哪一版的瀑布距离感更可信？",
+    "cover": "work/engine1/frames/bank-B.jpg",
+    "links": [
+      {
+        "label": "林下光照",
+        "path": "outputs/Shanhai-Render-I.html#bank"
+      },
+      {
+        "label": "湿岸反射",
+        "path": "outputs/Shanhai-Render-I.html#water"
+      },
+      {
+        "label": "五组实拍数据",
+        "path": "work/engine1/check/measurements.md"
+      },
+      {
+        "label": "引擎技术研究",
+        "path": "work/engine1/research.md"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洄水滩 · 实时渲染对照 ｜ 山海行</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101616;font:14px/1.55 system-ui,"PingFang SC",sans-serif;color:#e8e8dd;--rule:#33403d;--muted:#a9b7b1;--gold:#edca8d}body{margin:0 auto;padding:0 clamp(16px,3vw,56px) 22px;max-width:1990px}
+header,.row,nav,.rail,.tabs,footer,.bar,.keyset{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.rail,footer,.bar{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding:20px 0 16px}
+.logo{width:37px;height:40px;background:#b34834;border-radius:3px;color:#fff3dc;display:flex;align-items:center;justify-content:center}
+h1,h2,h3,p{margin:0}h1{font:600 24px/1.4 "Songti SC",serif;letter-spacing:.06em}
+small,.info{font:12px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted)}
+button{cursor:pointer;color:inherit;font:inherit;border:1px solid #41504a;border-radius:4px;background:transparent;padding:8px 13px;white-space:nowrap}
+button:disabled,input:disabled{cursor:default;opacity:.42}
+button:hover:enabled{border-color:var(--gold);color:white}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button[aria-pressed=true],#solo{border-color:#ead6ad;background:#ead6ad;color:#212621}#solo[aria-pressed=true]{background:#824535;color:#fff;border-color:#ae674f}
+button[aria-pressed=true]:hover,#solo:hover{color:#271f15}
+.bar{padding:13px 0}nav,.tabs{gap:4px}nav button{border-color:transparent;padding-inline:11px}nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:none;color:var(--gold);border-radius:0;border-color:transparent;border-bottom:2px solid #d77850}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(236px,20%);align-items:start;gap:20px}main.wide{grid-template-columns:minmax(0,1fr)}[hidden]{display:none!important}
+#stage{aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;background:#28332e;touch-action:none;outline:none}
+#stage.drag{cursor:grab}#stage.drag:active{cursor:grabbing}
+.layer,#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.caption{position:absolute;top:15px;left:15px;padding:6px 11px;background:#101614c9;border-radius:3px;letter-spacing:.08em;font-size:12px;color:#f6e8cb;pointer-events:none}
+#rhs{left:auto;right:15px}
+#edge{position:absolute;top:0;bottom:0;width:2px;background:#ffe4ae;pointer-events:none}
+#edge:after{content:'‹　›';position:absolute;top:50%;border-radius:22px;left:1px;transform:translate(-50%,-50%);color:#503327;background:#ffedcf;padding:6px 10px;white-space:nowrap;font-weight:bold}
+aside{background:#18221f;border:1px solid var(--rule);padding:17px 18px;display:grid;gap:11px;border-radius:5px}
+h2{font:600 19px/1.5 "Songti SC",serif;letter-spacing:.06em}
+#settings{display:grid;gap:0}#settings label{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:44px;border-top:1px solid var(--rule);cursor:pointer}
+#settings input{appearance:none;background:#46554f;border-radius:18px;width:30px;height:17px;position:relative;margin:0;cursor:inherit}
+#settings input:checked{background:#e4bc7c}
+#settings input:after{content:'';display:block;width:11px;height:11px;border-radius:10px;background:#19231e;margin:3px}
+#settings input:checked:after{margin-left:16px}
+#settings span{font:11px ui-monospace,monospace;color:#84988d;margin-right:9px}
+#tools{display:flex;gap:5px;flex-wrap:wrap}#tools button{font-size:12px;padding:6px 8px;flex:1}
+.sidecopy,.rail,footer,#hint{font-size:13px;color:var(--muted)}.sidecopy{line-height:1.7}
+#hint{min-height:44px;color:#d1dbd1}
+.rail{padding:11px 0;min-height:49px}.rail button,#reset{padding:4px 10px;font-size:13px}
+#status{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--gold);vertical-align:middle;margin-left:7px}
+.instruction{padding-top:16px;border-top:1px solid var(--rule)}
+h3{font:600 19px/1.55 'Songti SC',serif;margin-bottom:6px}
+footer{border-top:1px solid var(--rule);margin-top:21px;padding-top:13px}
+kbd{border:1px solid #45554f;border-radius:3px;font:12px ui-monospace,monospace;padding:3px 7px;background:#1e2925;color:#e6ece4}
+dialog{background:#101615;border:1px solid var(--rule);padding:0;width:min(95vw,1420px);max-height:95vh}
+dialog::backdrop{background:#050909ed}dialog img{display:block;width:100%;object-fit:contain;max-height:82vh}dialog .bar{padding:12px 16px}
+@media(max-width:1080px){main{grid-template-columns:1fr}aside{padding:15px}#settings{grid-template-columns:1fr 1fr 1fr;column-gap:24px}.bar{gap:7px}header{padding-top:13px}nav,.tabs{flex-wrap:wrap}.sidecopy{line-height:1.6}}
+@media(max-width:690px){header small,footer .keyset{display:none}header{gap:9px}h1{font-size:19px}.logo{height:33px;width:30px}button,nav button{font-size:13px;padding:6px 9px}#settings{grid-template-columns:1fr 1fr;column-gap:15px}.rail{gap:7px}.instruction{padding-top:10px}.caption{left:9px;top:9px;font-size:11px}#rhs{right:9px}#stage{margin-inline:-9px}.tabs{width:100%}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="row"><div class="logo" aria-hidden="true"><svg width="29" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20 10 8l4 7 4-11 11 16M6 23q5-3 10 0t10 0M6 27q5-3 10 0t10 0M16 20l4-8"/></svg></div><h1>洄水滩 · 实时渲染</h1><small>山海行　/　渲染管线 01</small></div>
+<div class="row"><button id="sheet">并排实拍</button><button id="solo" data-live disabled>进入自由行走</button></div></header>
+<div class="bar"><nav aria-label="实机机位">
+<button data-view="valley" aria-pressed="true">谷口全景</button><button data-view="bank">林下岩壁</button><button data-view="water">浅水湿岸</button><button data-view="path">第三人称</button><button data-view="figure">人物受光</button>
+</nav>
+<div class="tabs" aria-label="画面对照"><button data-version="A">原管线</button><button data-version="split">左右对照</button><button data-version="B" aria-pressed="true">新管线</button></div></div>
+<main><section>
+<div id="stage" role="region" aria-label="同场景渲染对照" tabindex="0">
+<div class="layer"><canvas id="live" hidden></canvas><img id="still" alt="模型与场景离屏实拍"></div>
+<div id="old" class="layer" hidden><canvas id="legacy" hidden></canvas><img id="oldStill" alt="原管线画面"></div>
+<div id="lhs" class="caption">新管线</div><div id="rhs" class="caption" hidden>新管线</div><div id="edge" hidden></div>
+</div>
+<div class="rail"><span id="status" aria-live="polite">载入场景中</span><label id="splitRange" hidden>分界<input type="range" min="0" max="100" value="50" id="cut"></label>
+<div class="row"><button id="pause" data-live disabled>播放环境</button><button id="expand">放大画面</button><button id="home">复位</button></div></div>
+<div class="instruction"><h3 id="title"></h3><p class="sidecopy" id="note"></p></div></section>
+<aside>
+<div class="bar" style="padding:0"><h2>渲染分项</h2><button id="reset" data-live disabled>全开</button></div>
+<p class="sidecopy">单独关闭一项，观察同一位置的光影变化。</p>
+<div id="settings">
+<label><div><span>01</span>场景投影</div><input aria-label="场景投影" type="checkbox" data-opt="sun" checked data-live disabled></label>
+<label><div><span>02</span>漫反射光场</div><input aria-label="漫反射光场" type="checkbox" data-opt="gi" checked data-live disabled></label>
+<label><div><span>03</span>环境反射</div><input aria-label="环境反射" type="checkbox" data-opt="ibl" checked data-live disabled></label>
+<label><div><span>04</span>近场遮蔽</div><input aria-label="近场遮蔽" type="checkbox" data-opt="ao" checked data-live disabled></label>
+<label><div><span>05</span>大气散射</div><input aria-label="大气散射" type="checkbox" data-opt="air" checked data-live disabled></label>
+<label><div><span>06</span>时域抗锯齿</div><input aria-label="时域抗锯齿" type="checkbox" data-opt="taa" checked data-live disabled></label>
+</div>
+<div id="tools"><button data-debug="" aria-pressed="true">成片</button><button data-debug="sun" data-live disabled>日照图</button><button data-debug="ao" data-live disabled>遮蔽图</button></div>
+<p id="hint"></p>
+</aside></main>
+<footer><span>沿用 V10 资产与单人移动系统　·　无战斗</span><div class="keyset"><span><kbd>1</kbd> 原管线</span><span><kbd>2</kbd> 新管线</span><span><kbd>3</kbd> 对照</span><span><kbd>空格</kbd> 暂停</span></div></footer>
+<dialog><div class="bar"><b>原管线在左　·　新管线在右　｜　固定机位实拍</b><button id="close">关闭</button></div><img alt="全景、岩壁与跟拍对照"></dialog>
+<script>const gallery=/*CAPTURES*/;</script><script>/*APP*/</script>
+</body></html>

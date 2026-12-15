@@ -47,10 +47,10 @@ function makeClayStudy(scene,hero,beast){
   get active(){return active}
  }
 }
-export function makeView(renderer,preset){
+export function makeView(renderer,preset,backend){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.088,340)
  lightValley(scene,renderer)
- const {hero,beast,landscape}=assembleWorld(scene,preset)
+ const {hero,beast,landscape}=assembleWorld(scene,preset,backend?.prepareStatic)
  const {field,water,shoreline}=landscape
  const daylight=bindDaylight(scene,hero,beast,field)
  const clayStudy=makeClayStudy(scene,hero,beast)
@@ -75,7 +75,8 @@ export function makeView(renderer,preset){
   }
  })
  ghosts.forEach(([o,m])=>o.add(m))
- const fx=effects(scene,hero,beast,water),finish=makeFinish(renderer)
+ const fx=effects(scene,hero,beast,water),reference=makeFinish(renderer)
+ const finish=backend?.connect({renderer,scene,camera,landscape,reference})??reference
  const diagram=skeletonView(hero.rig)
  scene.add(diagram.group)
  const mirror=new T.PerspectiveCamera(),reflected=new T.Vector3(),size=new T.Vector2()
@@ -118,6 +119,7 @@ export function makeView(renderer,preset){
   }
  }
  function reset(){
+  finish.reset?.()
   hero.reset();beast.reset();facing=undefined;time=1.23
   fx.clear();water?.clear?.();lens.reset()
  }
@@ -146,7 +148,9 @@ export function makeView(renderer,preset){
   silhouette.opacity=.33*max(clamp((2.1-dist)*1.41),clamp(masked*.9)*clamp(5-dist)*clamp(1.6-abs(sin(angleDiff))*dist))
   for(const g of cutouts.values())g.opacity=silhouette.opacity
   for(const [,m] of ghosts)m.visible=silhouette.opacity>.02
-  fx.update(time,dt,d);landscape.update(time,camera,p,b)
+  fx.update(time,dt,d)
+  finish.prepare?.(camera,{dt,real,time,inspect,solo})
+  landscape.update(time,camera,p,b)
   // The same light-space depth map serves the mirrored and direct views.
   const autoUpdate=renderer.shadowMap.autoUpdate
   reflections()

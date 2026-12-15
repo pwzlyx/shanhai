@@ -24,8 +24,10 @@ export function makeLandscape(scene,parts=valley.landscape){
   }}
 }
 
-export function assembleWorld(scene,preset=valley){
+export function assembleWorld(scene,preset=valley,prepareStatic){
  const landscape=makeLandscape(scene,preset.landscape)
+ // Static lighting is built before any pose-dependent objects enter the scene.
+ prepareStatic?.(scene,landscape)
  const hero=makeHunter(preset.actor), beast=preset.creature()
  if(!beast?.root?.isObject3D||typeof beast.update!=='function'||typeof beast.reset!=='function')
   throw new TypeError('Creature needs root, update and reset')

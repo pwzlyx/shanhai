@@ -191,7 +191,9 @@ function studies(){
  const slots=['character','camera','animation','environment']
  const studies=state.items.filter(i=>isStudy(i)&&slots.includes(i.role))
  const latest=studies.filter(i=>i.latest)
- const links=slots.flatMap(r=>latest.filter(i=>i.role===r)).map(i=>{
+ // Surface the newest study first, preserving the established role order within a round.
+ const round=i=>Number(i.id.slice(1,i.id.indexOf('-')))
+ const links=slots.flatMap(r=>latest.filter(i=>i.role===r)).sort((a,b)=>round(b)-round(a)).map(i=>{
   const first=i.links[0]
   return external(first.url,esc(first.label)+icon('out'),'studyLink')
  })
