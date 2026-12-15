@@ -1,0 +1,312 @@
+[
+  {
+    "id": "v9-zheng",
+    "role": "character",
+    "version": "V9",
+    "title": "狰的眉眼与前掌承重",
+    "summary": "重塑狰的眼眶、颧面和前掌，让胸肩与前腿一起牵动。前爪高举时，腋下仍有拉伸。",
+    "ask": "狰抬爪时，能看出另一只前掌正撑着胸口的重量吗？",
+    "cover": "work/v9/review/tested/lock.png",
+    "links": [
+      {
+        "label": "看交锋",
+        "path": "outputs/Shanhai-IX-study.html#lock"
+      },
+      {
+        "label": "近看狰",
+        "path": "outputs/Shanhai-IX-study.html#beast"
+      },
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/character.md"
+      }
+    ],
+    "date": "2026-12-15",
+    "slot": "zheng"
+  },
+  {
+    "id": "v9-hunter",
+    "role": "character",
+    "version": "V9",
+    "title": "练功服下的肩背与肘窝",
+    "summary": "练功服从躯干连到手腕。左右臂各有三组形态随动作变化，分别表现前后摆臂、抬臂和屈肘。",
+    "ask": "侧跑时肘窝会不会挤成一团？转到背面看，肩胛能否随摆臂自然滑动？",
+    "cover": "work/v9/review/tested/side.png",
+    "links": [
+      {
+        "label": "看侧跑",
+        "path": "outputs/Shanhai-IX-study.html#side"
+      },
+      {
+        "label": "看背面",
+        "path": "outputs/Shanhai-IX-study.html#back"
+      },
+      {
+        "label": "看持剑",
+        "path": "outputs/Shanhai-IX-study.html#hold"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/character.md"
+      }
+    ],
+    "date": "2026-12-15",
+    "slot": "hunter"
+  },
+  {
+    "id": "v9-bank",
+    "role": "environment",
+    "version": "V9",
+    "title": "洄水滩西北片岩断岸",
+    "summary": "两处浅湾之间留出滩头，错落岩架下刻出水蚀凹槽，碎片斜埋入沙。可走区域仍沿用平面碰撞。",
+    "ask": "贴着水线看，能分清突出的岩架、下方凹槽和近处碎石吗？",
+    "cover": "work/v9/review/tested/bank.png",
+    "links": [
+      {
+        "label": "对照断岸",
+        "path": "outputs/Shanhai-IX-study.html#bank"
+      },
+      {
+        "label": "看山门全景",
+        "path": "outputs/Shanhai-IX-study.html#title"
+      },
+      {
+        "label": "进山观察",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/environment.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-breath",
+    "role": "animation",
+    "version": "V9",
+    "title": "狰的静息开口与呼吸",
+    "summary": "收小狰静息时的张口幅度，保留呼吸和出招时的开合变化。步态、输入响应和招式时序沿用上一版。",
+    "ask": "近看狰的嘴角，放松时还有咧嘴笑的感觉吗？",
+    "cover": "work/v9/review/tested/beast.png",
+    "links": [
+      {
+        "label": "近看狰",
+        "path": "outputs/Shanhai-IX-study.html#beast"
+      },
+      {
+        "label": "看动作预览",
+        "path": "outputs/Shanhai-IX-preview.mp4"
+      },
+      {
+        "label": "进山观察",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/animation.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-view",
+    "role": "camera",
+    "version": "V9",
+    "title": "断岸新机位与灰模切换",
+    "summary": "观物新增断岸机位。按数字零切换灰模，隐藏狰的长毛，保留视角、动作和阴影，便于比较轮廓。",
+    "ask": "山门按 C 选断岸，轻拖后按 0。哪些水边轮廓或阴影会突然跳变？",
+    "cover": "work/v9/review/tested/clay-bank.png",
+    "links": [
+      {
+        "label": "进游戏按 C",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "对照断岸",
+        "path": "outputs/Shanhai-IX-study.html#bank"
+      },
+      {
+        "label": "对照正面",
+        "path": "outputs/Shanhai-IX-study.html#front"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/camera.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-pause",
+    "role": "gameplay",
+    "version": "V9",
+    "title": "暂停定格与原姿换装",
+    "summary": "暂停后可以收起菜单看清完整姿势，在同一帧切换练功服、战甲和灰模，再从原来的动作继续。",
+    "ask": "练习时按 P 再按 U，用 G 换装、0 切灰模，最后按 P 继续。哪一步最容易误操作？",
+    "cover": "work/v9/review/tested/clay-hold.png",
+    "links": [
+      {
+        "label": "进游戏按 T",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "看持剑姿势",
+        "path": "outputs/Shanhai-IX-study.html#hold"
+      },
+      {
+        "label": "读试玩记录",
+        "path": "work/v9/Shanhai-IX-src/PLAYTEST.md"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/gameplay.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-checks",
+    "role": "qa",
+    "version": "V9",
+    "title": "形体检查与收势滑移",
+    "summary": "新增胸肩与双臂形态、灰模切换检查。六十一项强制检查通过，首招收势滑移仍超出五毫米目标。",
+    "ask": "首招命中后原地收势，能看出哪只脚在地上滑动吗？",
+    "cover": "work/v9/review/tested/attack.png",
+    "links": [
+      {
+        "label": "看验收报告",
+        "path": "outputs/Shanhai-IX-Quality.md"
+      },
+      {
+        "label": "对照出招",
+        "path": "outputs/Shanhai-IX-study.html#attack"
+      },
+      {
+        "label": "进山复测",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/qa.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-creatures",
+    "role": "creature_design",
+    "version": "卷一",
+    "title": "狰与蛊雕的七种起势",
+    "summary": "提案用狰的尾势和石击声区分四招，用蛊雕的翼带、芦穗与水纹提示三招。蛊雕尚未进入游戏。",
+    "ask": "只看芦穗、翼尖和水纹，你会怎样区分蛊雕的分苇、折潮与顿落？",
+    "cover": "design/Fauna.png",
+    "links": [
+      {
+        "label": "翻看异兽",
+        "path": "outputs/Shanhai-Design-I.html#fauna"
+      },
+      {
+        "label": "读蛊雕提案",
+        "path": "outputs/Shanhai-Design-I.html#gudiao"
+      },
+      {
+        "label": "看评审方法",
+        "path": "outputs/Shanhai-Design-I.html#creature-check"
+      },
+      {
+        "label": "读设定稿",
+        "path": "design/Creatures.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-lands",
+    "role": "world_design",
+    "version": "卷一",
+    "title": "两处猎场的六个机位",
+    "summary": "从洄水滩的断岸到鹿吴泽的芦道，提案按水向安排视线和遮挡。六个机位与色材样片已编入设定集。",
+    "ask": "从旧渡口望向芦道，你希望在哪一刻看清蛊雕的双翼？",
+    "cover": "design/Fauna.png",
+    "links": [
+      {
+        "label": "翻看猎场",
+        "path": "outputs/Shanhai-Design-I.html#lands"
+      },
+      {
+        "label": "看鹿吴泽",
+        "path": "outputs/Shanhai-Design-I.html#marsh"
+      },
+      {
+        "label": "看色材样片",
+        "path": "outputs/Shanhai-Design-I.html#colors"
+      },
+      {
+        "label": "读设定稿",
+        "path": "design/Environments.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-relics",
+    "role": "weapon_design",
+    "version": "卷一",
+    "title": "断岳、回澜与听岚的取舍",
+    "summary": "用同一次遭遇比较断岳的蓄力、回澜的归环路线和听岚的余音范围。双环与编钟仍在提案阶段。",
+    "ask": "狰刚把五尾并成一束，你最想用哪件装备应对？你会等它做出什么动作？",
+    "cover": "design/Relics.png",
+    "links": [
+      {
+        "label": "翻看装备",
+        "path": "outputs/Shanhai-Design-I.html#relics"
+      },
+      {
+        "label": "比较三种选择",
+        "path": "outputs/Shanhai-Design-I.html#encounters"
+      },
+      {
+        "label": "读试玩提纲",
+        "path": "outputs/Shanhai-Design-I.html#gear-check"
+      },
+      {
+        "label": "读设定稿",
+        "path": "design/Arsenal.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "v9-lead",
+    "role": "lead",
+    "version": "V9",
+    "title": "雾谷狩猎与九组对照",
+    "summary": "狰、猎人和西北断岸已合入离线版。九组同机位画面可切换新旧版本，也能对照灰模和材质。",
+    "ask": "回到平常交手的距离，最先让你觉得不自然的是哪一处？",
+    "cover": "work/v9/review/tested/title.png",
+    "links": [
+      {
+        "label": "进山试玩",
+        "path": "outputs/Shanhai-IX.html"
+      },
+      {
+        "label": "看交锋",
+        "path": "outputs/Shanhai-IX-study.html#lock"
+      },
+      {
+        "label": "看十秒预览",
+        "path": "outputs/Shanhai-IX-preview.mp4"
+      },
+      {
+        "label": "读交接",
+        "path": "work/v9/Shanhai-IX-src/team/roles/lead.md"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

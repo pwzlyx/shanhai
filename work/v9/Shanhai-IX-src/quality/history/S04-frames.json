@@ -1,0 +1,170 @@
+{
+  "resolution": [
+    1280,
+    720
+  ],
+  "rngSeed": 192938,
+  "engine": "Three.js r180, ANGLE SwiftShader",
+  "simulationHz": 120,
+  "samplingHz": 60,
+  "views": {
+    "run": "侧跑",
+    "lock": "狩猎锁定",
+    "title": "山门",
+    "beast": "狰",
+    "walk": "背身慢走",
+    "ground": "洄水滩",
+    "face": "断岳",
+    "sword": "衣甲"
+  },
+  "V6-high": [
+    {
+      "name": "run",
+      "calls": 201,
+      "triangles": 795301,
+      "textures": 59
+    },
+    {
+      "name": "lock",
+      "calls": 392,
+      "triangles": 1270730,
+      "textures": 61
+    },
+    {
+      "name": "title",
+      "calls": 365,
+      "triangles": 1270300,
+      "textures": 61
+    },
+    {
+      "name": "beast",
+      "calls": 265,
+      "triangles": 1019404,
+      "textures": 61
+    },
+    {
+      "name": "walk",
+      "calls": 237,
+      "triangles": 816951,
+      "textures": 61
+    },
+    {
+      "name": "ground",
+      "calls": 301,
+      "triangles": 1209800,
+      "textures": 61
+    },
+    {
+      "name": "face",
+      "calls": 350,
+      "triangles": 1225712,
+      "textures": 61
+    },
+    {
+      "name": "sword",
+      "calls": 244,
+      "triangles": 931878,
+      "textures": 61
+    }
+  ],
+  "V7-high": [
+    {
+      "name": "run",
+      "calls": 183,
+      "triangles": 780558,
+      "textures": 61
+    },
+    {
+      "name": "lock",
+      "calls": 364,
+      "triangles": 1264779,
+      "textures": 63
+    },
+    {
+      "name": "title",
+      "calls": 335,
+      "triangles": 1261693,
+      "textures": 63
+    },
+    {
+      "name": "beast",
+      "calls": 242,
+      "triangles": 1006663,
+      "textures": 63
+    },
+    {
+      "name": "walk",
+      "calls": 205,
+      "triangles": 802772,
+      "textures": 63
+    },
+    {
+      "name": "ground",
+      "calls": 278,
+      "triangles": 1200183,
+      "textures": 63
+    },
+    {
+      "name": "face",
+      "calls": 320,
+      "triangles": 1217433,
+      "textures": 63
+    },
+    {
+      "name": "sword",
+      "calls": 226,
+      "triangles": 919263,
+      "textures": 63
+    }
+  ],
+  "V7-low": [
+    {
+      "name": "run",
+      "calls": 135,
+      "triangles": 561248,
+      "textures": 60
+    },
+    {
+      "name": "lock",
+      "calls": 236,
+      "triangles": 862450,
+      "textures": 62
+    },
+    {
+      "name": "title",
+      "calls": 238,
+      "triangles": 882380,
+      "textures": 62
+    },
+    {
+      "name": "beast",
+      "calls": 188,
+      "triangles": 781214,
+      "textures": 62
+    },
+    {
+      "name": "walk",
+      "calls": 139,
+      "triangles": 564172,
+      "textures": 62
+    },
+    {
+      "name": "ground",
+      "calls": 189,
+      "triangles": 822766,
+      "textures": 62
+    },
+    {
+      "name": "face",
+      "calls": 233,
+      "triangles": 863902,
+      "textures": 62
+    },
+    {
+      "name": "sword",
+      "calls": 186,
+      "triangles": 712313,
+      "textures": 62
+    }
+  ]
+}

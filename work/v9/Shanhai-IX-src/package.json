@@ -1,0 +1,32 @@
+{
+  "name": "shanhai-xing",
+  "private": true,
+  "version": "0.9.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node team/index.mjs --check && node quality/run.mjs",
+    "bench": "node perf-check.mjs . 1800",
+    "test:stride": "node quality/stride.mjs",
+    "team": "node team/index.mjs",
+    "test:team": "node team/index.mjs --check",
+    "test:fit": "node quality/fit.mjs",
+    "test:study": "node quality/side-camera.mjs",
+    "test:camera": "node quality/focus.mjs camera",
+    "test:running": "node quality/focus.mjs running",
+    "test:surface": "node quality/focus.mjs surface",
+    "test:arms": "node quality/focus.mjs arms",
+    "test:controls": "node quality/controls.cjs",
+    "test:modules": "node test-architecture.mjs && node test-assets.mjs && node test-actions.mjs && node test-movement.mjs",
+    "test:base": "node testduel.mjs && node test-motion.mjs && node test-gait.mjs && node test-ankle.mjs && node test-beast.mjs && node test-practice.mjs",
+    "quality": "node quality/run.mjs --report",
+    "quality:strict": "node quality/run.mjs --strict"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "@mixmark-io/domino": "2.2.0"
+  }
+}

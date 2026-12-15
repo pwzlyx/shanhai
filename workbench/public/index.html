@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>山海行 · 制作工作台</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/desk.css">
+<script src="/desk.js" defer></script>
+</head>
+<body>
+<header class="mast">
+ <div class="wrap mastrow">
+  <a class="brand" href="#home"><img width="36" height="36" alt="" src="/logo.svg"><strong>山海行</strong><span>制作工作台</span></a>
+  <nav id="pages" aria-label="工作台">
+   <a href="#home" data-page="home">成果总览</a>
+   <a href="#next" data-page="next">迭代清单 <i id="num" hidden></i></a>
+   <a href="#builds" data-page="builds">版本库</a>
+  </nav>
+  <div class="mastactions">
+   <button class="icon sync" id="sync" title="重新读取项目成果" aria-label="刷新成果"><span id="light"></span><span id="syncText">连接中</span><i data-icon="reload"></i></button>
+   <button id="global" class="btn solid" disabled><i data-icon="plus"></i>全局指导</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="warning" id="warning" hidden></div>
+ <div id="waiting">正在读取本机项目…</div>
+ <section id="home" hidden>
+  <div class="hero" id="hero"></div>
+  <div class="bar">
+   <div class="tabs" id="groups" role="group" aria-label="选择工作组"></div>
+   <div class="filters">
+    <button class="filterbtn" id="pending" aria-pressed="false"><span class="statusdot"></span>待评价 <i id="pendingCount"></i></button>
+    <label class="select"><i data-icon="sliders"></i><select id="role" aria-label="按岗位筛选"></select></label>
+    <label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="搜索成果" aria-label="搜索成果"></label>
+    <div class="switch"><button id="grid" aria-label="卡片视图" aria-pressed="true" title="卡片视图"><i data-icon="grid"></i></button><button id="list" aria-label="列表视图" aria-pressed="false" title="列表视图"><i data-icon="list"></i></button></div>
+   </div>
+  </div>
+  <div id="cards" class="cards"></div>
+  <div class="footnote" id="deskCount"></div>
+ </section>
+ <section id="next" hidden>
+  <div class="pagetop">
+   <div><h1>迭代清单</h1><p>勾选「带入下一轮」的意见会写入项目，未完成的方向持续保留。</p></div>
+   <div class="buttons"><button class="btn outline" id="copy"><i data-icon="copy"></i>复制待办</button><a class="btn dark" href="/api/next" download="Shanhai-NEXT.md"><i data-icon="download"></i>导出交接单</a></div>
+  </div>
+  <div class="bar"><div id="statuses" class="tabs" role="group" aria-label="反馈状态"></div><div class="filters"><label class="select"><i data-icon="sliders"></i><select id="reviewRole" aria-label="按岗位查看反馈"></select></label><label class="select"><select id="prioFilter" aria-label="筛选优先级"><option value="">全部优先级</option><option>P0</option><option>P1</option><option>P2</option></select></label></div></div>
+  <div id="queue"></div>
+ </section>
+ <section id="builds" hidden>
+  <div class="pagetop"><div><h1>版本库</h1><p id="baseline"></p></div><button id="unpin" class="btn outline" hidden>取消稳定版标记</button></div>
+  <div id="versions"></div>
+  <div id="archiveWrap" hidden><h2>往期成果</h2><div class="cards" id="archive"></div></div>
+ </section>
+</main>
+<footer class="wrap"><span>山海行　/　制作工作台</span><button id="help"><i data-icon="help"></i> 使用说明</button></footer>
+<dialog id="editor" aria-labelledby="editorTitle">
+ <div class="modalbar">
+  <span class="kicker" id="editorStep"></span><div class="navbuttons"><button class="icon" id="prev" aria-label="上一份成果" title="上一份"><i data-icon="left"></i></button><button class="icon" id="forward" aria-label="下一份成果" title="下一份"><i data-icon="right"></i></button><button class="icon" id="dismiss" aria-label="关闭"><i data-icon="x"></i></button></div>
+ </div>
+ <div class="editcols">
+  <div id="reviewInfo"></div>
+  <form id="reviewForm">
+   <h2 id="editorTitle">评价与指导</h2>
+   <div class="starline"><span>评分</span><div id="stars" aria-label="成果评分" role="group"></div><span id="score">选填</span></div>
+   <fieldset><legend>评审结论</legend><div class="choices" id="verdicts">
+    <button type="button" data-verdict="approve">认可</button>
+    <button type="button" data-verdict="revise">需调整</button>
+    <button type="button" data-verdict="hold">暂缓</button>
+   </div></fieldset>
+   <label for="text" id="textLabel">具体意见</label>
+   <textarea id="text" rows="5" maxlength="3000" placeholder="哪里做得好？希望下一轮怎么改？"></textarea>
+   <div class="counter"><span id="draft"></span><span id="chars">0 / 3000</span></div>
+   <div class="carryrow"><label><input type="checkbox" id="carry" checked>带入下一轮</label>
+    <select id="prio" aria-label="下轮优先级"><option value="P0">P0 · 优先处理</option><option value="P1" selected>P1 · 重点改进</option><option value="P2">P2 · 后续优化</option></select>
+   </div>
+   <div class="message" id="formMessage" role="alert" hidden></div>
+   <div class="actions"><button type="button" id="discard" class="subtle">清除草稿</button><button id="save" class="btn solid" type="submit">保存评价</button></div>
+  </form>
+ </div>
+</dialog>
+<dialog id="info" aria-labelledby="helpTitle">
+ <div class="modalbar"><h2 id="helpTitle">使用说明</h2><button class="icon" id="closeHelp" aria-label="关闭说明"><i data-icon="x"></i></button></div>
+ <article>
+ <h3>看成果</h3><p>首页保留各岗位每个专题的最新提交，旧稿在版本库。点「查看成果」打开对应章节、对照画面或报告。工作台会自动检查新提交，也可点右上角刷新。</p>
+ <h3>留意见</h3><p>在某份成果上写评价，或用「全局指导」提出全项目方向。星级可选。关闭窗口后，未提交的草稿只在当前浏览器保存。</p>
+ <h3>安排下一轮</h3><p>选中「带入下一轮」并保存，意见即进入迭代清单，按优先级和岗位排列。项目中的 NEXT.md 同步更新。下次告诉助手「按工作台继续」，即可从清单接手。未带入的意见可在「仅留评」中找回。</p>
+ <h3>试玩与回退</h3><p>试玩在新标签页打开。未指定稳定版时，首页同时提供上一版。你可以在版本库指定自己认可的稳定版，后续新版本不会替换这个标记。</p>
+ <h3>本机数据</h3><p>评价与历史保存在项目的 workbench/data 目录。工作台不会自动启动游戏开发或发送信息。服务关闭后，双击启动文件即可重开。</p>
+ </article>
+</dialog>
+<div id="toast" hidden role="status"></div>
+</body></html>
