@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 狰 · 第五轮模型与画质
+
+[打开九机位对照台](outputs/Shanhai-Zheng-V.html) · [看并排实拍](work/lab5/frames/compare.jpg) · [实现、复验与已知限制](work/lab5/README.md)
+
+第四轮在左，第五轮在右。重做颅面、眼睑和鼻翼，连接肩胯与后腿蒙皮，调整毛流、尾穗和湿岸反光。在跨步和抬掌机位拖动滑杆，检查关节形变。独立样件，可玩版保留 V10。
+
+![狰的第五轮实机头颈近景](work/lab5/frames/face-B.jpg)
+
 ## 狰 · 第四轮模型与画质对照
 
 [原画与实时模型](outputs/Shanhai-Zheng-IV.html) · [离线研究手记 02](outputs/Shanhai-Research-II.html) · [手机看同机位实拍](work/lab4/frames/compare.jpg) · [实现和复测](work/lab4/README.md)

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "s5-character",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "title": "狰 · 眼睑、口鼻与披毛",
+    "summary": "对照第四轮与第五轮。观察眉弓下的眼睑、鼻翼的凹陷、眼下斑纹和耳廓。转到侧面看肩背与五尾，灰模可以单看轮廓。",
+    "ask": "最不像卷二原画的是眼神、口鼻比例，还是肩颈的过渡？",
+    "cover": "work/lab5/frames/face-B.jpg",
+    "links": [
+      {
+        "label": "狰 · 第五轮模型",
+        "path": "outputs/Shanhai-Zheng-V.html"
+      },
+      {
+        "label": "角质近景",
+        "path": "outputs/Shanhai-Zheng-V.html#horn"
+      },
+      {
+        "label": "同机位实拍",
+        "path": "work/lab5/frames/compare.jpg"
+      },
+      {
+        "label": "第四轮原版",
+        "path": "outputs/Shanhai-Zheng-IV.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s5-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "title": "狰 · 全身与运动中的形体",
+    "summary": "两版使用相同灯光和动作。跨步与抬掌支持拖动滑杆逐帧看形体，静止后恢复高质量采样。",
+    "ask": "切到跨步灰模，侧面看后腿弯曲。哪一帧能看到凹陷、挤压或拉长？",
+    "cover": "work/lab5/frames/full-B.jpg",
+    "links": [
+      {
+        "label": "九个机位对照",
+        "path": "outputs/Shanhai-Zheng-V.html#full"
+      },
+      {
+        "label": "跨步",
+        "path": "outputs/Shanhai-Zheng-V.html#stride"
+      },
+      {
+        "label": "抬掌",
+        "path": "outputs/Shanhai-Zheng-V.html#lift"
+      },
+      {
+        "label": "同机位实拍",
+        "path": "work/lab5/frames/compare.jpg"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s5-environment",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "title": "洄水滩 · 前掌旁的浅水",
+    "summary": "在同一镜头下切换旧地表，看浅水反光、泥岸和岩石细纹。两版狰默认使用相同地面。",
+    "ask": "趾尖和浅水的交界是否清楚？转动补光后水面还像镜子吗？",
+    "cover": "work/lab5/frames/paw-B.jpg",
+    "links": [
+      {
+        "label": "湿岸与前掌",
+        "path": "outputs/Shanhai-Zheng-V.html#paw"
+      },
+      {
+        "label": "全身看地面",
+        "path": "outputs/Shanhai-Zheng-V.html#full"
+      },
+      {
+        "label": "地表复测",
+        "path": "work/lab5/valley/README.md"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]
