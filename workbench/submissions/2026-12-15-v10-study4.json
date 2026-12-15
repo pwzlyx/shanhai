@@ -1,0 +1,52 @@
+[
+  {
+    "id": "s4-character",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "title": "狰 · 从原画到实时模型",
+    "summary": "从卷二原画看到两版实时模型。对照收短的独角、闭合的唇线和耳缘，切到去毛灰模，再拖动转台看侧面。独立样件，试玩仍为 V10。",
+    "ask": "哪一处最接近原画？转到侧后方，最想重做哪一段轮廓？",
+    "cover": "work/lab4/frames/face-B.jpg",
+    "links": [
+      {
+        "label": "实时模型 A/B",
+        "path": "outputs/Shanhai-Zheng-IV.html"
+      },
+      {
+        "label": "模型与画质研究",
+        "path": "outputs/Shanhai-Research-II.html#quality"
+      },
+      {
+        "label": "上期前肢灰模",
+        "path": "outputs/Shanhai-Zheng-Lab.html"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s4-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "title": "狰 · 同机位看全身",
+    "summary": "从全身机位开始。两版共用 V10 骨架和灯光，左右对照前掌到肩峰的连贯性。切换灰模与原画，转动补光看材质反应。样件站定，原画在迈步。",
+    "ask": "全身画面下哪处变化最明显？哪些差别必须拉近或转到侧面才能看到？",
+    "cover": "work/lab4/frames/full-B.jpg",
+    "links": [
+      {
+        "label": "同机位全身对照",
+        "path": "outputs/Shanhai-Zheng-IV.html#full"
+      },
+      {
+        "label": "模型与画质研究",
+        "path": "outputs/Shanhai-Research-II.html#quality"
+      },
+      {
+        "label": "上期局部对照",
+        "path": "outputs/Shanhai-Camera-Lab.html"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

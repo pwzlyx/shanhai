@@ -6,6 +6,16 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 狰 · 第四轮模型与画质对照
+
+[原画与实时模型](outputs/Shanhai-Zheng-IV.html) · [离线研究手记 02](outputs/Shanhai-Research-II.html) · [手机看同机位实拍](work/lab4/frames/compare.jpg) · [实现和复测](work/lab4/README.md)
+
+左为 V10，右为本轮模型。两版使用相同的山谷、补光和骨架输入。下载后本地打开 HTML，切换六个机位、灰模和原画。设备不支持 WebGL 2 时可看同条件离屏渲染。可玩版仍为 V10。
+
+![实机对照，依次为头颈、全身、前掌](work/lab4/frames/compare.jpg)
+
+第二期优先交付[模型研究与量测](research/02/quality/README.md)。生态组保留物种习性，动作组在没有道具的平地查收步和转向。工作台的开发、研究卡可分别评价。
+
 ## 研究手记 · 第一期
 
 [离线手记与骨架接续试验](outputs/Shanhai-Research-I.html) · [狰的藏食石 · 观察推演](outputs/Shanhai-Observation.html) · [三岗研究与复核方法](research/README.md) · [开源样例和素材](research/library/README.md)

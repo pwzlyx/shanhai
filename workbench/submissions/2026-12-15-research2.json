@@ -1,0 +1,88 @@
+[
+  {
+    "id": "r2-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "researchRole": "research_tech",
+    "version": "第二期",
+    "title": "看狰的脸，先关掉毛发和花纹",
+    "summary": "从原画的上眼睑、鼻翼和唇线看起。对照 V10 与新版灰模，鼻镜最宽处从 374 毫米收至 336 毫米。转到斜侧再开材质，看看哪处轮廓还要改。附变速转向实测。",
+    "ask": "从正面转到侧面，哪一处最不像原画？切到去毛灰模后，差别还在吗？",
+    "cover": "work/lab4/frames/eye-B.jpg",
+    "links": [
+      {
+        "label": "读模型与画质研究",
+        "path": "outputs/Shanhai-Research-II.html#quality"
+      },
+      {
+        "label": "看实时模型 A/B",
+        "path": "outputs/Shanhai-Zheng-IV.html"
+      },
+      {
+        "label": "变速与转向实测",
+        "path": "outputs/Shanhai-Research-II.html#technology"
+      },
+      {
+        "label": "空地收步试验",
+        "path": "outputs/Shanhai-Research-II.html#lab"
+      },
+      {
+        "label": "证据与方法",
+        "path": "outputs/Shanhai-Research-II.html#method"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "r2-game",
+    "role": "lead",
+    "slot": "research_game",
+    "researchRole": "research_game",
+    "version": "第二期",
+    "title": "能猜到哪只掌先落，也能猜到往哪拐吗？",
+    "summary": "在每秒 1.5 米的直行记录里截取 74 个时刻。有 70 个时刻，较高的前掌先进入低位。再把同一段步态接向左右两边，看截断之前能否判断方向。",
+    "ask": "从哪一拍开始，你愿意据此判断狰会拐弯？你看的是脚掌、肩背还是朝向？",
+    "cover": "work/v10/review/tested/lock.png",
+    "links": [
+      {
+        "label": "读预判分析",
+        "path": "outputs/Shanhai-Research-II.html#game"
+      },
+      {
+        "label": "空地收步试验",
+        "path": "outputs/Shanhai-Research-II.html#lab"
+      },
+      {
+        "label": "证据与方法",
+        "path": "outputs/Shanhai-Research-II.html#method"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "r2-motion",
+    "role": "lead",
+    "slot": "research_motion",
+    "researchRole": "research_motion",
+    "version": "第二期",
+    "title": "右掌还没抬起，能看出狰要停吗？",
+    "summary": "从走步图版和动作课回到狰的脚印。先看最后一步怎样缩短、左腕何时接住胸口，再试着遮掉五尾，判断它会停下还是继续走。",
+    "ask": "遮住尾巴以后，哪一刻最先让你觉得狰要停了？再露出五尾，你看出它在留意几个方向？",
+    "cover": "work/lab4/frames/clay/side-B.jpg",
+    "links": [
+      {
+        "label": "读动作分析",
+        "path": "outputs/Shanhai-Research-II.html#motion"
+      },
+      {
+        "label": "空地收步试验",
+        "path": "outputs/Shanhai-Research-II.html#lab"
+      },
+      {
+        "label": "证据与方法",
+        "path": "outputs/Shanhai-Research-II.html#method"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

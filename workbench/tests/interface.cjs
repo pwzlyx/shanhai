@@ -12,11 +12,28 @@ const server=spawn('python3',['-B','-u','-c',[
 ].join('\n')],{cwd:base,stdio:['pipe','pipe','inherit']})
 server.stdout.once('data',line=>test(line.toString().trim()).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.stdin.end('\n')))
 async function testResearch(ctx,run,$,initial){
+ const paper='/media/'+'a'.repeat(20)+'/Shanhai-Research-II.html'
+ const model='/media/'+'b'.repeat(20)+'/Shanhai-Zheng-IV.html'
+ const fixture=[
+   {role:'lead',id:'r2-tech',slot:'research_tech',group:'dev',links:[{url:paper+'#quality'},{url:model}]},
+   {role:'camera',links:[{url:model+'#full'},{url:paper+'#method'},{url:'https://example.invalid/'+model}]}
+ ]
+ run('researchView')({roles:{},items:fixture})
+ assert.equal(fixture[0].links[0].url,paper+'?peer='+'b'.repeat(20)+'#quality')
+ assert.equal(fixture[0].links[1].url,model+'?peer='+'a'.repeat(20))
+ assert.equal(fixture[1].links[0].url,model+'?peer='+'a'.repeat(20)+'#full')
+ assert.equal(fixture[1].links[1].url,paper+'?peer='+'b'.repeat(20)+'#method')
+ assert.equal(fixture[1].links[2].url,'https://example.invalid/'+model)
  const keys=['tech','game','motion']
  const old={...initial,roles:{...initial.roles},items:initial.items.filter(i=>i.group!=='research'),reviews:[]}
- for(const key of keys){
-   delete old.roles['research_'+key]
-   old.items.push({...initial.items[0],role:'lead',slot:'research_'+key,id:'r1-'+key,group:'dev',latest:true})
+ function publish(issue){
+   for(const key of keys){
+     const slot='research_'+key
+     delete old.roles[slot]
+     for(const item of old.items)if(item.slot===slot)item.latest=false
+     old.items.push({...initial.items[0],role:'lead',slot,id:'r'+issue+'-'+key,group:'dev',latest:true,
+       version:'第'+issue+'期',links:[{label:'研究',url:'/study-'+issue+'.html#'+key}]})
+   }
  }
  const copy=o=>JSON.parse(JSON.stringify(o))
  ctx.fetch=async (route,init)=>{
@@ -28,32 +45,49 @@ async function testResearch(ctx,run,$,initial){
    old.reviews.unshift(review)
    return {ok:true,json:async()=>copy({reviews:old.reviews,revision:++old.revision})}
  }
- await run('refresh(true)')
- $('groups').querySelector('[data-group="research"]').click()
- assert.equal($('cards').querySelectorAll('article').length,3)
- assert($('deskCount').textContent.includes('兼容模式'))
- for(const key of keys){
-   const role='research_'+key,id='r1-'+key
-   $('role').value=role;$('role').onchange()
-   assert.equal($('cards').querySelectorAll('article').length,1)
-   const card=$('cards').querySelector('[data-item="'+id+'"]')
-   assert(card.querySelector('.stamp').textContent.includes('研究'))
-   card.querySelector('[data-edit]').click()
-   $('text').value='跟进 '+id;$('text').oninput()
-   await run('saveReview({preventDefault(){}})')
-   assert.equal(run('state.reviews[0].role'),role)
+ for(const issue of [1,2]){
+   publish(issue)
+   await run('refresh(true)')
+   $('groups').querySelector('[data-group="research"]').click()
+   assert.equal($('cards').querySelectorAll('article').length,3)
+   assert($('deskCount').textContent.includes('兼容模式'))
+   for(const key of keys){
+     const role='research_'+key,id='r'+issue+'-'+key
+     $('role').value=role;$('role').onchange()
+     assert.equal($('cards').querySelectorAll('article').length,1)
+     const card=$('cards').querySelector('[data-item="'+id+'"]')
+     assert(card.querySelector('.stamp').textContent.includes('研究'))
+     assert.equal(card.querySelector('a').getAttribute('href'),'/study-'+issue+'.html#'+key)
+     if(issue===2){
+       const previous=$('archive').querySelector('[data-item="r1-'+key+'"]')
+       assert.equal(previous.querySelector('a').getAttribute('href'),'/study-1.html#'+key)
+       assert(previous.textContent.includes('查看评价'))
+       assert(!card.textContent.includes('查看评价'))
+     }
+     card.querySelector('[data-edit]').click()
+     $('text').value='跟进 '+id;$('text').oninput()
+     await run('saveReview({preventDefault(){}})')
+     assert.equal(run('state.reviews[0].role'),role)
+   }
  }
  await run('refresh(true)')
  $('statuses').querySelector('[data-filter="open"]').click()
  for(const key of keys){
    $('reviewRole').value='research_'+key;$('reviewRole').onchange()
-   assert.equal($('queue').querySelectorAll('article').length,1)
+   assert.equal($('queue').querySelectorAll('article').length,2)
    assert($('queue').textContent.includes('跟进 r1-'+key))
+   assert($('queue').textContent.includes('跟进 r2-'+key))
  }
  assert(old.reviews.every(r=>r.role==='lead'))
  const other=run("researchView({items:[{role:'lead',id:'other',slot:'research_game'}],reviews:[{role:'lead',itemId:'project'}]})")
  assert.equal(other.items[0].role,'lead')
  assert.equal(other.reviews[0].role,'lead')
+ assert.equal(run("researchRole('r100-motion')"),'research_motion')
+ for(const id of ['r00-tech','r01-motion','r1-invalid','r2-game-extra'])
+   assert.equal(run('researchRole('+JSON.stringify(id)+')'),null)
+ const mismatch=run("researchView({items:[{role:'lead',id:'r2-tech',slot:'research_game',group:'dev'}],alerts:['未知岗位']})")
+ assert.equal(mismatch.items[0].role,'lead')
+ assert.equal(mismatch.alerts[0],'未知岗位')
 }
 async function testLegacyRefresh(ctx,run,$,st,initial){
  // Both addresses are simulated. No requests go to an existing local workbench.
@@ -149,17 +183,31 @@ async function test(url){
  const current=builds[0],previous=builds[1],hunter=latest.find(i=>i.role==='character'&&i.slot==='hunter')
  const count=()=>d.querySelectorAll('#cards article').length
  assert.equal(count(),latest.length)
- const studies=latest.filter(x=>/^s[0-9]+-/.test(x.id)&&['animation','character','environment','camera'].includes(x.role))
+ const studies=initial.items.filter(x=>/^s[0-9]+-/.test(x.id)&&['animation','character','environment','camera'].includes(x.role))
  assert.equal($('studies').querySelectorAll('a').length,studies.length)
  for (const study of studies){
-   assert([...$('studies').querySelectorAll('a')].some(a=>a.getAttribute('href')===study.links[0].url))
-   assert($('cards').querySelector('[data-item="'+study.id+'"] .stamp').textContent.includes('研究'))
+   const links=$('studies').querySelectorAll(study.latest?'a':'details a')
+   assert([...links].some(a=>a.getAttribute('href')===study.links[0].url))
+   const card=$(study.latest?'cards':'archive').querySelector('[data-item="'+study.id+'"]')
+   assert(card.querySelector('.stamp').textContent.includes('研究'))
+   assert.equal(card.querySelector('a').getAttribute('href'),study.links[0].url)
  }
  assert.equal(d.querySelectorAll('#versions article').length,builds.length)
  assert($('hero').textContent.includes('上一版 '+previous.version))
  assert.equal($('hero').querySelector('a').getAttribute('href'),current.play)
  if(current.compare)assert($('hero').querySelector('a[href="'+current.compare+'"]'))
  const click=q=>{let el=d.querySelector(q);assert(el,'missing '+q);el.click()}
+ click('[data-group="research"]')
+ assert.equal(count(),3)
+ for(const item of initial.items.filter(i=>i.group==='research')){
+   const host=$(item.latest?'cards':'archive')
+   const card=host.querySelector('[data-item="'+item.id+'"]')
+   assert.equal(card.querySelector('a').getAttribute('href'),item.links[0].url)
+   card.querySelector('[data-edit]').click()
+   const links=Array.from($('reviewInfo').querySelectorAll('.links a'),a=>a.getAttribute('href'))
+   assert.deepEqual(links,item.links.map(l=>l.url))
+   run('closeEditor()')
+ }
  click('[data-group="design"]')
  const designs=latest.filter(i=>i.group==='design')
  assert.equal(count(),designs.length)

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 研究手记 02 · 模型画质与四足收步</title>
+<style>
+:root{--ink:#192e2d;--night:#102724;--pine:#1b413a;--text:#f1eee2;--copper:#f3bd79;--line:#d8d8c9;--paper:#f7f5ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.78 system-ui,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;text-wrap:balance;font-weight:650;line-height:1.4}
+h1{font-size:clamp(27px,3.25vw,50px);letter-spacing:.02em}h2{font-size:clamp(22px,2vw,30px)}a{color:#21675b;text-decoration-thickness:1px;text-underline-offset:.23em}a:hover{color:#a74e2c}
+button,select{color:inherit;font:inherit;cursor:pointer;background:transparent;border:1px solid #4f6861;border-radius:5px;padding:5px 13px;font-size:14px}button:hover,select:hover{border-color:var(--copper)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d7883e;outline-offset:3px}
+header{background:var(--night);color:var(--text);border-bottom:1px solid #44615a}header>div,.wrap{width:min(94%,1430px);margin:auto}
+header>div,.brand,nav,.buttons,.top,.controls,.row{display:flex;align-items:center;gap:12px}
+header>div{justify-content:space-between;padding:0 1%}.brand{white-space:nowrap;font-family:"Songti SC",serif;font-size:21px;font-weight:600;letter-spacing:.14em}.stamp{font:12px/1.2 serif;background:#9b4a32;color:white;letter-spacing:.15em;padding:5px 4px 5px 6px;border-radius:2px}
+nav{overflow-x:auto;gap:clamp(14px,2vw,36px)}nav a{font-size:15px;text-decoration:none;display:block;white-space:nowrap;padding:20px 0 16px;color:#bfd0c8;border-bottom:3px solid transparent}nav a[aria-current],nav a:hover{color:var(--copper);border-color:var(--copper)}
+.dark{background:var(--night);color:var(--text);padding:29px 0 32px}.top{justify-content:space-between;align-items:end;flex-wrap:wrap;margin-bottom:22px}.kicker{font:600 12px/1.6 system-ui;color:#975435;letter-spacing:.14em;margin-bottom:8px}.dark .kicker{color:var(--copper)}
+.dark p{color:#acbfb6;font-size:15px;margin-top:6px}.buttons{gap:7px;flex-wrap:wrap}button[aria-pressed=true],.gold{background:var(--copper);color:var(--night);border-color:var(--copper);font-weight:600}
+figure{background:radial-gradient(ellipse at 49% 70%,#24483f,#173531);border:1px solid #3b5851;border-radius:10px;overflow:hidden}
+figcaption,.readout{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:7px;font-size:15px}figcaption{border-bottom:1px solid #36544c}figcaption b{color:var(--copper);font:600 15px ui-monospace,monospace;margin-right:6px}
+figcaption small{color:#b3cfbe}svg{display:block;width:100%;height:auto}.readout{background:#0c211d66;color:#bcd1c8;font-size:14px}.readout strong,#moment{font-variant-numeric:tabular-nums;color:#fae1b9}
+.controls,.row{flex-wrap:wrap;justify-content:space-between}.controls{margin-top:18px}.controls label{font-size:14px;color:#bcd1c8}
+input[type=range]{width:100%;margin:20px 0 2px;accent-color:var(--copper);cursor:ew-resize}.ruler{position:relative;height:23px;font-size:12px;color:#afc6bb}.ruler span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ruler span:first-child{left:0;transform:none}.ruler span:last-child{right:0;transform:none}option{color:#162d27;background:#fff}.buttons select{font-size:14px}
+article{width:min(92%,1040px);margin:auto;padding:38px 0 66px}article h2{margin:40px 0 16px;padding-top:22px;border-top:1px solid var(--line)}article h3{font-size:20px;margin:25px 0 10px}article p,li{margin:12px 0;overflow-wrap:anywhere}article li{margin:7px 0}article ol,article ul{padding-left:1.45em}article strong{color:#133e35}article code{font-size:90%;border-radius:3px;background:#e8eade;padding:2px 4px;overflow-wrap:anywhere;white-space:pre-wrap}article pre{background:#e8eade;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin:20px 0;padding:1px 20px;border-left:3px solid #b97855;background:#eeeade}
+.scroll{overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.68;text-align:left}td,th{border:1px solid var(--line);padding:10px 13px;vertical-align:top;min-width:110px;overflow-wrap:anywhere}th{background:#e6e9de;color:#204940}td:first-child{font-weight:550}tbody tr:nth-child(even),tr:nth-child(2n+3){background:#f1f1e9}
+[hidden]{display:none!important}
+.splash{padding:42px 0;background:linear-gradient(123deg,#102724,#1d433c)}
+.lead{width:min(92%,1040px);margin:auto}
+.lead h1{font-size:clamp(31px,4vw,47px);max-width:21em}
+.lead .kicker{margin-bottom:16px}.lead img{display:block;width:100%;height:auto;border-radius:10px;margin-top:24px;border:1px solid #52675f}
+.jump{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.jump a{text-decoration:none;color:var(--copper);font-weight:600}
+.jump .gold{background:var(--copper);color:var(--night);padding:10px 18px;border-radius:5px}
+.jump .gold:hover{background:#ffe5ad}.jump a:hover{text-decoration:underline}
+#hint{color:#efe0bd;margin-top:16px}
+.illustration{margin-top:20px}.illustration img{width:100%;height:auto;display:block}
+.illustration:has(#plate){cursor:zoom-in}
+.zoom{padding:0;font:inherit;border:0;color:#21675b;text-decoration:underline;text-underline-offset:.23em}
+dialog{margin:auto;background:var(--night);color:var(--text);border:1px solid #52675f;padding:14px;width:98vw;max-width:1700px;max-height:97vh;border-radius:8px}
+dialog::backdrop{background:#031010df}
+dialog img{display:block;width:100%;height:auto;max-width:none;min-width:1350px}
+dialog .scroll{height:min(76vh,1200px);margin:10px 0 0}
+dialog .row{flex-wrap:nowrap}dialog small{line-height:1.55}dialog button{flex-shrink:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figcaption small{white-space:nowrap}
+.readout{flex-wrap:wrap;gap:4px 16px;line-height:1.75}
+.readout span{white-space:nowrap}.readout span strong{display:block;font-size:17px}
+.readout .feet{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:6px}
+.feet div{text-align:center;font-size:12px;border:1px solid #3a5d57;border-radius:3px;line-height:1.6;padding:4px;white-space:nowrap;background:#15332f;color:#abcfc2}
+.feet .up{border-color:#b67e43;color:#ffdaa1;background:#513729}
+.feet b{display:block;font-variant-numeric:tabular-nums}.controls button#play{min-width:76px}
+.controls input[type=checkbox]{accent-color:var(--copper);width:16px;height:16px;vertical-align:middle}
+.controls select{accent-color:var(--copper)}.dark .caption{font-size:14px;max-width:80em;margin-top:12px}
+#moment{display:inline-block;min-width:6em;text-align:right}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:23px 4%;font-size:14px}
+@media(max-width:990px){header>div{display:block;padding-top:10px}nav a{padding:10px 0}.top{align-items:start}.controls{gap:10px}.wrap{width:94%}.dark{padding-top:19px}figcaption,.readout{padding:7px 9px;font-size:12px}.readout span strong{font-size:15px}figcaption{flex-wrap:wrap;gap:3px}.trio{gap:6px}.feet div{padding:3px 0}}
+@media(max-width:740px){.splash{padding:28px 0}.trio{grid-template-columns:1fr}.trio figure{position:relative;display:grid;grid-template-columns:1fr 36%}.trio figcaption{grid-column:1/-1}.readout{display:block}.readout .feet{grid-template-columns:repeat(2,1fr);gap:2px}.feet div{font-size:11px;line-height:1.2}.feet b{display:inline;font-weight:500}.readout span{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:11px}.readout span strong{font-size:12px}figure svg{align-self:center}.dark p{font-size:13px}.buttons{gap:6px}button,select{font-size:13px;padding:5px 8px}article{padding:24px 0}nav{gap:19px}.row{gap:3px}.top{margin-bottom:12px}.controls{margin-top:10px}.ruler{font-size:10px}#moment{min-width:auto}.dark .caption{font-size:12px}.jump{gap:12px 16px;margin-top:18px}.jump a{font-size:14px}.ruler span:nth-child(2){transform:translateX(-25%)}}
+@media(max-width:430px){.trio figure{grid-template-columns:1fr 127px}.readout{padding:6px}.readout span{font-size:10px}.readout span strong{font-size:11px}.jump .gold{width:100%;text-align:center}.controls .buttons{gap:7px}.ruler{font-size:11px}.ruler span:nth-child(3){transform:translateX(-80%)}}
+header{position:sticky;top:0;z-index:4}main>section{scroll-margin-top:94px}
+</style></head>
+<body>
+<header><div><div class="brand"><span class="stamp">山海<br>行记</span>研究手记 · 02</div><nav aria-label="研究栏目">@@NAV@@</nav></div></header>
+<main>
+<section id="quality">
+<div class="dark splash"><div class="lead">
+<div class="kicker">第二期　 /　模型画质研究</div>
+<h1>@@TITLE@@</h1>
+<div class="jump">
+<a class="gold" id="model" data-neighbor href="@@MODEL@@">打开狰的模型对照 ↗</a>
+<a href="#lab">对比三种收步方式 →</a>
+<a href="#method">阅读研究方法 →</a>
+</div>
+<p id="hint" hidden>当前链接没有附带模型地址。回到工作台首页，打开狰的模型对照卡片。</p>
+@@COVER@@
+</div></div>
+<article>@@QUALITY@@</article></section>
+@@PAGES@@
+<section id="lab" hidden>
+<div class="dark"><div class="wrap">
+<div class="top"><div><div class="kicker">第二期　 /　卷三 · 平地收步试验</div>
+<h1>狰已经停了，最后一掌呢？</h1><p>三组沿同一路线减速。先看停下时有没有悬空的掌，再倒回去看已落地的掌有没有滑走。</p></div>
+<div class="buttons"><button data-camera="0" aria-pressed="true">侧面</button><button data-camera="1" aria-pressed="false">斜前</button><button data-camera="3" aria-pressed="false">俯视</button><button id="bones" aria-pressed="false">只看骨架</button></div></div>
+<div class="trio">
+<figure><figcaption><span><b>A</b> 按时间迈步</span><small id="labelA"></small></figcaption>
+<svg id="svgA" viewBox="0 -10 960 442" role="img" aria-label="按时间迈步的狰"></svg>
+<div class="readout"><span>最大滑移 <strong id="slipA"></strong></span><span>终姿悬高 <strong id="airA"></strong></span><div class="feet" id="feetA"></div></div></figure>
+<figure><figcaption><span><b>B</b> 按路程迈步</span><small id="labelB"></small></figcaption>
+<svg id="svgB" viewBox="0 -10 960 442" role="img" aria-label="按路程迈步的狰"></svg>
+<div class="readout"><span>最大滑移 <strong id="slipB"></strong></span><span>终姿悬高 <strong id="airB"></strong></span><div class="feet" id="feetB"></div></div></figure>
+<figure><figcaption><span><b>C</b> 收完最后一掌</span><small id="labelC"></small></figcaption>
+<svg id="svgC" viewBox="0 -10 960 442" role="img" aria-label="收完最后一掌的狰"></svg>
+<div class="readout"><span>最大滑移 <strong id="slipC"></strong></span><span>终姿悬高 <strong id="airC"></strong></span><div class="feet" id="feetC"></div></div></figure>
+</div>
+<input type="range" min="-420" max="1020" value="1020" id="seek" aria-label="拖动查看动作，单位毫秒">
+<div class="ruler"><span>匀速走</span><span id="cue">开始减速</span><span id="halt">躯干停步</span><span>终姿</span></div>
+<div class="controls"><div class="buttons">
+<button class="gold" id="play">播放</button><button id="before">减速前</button><button id="after">停下时</button><button id="end">终姿</button><span id="moment"></span></div>
+<div class="buttons">
+<label for="span">减速</label><select id="span"><option value="600">0.60 秒</option><option value="720" selected>0.72 秒</option><option value="960">0.96 秒</option></select>
+<label for="phase">起相</label><select id="phase"><option value="60" selected>60%</option><option value="10">10%</option><option value="35">35%</option><option value="50">50%</option><option value="85">85%</option></select>
+<label for="speed">速度</label><select id="speed"><option value="1">原速</option><option value=".5" selected>半速</option><option value=".25">四分之一速</option></select>
+<label><input id="repeat" type="checkbox" checked> 循环</label></div></div>
+<p id="status" class="caption"></p>
+<p class="caption">下排显示每只掌当前的离地高度。上方两个数字统计整段减速至终姿，取样 120 次/秒。全程只看卷三示意骨点，接地不能证明真实承重。</p>
+</div></div>
+<article><div class="kicker">复核记录　 /　收步试验</div><h2>@@REPORT_TITLE@@</h2>@@REPORT@@</article></section>
+</main>
+<footer><span>山海行　/　研究组　·　2026.12.15　　正文、图版与收步试验可离线使用，外部来源与仓库需联网。</span><a href="#quality">回到模型画质 ↑</a></footer>
+<dialog id="zoom" aria-label="第 716 号图版原图"><div class="row">
+<small>Eadweard Muybridge, <em>Animal Locomotion</em>, Plate 716, 1887. National Gallery of Art, Washington, William A. Clark Fund, 2019.150.9 · 公有领域</small>
+<button id="close">关闭</button></div>
+<div class="scroll" tabindex="0"><img id="large" alt="穆布里奇第 716 号图版放大细节"></div></dialog>
+<script>@@SCRIPTS@@</script></body></html>

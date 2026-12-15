@@ -278,6 +278,9 @@ textarea{font:inherit;font-size:14px;line-height:1.75;resize:vertical;width:100%
 .studyLink{color:var(--green);font-weight:600;display:inline-flex;gap:5px;align-items:center}
 .studyLink .ic{width:14px;height:14px}
 .studyLink:hover{color:var(--accent)}
+.priorStudies summary{cursor:pointer;color:var(--green);font-size:13px}
+.priorStudies[open]{flex-basis:100%;grid-column:1/-1}
+.priorStudies .studyLink{margin:10px 22px 0 0;font-size:13px}
 @media(max-width:700px){.studies{display:grid;grid-template-columns:1fr 1fr;gap:12px}.studies span{margin:0}.studyLink{font-size:13px}}
 @media(max-width:520px){
  #groups{width:100%;gap:2px}

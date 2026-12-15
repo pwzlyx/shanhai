@@ -7,8 +7,15 @@ import json
 import re
 
 ROLE_FILE = Path(__file__).with_name('roles.json')
-# Only these first-edition items were submitted through the original 12-role desk.
-RESEARCH_I = {'r1-tech':'research_tech', 'r1-game':'research_game', 'r1-motion':'research_motion'}
+# The 12-role desk stores these three slots under lead. Keep the role set
+# closed, but let the immutable research issue number grow independently.
+RESEARCH_ROLES = frozenset(('research_tech', 'research_game', 'research_motion'))
+
+def research_role(item_id):
+    match = re.fullmatch(r'r[1-9][0-9]*-([a-z]+)', item_id)
+    role = 'research_' + match[1] if match else None
+    return role if role in RESEARCH_ROLES else None
+
 SPECIES = {'zheng': '狰', 'gudiao': '蛊雕', 'kui': '夔', 'xuangui': '旋龟', 'changyou': '长右'}
 WEAPONS = {'greatsword': '巨剑', 'tangdao': '唐刀', 'bow': '弓'}
 # First-edition collective plates keep their original item and review keys.
@@ -76,6 +83,7 @@ class Catalog:
     def __init__(self, root):
         self.root=Path(root).resolve()
         self.registry=load_roles()
+        self.compat_research={}
         self.roles={key:r['name'] for key,r in self.registry.items()}
         self.files={}
         self.items={}
@@ -102,6 +110,8 @@ class Catalog:
                     item=self.make_item(obj,path)
                     if item['id'] in self.items:raise ValueError('提交编号重复')
                     self.items[item['id']]=item
+                    if 'researchRole' in obj:
+                        self.compat_research[item['id']]=item['role']
                     ordered.append(item)
                 except (ValueError,OSError,TypeError) as e:
                     self.alerts.append(f'{path.name} 第 {i+1} 条 · {e}')
@@ -161,13 +171,15 @@ class Catalog:
             not re.fullmatch('[a-zA-Z0-9_-]{1,72}',item['id']) or item['id']=='project'):
             raise ValueError('无效编号')
         item['slot']=slot
-        if 'researchRole' in x or (item['id'] in RESEARCH_I and item['role']=='lead'):
-            expected=RESEARCH_I.get(item['id'])
-            if not expected or item['role']!='lead' or slot!=expected or x.get('researchRole')!=expected:
-                raise ValueError('首期研究岗位与编号或专题不符')
+        expected=research_role(item['id'])
+        if 'researchRole' in x or (item['role']=='lead' and slot in RESEARCH_ROLES):
+            if not expected or item['role']!='lead' or x.get('researchRole')!=expected:
+                raise ValueError('研究岗位与编号不符')
             if expected not in self.roles:raise ValueError('未知岗位')
             item['role']=expected
         group=self.registry[item['role']]['group']
+        if expected and (item['role']!=expected or slot!=expected or group!='research'):
+            raise ValueError('研究岗位与编号或专题不符')
         item['group']='design' if group in ('creature','weapon') else group
         if group=='creature' and slot in SPECIES:
             item['species']=SPECIES[slot]

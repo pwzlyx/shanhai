@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 if __package__:
-    from .catalog import RESEARCH_I, load_roles
+    from .catalog import load_roles, research_role
 else:
-    from catalog import RESEARCH_I, load_roles
+    from catalog import load_roles, research_role
 
 if os.name == "nt":
     import msvcrt
@@ -102,9 +102,9 @@ def _inline(value):
 
 
 def _display(state):
-    """Project the first-edition desk's role in memory. Never rewrite its saved reviews."""
+    """Project legacy roles in memory. Never rewrite previously saved reviews."""
     return dict(state, reviews=[
-        dict(r, role=RESEARCH_I[r["itemId"]]) if r["role"] == "lead" and r["itemId"] in RESEARCH_I else r
+        dict(r, role=role) if r["role"] == "lead" and (role := research_role(r["itemId"])) else r
         for r in state["reviews"]])
 
 

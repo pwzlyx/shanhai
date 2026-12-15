@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>狰 · 原画与实机对照 | 山海行</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101716;color:#eee8d7;font:14px/1.6 system-ui,'PingFang SC',sans-serif}
+body{margin:0 auto;max-width:2100px;padding:0 clamp(15px,3.3vw,70px) 24px}
+header,nav,.bar,.row,.rail,.tools,footer,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #34403a;justify-content:space-between;padding:20px 0 16px}
+mark{background:#ac492e;color:white;padding:5px 7px;font:20px 'Songti SC',serif}h1,big{font:600 23px/1.4 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.08em;margin:0}
+small,.sup{font:12px/1.45 ui-monospace,monospace;color:#acb9af;letter-spacing:.09em}
+a{color:#dfbd8a;text-underline-offset:4px;text-decoration-thickness:1px}
+button{border:1px solid #425047;background:#17211e;cursor:pointer;border-radius:3px;color:#e1e4d9;padding:8px 14px;font:inherit;line-height:1.45;white-space:nowrap}
+:focus-visible{outline:2px solid #fff6de;outline-offset:3px}button:hover{color:white;border-color:#bbaf97}
+button[aria-pressed=true]{color:#1b241f;background:#e8d8b7;border-color:#e8d8b7}button:disabled{opacity:.44;cursor:default}
+nav{gap:2px}nav button{border-color:transparent;background:none}nav button[aria-pressed=true]{background:none;color:#f9cc8d;border-color:transparent;border-bottom:2px solid #c96f41;border-radius:0}
+.bar{margin:17px 0;justify-content:space-between}.switch{gap:3px}.switch button{min-width:86px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,29%);gap:14px}
+main.alone{grid-template-columns:minmax(0,1fr)}[hidden]{display:none!important}
+#frame{aspect-ratio:16/9;width:100%;position:relative;background:#202b28;overflow:hidden;touch-action:none;cursor:grab}
+#frame:active{cursor:grabbing}canvas,#frame img,.stack{position:absolute;inset:0;width:100%;height:100%;display:block}
+#frame img{object-fit:contain}.handle{position:absolute;inset-block:0;left:50%;width:2px;pointer-events:none;background:#fde9c5;box-shadow:0 0 4px #0008}
+.handle:after{content:"‹  ›";white-space:pre;position:absolute;background:#fff2d6;color:#352714;left:1px;top:50%;border-radius:30px;padding:5px 8px;transform:translate(-50%,-50%);font:600 18px system-ui}
+.badge{position:absolute;left:14px;top:14px;background:#0a1413c9;font:12px/1.3 system-ui;padding:6px 9px;pointer-events:none;letter-spacing:.06em;border-radius:2px}
+#right{left:auto;right:14px;color:#f1d9ac}
+.rail,footer{color:#bec7bf;font-size:13px;justify-content:space-between}.rail{padding:10px 0;min-height:40px}
+#status{color:#e4c99b}.tools{padding:12px 0;border-top:1px solid #34403a}.tools button{padding:6px 10px}
+input[type=range]{width:112px;vertical-align:middle;accent-color:#edc78b}
+aside{background:#1b2623;align-self:stretch;border:1px solid #32433c;display:flex;flex-direction:column}
+#art{width:100%;border:0;padding:0;overflow:hidden;border-radius:0;aspect-ratio:1.36;position:relative;background:#ede4d2}
+#art img{display:block;width:100%;height:100%;object-fit:cover}
+#art.face img{width:169%;max-width:none;object-position:0 25%;height:148%;transform:translateY(-6%)}
+#art.paw img{width:228%;height:190%;transform:translate(-49%,-23%)}
+#art span{position:absolute;top:12px;left:12px;background:#3b2b1ddd;color:white;padding:4px 9px;font-size:12px;letter-spacing:.1em}
+.notes{padding:clamp(14px,1.55vw,28px);flex:1;display:flex;flex-direction:column;gap:9px}
+h2{font:600 21px/1.5 'Songti SC',serif;margin:0}.notes p{margin:0;color:#c8d2c7;font-size:14px;line-height:1.82}.notes .sup{color:#dfa76f}
+.notes .row{padding-top:8px;margin-top:auto}.notes button{font-size:13px;padding:6px 9px}
+footer{border-top:1px solid #34403a;margin-top:16px;padding-top:14px}
+dialog{width:min(94vw,1500px);max-height:95vh;padding:0;background:#17211e;border:1px solid #baa787}
+dialog::backdrop{background:#060c0cef}dialog img{width:100%;display:block;max-height:82vh;object-fit:contain}dialog .row{padding:10px 15px;justify-content:space-between}
+@media(max-width:1020px){header{padding-top:12px}h1{font-size:20px}.bar{margin:10px 0}main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:40% minmax(0,1fr)}#art{align-self:center}.notes{gap:5px}button{padding:7px 10px}}
+@media(max-width:650px){body{padding-inline:10px}header{gap:7px}header small{display:none}.bar{gap:7px}button,nav button{font-size:13px;padding:7px}.switch button{min-width:60px}.rail{gap:6px;font-size:12px}.tools{gap:7px}aside{display:block}#art{aspect-ratio:1.7}.badge{left:7px;top:7px;font-size:11px}#right{right:7px}.notes{padding:16px}#frame{cursor:default}}
+</style></head>
+<body>
+<header><div class="row"><mark>狰</mark><h1>原画与实机对照</h1><small>山海行　/　造型研究 04</small></div><a id="article" href="Shanhai-Research-II.html#quality">读模型与画质研究 ↗</a></header>
+<div class="bar">
+<nav aria-label="观察位置"><button data-view="face">头颈</button><button data-view="front">正脸</button><button data-view="eye">眼鼻</button><button data-view="full">全身</button><button data-view="side">侧身与五尾</button><button data-view="paw">前掌</button></nav>
+<div class="switch" aria-label="模型版本"><button data-mode="A">A　原版</button><button data-mode="split">左右对照</button><button data-mode="B" aria-pressed="true">B　新版</button></div></div>
+<main>
+<section>
+<div id="frame" aria-label="狰的同机位对照"><div class="stack" id="base"><canvas id="live"></canvas><img alt="模型离屏渲染" id="still"></div><div class="stack" id="old" hidden><canvas id="saved"></canvas><img alt="原版离屏渲染" id="stillA"></div><div class="badge" id="left"></div><div class="badge" id="right" hidden>B　新版</div><div id="divider" class="handle" hidden></div></div>
+<div class="rail"><span id="status" aria-live="polite">正在载入模型</span><span id="prompt">拖动旋转 · 滚轮缩放 · 双击复位</span></div>
+<div class="tools"><button id="clay" aria-pressed="false">灰模去毛</button><button id="ref" aria-pressed="true">对照原画</button>
+<button id="play" data-live disabled>呼吸与摆尾</button><button id="reset">复位</button>
+<label>转动补光 <input id="lighting" data-live disabled type="range" min="-180" max="180" value="0"></label>
+<label id="splitRange" hidden>分界 <input id="cut" type="range" min="0" max="100" value="50"></label></div>
+</section>
+<aside><button id="art" title="放大原画"><img alt="狰的设计原画"><span>卷二原画　＋</span></button><div class="notes"><span class="sup" id="panel"></span><h2 id="point"></h2><p id="read"></p><p id="limit"></p><div class="row"><button data-art="detail">部位原画</button><button data-art="form">三视原画</button></div></div></aside>
+</main>
+<footer><span>独立模型样件　·　两版共用 V10 骨架、同一机位与本次灯光</span><span>A / B 切换　 D 对照　 G 灰模　 0 复位</span></footer>
+<dialog><div class="row"><b>卷二 · 狰</b><button id="close">关闭　×</button></div><img alt="狰的完整原画"></dialog>
+<script>const gallery=/*GALLERY*/;</script><script>/*ENGINE*/</script></body></html>

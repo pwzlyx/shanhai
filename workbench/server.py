@@ -6,10 +6,10 @@ from datetime import datetime
 from html import escape
 import argparse, hashlib, http.client, json, mimetypes, os, re, secrets, subprocess, sys, threading, time, traceback
 if __package__:
-    from .catalog import Catalog, RoleConfigError, RESEARCH_I, read_json, valid_asset
+    from .catalog import Catalog, RoleConfigError, RESEARCH_ROLES, read_json, valid_asset
     from .feedback import FeedbackStore, Conflict, StorageError
 else:
-    from catalog import Catalog, RoleConfigError, RESEARCH_I, read_json, valid_asset
+    from catalog import Catalog, RoleConfigError, RESEARCH_ROLES, read_json, valid_asset
     from feedback import FeedbackStore, Conflict, StorageError
 
 HERE=Path(__file__).resolve().parent
@@ -239,22 +239,29 @@ def compare_live(port,catalog,state):
     extra=state['roles'].keys()-catalog.roles.keys()
     live={item['id']:item for item in state['items']}
     ids=live.keys()
-    bridge=(port==57320 and missing==set(RESEARCH_I.values()) and
-            all(k in live and k in catalog.items and catalog.items[k]['role']==role and
-                (live[k]['role'],live[k]['slot'],live[k]['group'])==('lead',role,'dev')
-                for k,role in RESEARCH_I.items()))
-    mismatch=[k for k in ids & catalog.items.keys()
-              if not (bridge and k in RESEARCH_I) and any(
-                  live[k][field]!=catalog.items[k][field] for field in ('role','slot','group'))]
+    # Only adjust the two transport fields of explicitly validated bridge
+    # submissions. Old issues still have to match their own links and status.
+    aliases=catalog.compat_research
+    bridge=(port==57320 and missing==RESEARCH_ROLES and set(aliases.values())==RESEARCH_ROLES)
+    mismatch=[]
+    for key in ids & catalog.items.keys():
+        expected=catalog.items[key]
+        fields=('role','slot','group','latest')
+        if expected['group']=='research':
+            fields+=('version','links','cover')
+        if bridge and key in aliases:
+            expected=dict(expected,role='lead',group='dev')
+        if any(live[key].get(field)!=expected[field] for field in fields):
+            mismatch.append(key)
     if ((missing and not bridge) or extra or ids!=catalog.items.keys() or state['alerts']
             or mismatch or len(live)!=len(state['items'])):
         reason='缺少岗位 '+', '.join(sorted(missing))+'，' if missing else ''
         if extra:reason+='多出岗位 '+', '.join(sorted(extra))+'，'
-        if mismatch:reason+='岗位或专题不符 '+', '.join(sorted(mismatch))+'，'
+        if mismatch:reason+='交付信息不符 '+', '.join(sorted(mismatch))+'，'
         if len(live)!=len(state['items']):reason+='交付编号重复，'
         raise RuntimeError(f"端口 {port} · {reason}缺少 {len(catalog.items.keys()-ids)} 份交付，"
                            f"多出 {len(ids-catalog.items.keys())} 份交付，{len(state['alerts'])} 条告警。")
-    mode='（兼容模式，首期 3 个研究岗由网页分列）' if bridge else ''
+    mode=f'（兼容模式，网页分列 3 个研究岗的 {len(aliases)} 份稿件）' if bridge else ''
     return f"端口 {port} · {len(state['roles'])} 个岗位{mode}，{len(ids)} 份交付，0 条告警"
 
 def launch(port,open_tab):

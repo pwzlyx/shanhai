@@ -1,0 +1,150 @@
+{
+  "reference": [
+    {
+      "hz": 60,
+      "variant": "clock",
+      "slipMm": 540,
+      "airMm": 107.211,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 60,
+      "variant": "distance",
+      "slipMm": 0,
+      "airMm": 205.747,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 60,
+      "variant": "land",
+      "slipMm": 0,
+      "airMm": 0,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 120,
+      "variant": "clock",
+      "slipMm": 540,
+      "airMm": 107.211,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 120,
+      "variant": "distance",
+      "slipMm": 0,
+      "airMm": 205.747,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 120,
+      "variant": "land",
+      "slipMm": 0,
+      "airMm": 0,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 240,
+      "variant": "clock",
+      "slipMm": 540,
+      "airMm": 107.211,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 240,
+      "variant": "distance",
+      "slipMm": 0,
+      "airMm": 205.747,
+      "boneErrorMm": 0
+    },
+    {
+      "hz": 240,
+      "variant": "land",
+      "slipMm": 0,
+      "airMm": 0,
+      "boneErrorMm": 0
+    }
+  ],
+  "sweep": [
+    {
+      "T": 0.6,
+      "variant": "clock",
+      "slipOver1mm": 100,
+      "airOver1mm": 84,
+      "peakSlipMm": 450,
+      "peakAirMm": 250,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.6,
+      "variant": "distance",
+      "slipOver1mm": 0,
+      "airOver1mm": 84,
+      "peakSlipMm": 0,
+      "peakAirMm": 250,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.6,
+      "variant": "land",
+      "slipOver1mm": 0,
+      "airOver1mm": 0,
+      "peakSlipMm": 0,
+      "peakAirMm": 0,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.72,
+      "variant": "clock",
+      "slipOver1mm": 100,
+      "airOver1mm": 84,
+      "peakSlipMm": 540,
+      "peakAirMm": 250,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.72,
+      "variant": "distance",
+      "slipOver1mm": 0,
+      "airOver1mm": 84,
+      "peakSlipMm": 0,
+      "peakAirMm": 250,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.72,
+      "variant": "land",
+      "slipOver1mm": 0,
+      "airOver1mm": 0,
+      "peakSlipMm": 0,
+      "peakAirMm": 0,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.96,
+      "variant": "clock",
+      "slipOver1mm": 100,
+      "airOver1mm": 84,
+      "peakSlipMm": 719.975,
+      "peakAirMm": 250,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.96,
+      "variant": "distance",
+      "slipOver1mm": 0,
+      "airOver1mm": 84,
+      "peakSlipMm": 0,
+      "peakAirMm": 250,
+      "boneErrorMm": 0
+    },
+    {
+      "T": 0.96,
+      "variant": "land",
+      "slipOver1mm": 0,
+      "airOver1mm": 0,
+      "peakSlipMm": 0,
+      "peakAirMm": 0,
+      "boneErrorMm": 0
+    }
+  ]
+}

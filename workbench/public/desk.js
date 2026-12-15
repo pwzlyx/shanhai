@@ -68,25 +68,47 @@ function legacyTarget(next,loc){
  const hash=['#next','#builds','#home'].includes(loc.hash)?loc.hash:''
  return 'http://127.0.0.1:57320/'+hash
 }
-// Keep edits bound to the original itemId. Only the first research release
-// used lead as a transport role on the 12-role server.
-const researchI=new Map([
- ['r1-tech',['research_tech','技术研究']],['r1-game',['research_game','游戏设计研究']],
- ['r1-motion',['research_motion','专业动作设计研究']]
+// Keep the original itemId across research issues, including archived cards.
+const researchNames=new Map([
+ ['research_tech','技术研究'],['research_game','游戏设计研究'],['research_motion','专业动作设计研究']
 ])
+function researchRole(id){
+ const match=/^r[1-9][0-9]*-([a-z]+)$/.exec(id)
+ const role=match&&'research_'+match[1]
+ return researchNames.has(role)?role:null
+}
+// Each media file has its own directory. A technical paper can name a
+// companion Zheng viewer. Hand each page only its peer's local media tag.
+function pairStudies(items){
+ const page=/^\/media\/([0-9a-f]{20})\/Shanhai-(Research|Zheng)-[IVXLCDM]+\.html(?:#[a-zA-Z0-9_-]+)?$/
+ const peers=new Map()
+ for(const item of items){
+  if(item.role!=='research_tech')continue
+  const urls=(item.links||[]).map(link=>page.exec(link.url))
+  const paper=urls.find(u=>u?.[2]==='Research'),model=urls.find(u=>u?.[2]==='Zheng')
+  if(!paper||!model)continue
+  peers.set(paper[1],model[1])
+  peers.set(model[1],paper[1])
+ }
+ for(const item of items)for(const link of item.links||[]){
+  const other=peers.get(page.exec(link.url)?.[1])
+  if(other)link.url=link.url.replace('.html','.html?peer='+other)
+ }
+}
 function researchView(data){
  for(const item of data.items||[]){
-  const entry=researchI.get(item.id)
-  if(entry&&item.role==='lead'&&item.slot===entry[0]){
-   item.role=entry[0];item.group='research'
-   data.roles[item.role]=entry[1]
+  const role=researchRole(item.id)
+  if(role&&item.role==='lead'&&item.group==='dev'&&item.slot===role){
+   item.role=role;item.group='research'
+   data.roles[role]=researchNames.get(role)
    data.compatResearch=true
   }
  }
  for(const review of data.reviews||[]){
-  const entry=researchI.get(review.itemId)
-  if(entry&&review.role==='lead')review.role=entry[0]
+  const role=researchRole(review.itemId)
+  if(role&&review.role==='lead')review.role=role
  }
+ if(data.items)pairStudies(data.items)
  return data
 }
 function hasDrafts(){
@@ -166,14 +188,17 @@ function hero(){
 const isStudy=item=>item.group==='dev' && /^s[0-9]+-/.test(item.id)
 function studies(){
  const host=$('studies')
- const slots=['animation','character','environment','camera']
- const latest=state.items.filter(i=>i.latest&&isStudy(i))
+ const slots=['character','camera','animation','environment']
+ const studies=state.items.filter(i=>isStudy(i)&&slots.includes(i.role))
+ const latest=studies.filter(i=>i.latest)
  const links=slots.flatMap(r=>latest.filter(i=>i.role===r)).map(i=>{
   const first=i.links[0]
   return external(first.url,esc(first.label)+icon('out'),'studyLink')
  })
- host.hidden=!links.length
- host.innerHTML=links.length?'<strong>开发组研究样件</strong><span>独立于试玩</span>'+links.join(''):''
+ const prior=studies.filter(i=>!i.latest).map(i=>external(i.links[0].url,esc(i.title)+icon('out'),'studyLink'))
+ host.hidden=!links.length&&!prior.length
+ host.innerHTML='<strong>开发组研究样件</strong><span>独立于试玩</span>'+links.join('')+
+  (prior.length?'<details class="priorStudies"><summary>往期样件 · '+prior.length+'</summary>'+prior.join('')+'</details>':'')
 }
 const mine=id=>state.reviews.filter(x=>x.itemId===id)
 const itemById=id=>id==='project'?state.project:state.items.find(i=>i.id===id)

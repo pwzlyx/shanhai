@@ -128,8 +128,6 @@ class ServerTests(unittest.TestCase):
             self.assertTrue({8, 9}.issubset(versions))
             self.assertTrue({i["role"] for i in state["items"]}.issubset(state["roles"]))
             expected = set(state["roles"])
-            if not any(i["id"] in catalog.RESEARCH_I for i in state["items"]):
-                expected -= set(catalog.RESEARCH_I.values())
             if not any(i["id"].startswith("d2-") for i in state["items"]):
                 expected -= {"creature_art", "creature_motion"}
             self.assertTrue(expected.issubset({i["role"] for i in state["items"]}))
@@ -289,11 +287,35 @@ class ServerTests(unittest.TestCase):
                           if i["latest"] and i["role"] in CREATURE_ROLES and i["slot"] == animal]
                 self.assertCountEqual(latest, [f"d2-{animal}-origin", f"d2-{animal}-art", f"d3-{animal}-moves"])
 
-    def test_first_research_release_and_native_successor(self):
+    def test_research_links_include_archived_editions(self):
+        anchors = {"research_tech":{"technology", "quality"}, "research_game":{"game"}, "research_motion":{"motion"}}
+        pages = {}
+        with running(ROOT, self.data) as desk:
+            items = [i for i in self.state(desk)["items"] if i["role"] in anchors]
+            self.assertCountEqual([i["role"] for i in items if i["latest"]], anchors.keys())
+            for item in items:
+                self.assertEqual((item["group"], item["slot"]), ("research", item["role"]))
+                self.assertIn(urlsplit(item["links"][0]["url"]).fragment, anchors[item["role"]])
+                for link in item["links"]:
+                    parsed = urlsplit(link["url"])
+                    if not parsed.fragment:
+                        self.request(desk, parsed.path, "HEAD")
+                        continue
+                    if parsed.path not in pages:
+                        html = self.request(desk, parsed.path)[0].decode()
+                        pages[parsed.path] = set(re.findall(r''' id=["']([^"']+)["']''', html))
+                    self.assertIn(parsed.fragment, pages[parsed.path], (item["id"], parsed.path))
+
+    def test_research_editions_legacy_and_native(self):
         base = json.loads((self.submissions / "2026-12-15-v9.json").read_bytes())[0]
-        first = [dict(base, id=key, slot=role, researchRole=role, role="lead", version="第一期")
-                 for key, role in catalog.RESEARCH_I.items()]
-        (self.submissions / "2026-12-15-first.json").write_text(json.dumps(first))
+        def publish(number, version):
+            rows = [dict(base, id=f"r{number}-{key}", slot="research_"+key, researchRole="research_"+key,
+                         role="lead", version=version,
+                         links=[dict(label=version, path=f"outputs/Shanhai-IX.html#issue{number}-{key}")])
+                    for key in ("tech", "game", "motion")]
+            (self.submissions / f"2026-12-15-research{number}.json").write_text(json.dumps(rows))
+            return rows
+        first = publish(1, "第一期")
         with running(self.root, self.data) as desk:
             # A review written by the original server keeps its history and item id.
             desk.reviews.save(self.review(itemId="r1-tech", version="第一期"), first[0])
@@ -303,36 +325,56 @@ class ServerTests(unittest.TestCase):
             self.assertEqual(state["reviews"][0]["role"], "research_tech")
             self.assertEqual((self.data / "reviews.json").read_bytes(), raw)
             self.assertFalse(state["alerts"])
-            research = [i for i in state["items"] if i["group"] == "research"]
-            self.assertEqual({i["id"]: i["role"] for i in research}, catalog.RESEARCH_I)
             for rev, item in enumerate(first[1:], 1):
                 self.post(desk, "/api/save", self.review(itemId=item["id"], version="第一期", revision=rev))
+            saved = self.state(desk)["reviews"]
+            second = publish(2, "第二期")
+            state = self.state(desk)
+            self.assertEqual(state["reviews"], saved)
+            self.assertFalse(state["alerts"])
+            research = [i for i in state["items"] if i["group"] == "research"]
+            self.assertEqual({i["id"]: i["role"] for i in research},
+                             {i["id"]: i["slot"] for i in first + second})
+            self.assertEqual({i["id"] for i in research if i["latest"]}, {i["id"] for i in second})
+            for card in research:
+                self.assertTrue(card["links"][0]["url"].endswith("#issue" + card["id"][1:]))
+            desk.reviews.save(self.review(itemId="r2-tech", version="第二期", revision=3), second[0])
             brief = self.request(desk, "/api/next")[0].decode()
-            for role in catalog.RESEARCH_I.values():
+            for role in catalog.RESEARCH_ROLES:
                 self.assertIn(f'## P1 · {state["roles"][role]} · {role}', brief)
+            self.assertIn("r1-tech", brief)
+            self.assertIn("r2-tech", brief)
 
             legacy = dict(state, roles={k:v for k,v in state["roles"].items()
-                                        if k not in catalog.RESEARCH_I.values()})
+                                        if k not in catalog.RESEARCH_ROLES})
+            disk = catalog.Catalog(self.root)
+            self.assertNotIn("兼容模式", compare_live(57320, disk, state))
             for item in research:
                 item.update(role="lead", group="dev")
-            disk = catalog.Catalog(self.root)
-            self.assertIn("兼容模式", compare_live(57320, disk, legacy))
-            for bad in (dict(legacy, items=legacy["items"][1:]), dict(legacy, alerts=["未知岗位"])):
+            self.assertIn("6 份稿件", compare_live(57320, disk, legacy))
+            for bad in (dict(legacy, items=legacy["items"][1:]), dict(legacy, alerts=["未知岗位"]),
+                        dict(legacy, items=legacy["items"] + [research[0]])):
                 with self.assertRaises(RuntimeError):
                     compare_live(57320, disk, bad)
-            research[0]["slot"] = "other"
-            with self.assertRaises(RuntimeError):
-                compare_live(57320, disk, legacy)
+            for edit in (dict(slot="other"), dict(role="other"), dict(links=[]),
+                         dict(latest=not research[0]["latest"])):
+                with patch.dict(research[0], edit), self.assertRaises(RuntimeError):
+                    compare_live(57320, disk, legacy)
 
-            native = dict(base, id="r2-tech", role="research_tech", slot="research_tech")
-            invalid = dict(first[0], id="another-lead")
-            (self.submissions / "2026-12-16-next.json").write_text(json.dumps([native, invalid]))
+            publish(10, "第十期")
+            self.assertEqual({i["id"] for i in self.state(desk)["items"] if i["group"]=="research" and i["latest"]},
+                             {"r10-tech","r10-game","r10-motion"})
+            native = dict(base, id="r11-tech", role="research_tech", slot="research_tech")
+            invalid = [dict(first[0], id=k) for k in ("another-lead","r0-tech","r01-tech","r3-other","r3-game")]
+            invalid.append(dict(first[0], id="r3-tech", role="research_tehc"))
+            (self.submissions / "2026-12-16-next.json").write_text(json.dumps([native]+invalid))
             result = self.state(desk)
-            self.assertEqual(len(result["alerts"]), 1)
-            self.assertIn("第 2 条", result["alerts"][0])
+            self.assertEqual(len(result["alerts"]), len(invalid))
+            self.assertIn("未知岗位", result["alerts"][-1])
             self.assertEqual({i["id"] for i in result["items"] if i["group"]=="research" and i["latest"]},
-                             {"r2-tech","r1-game","r1-motion"})
-            self.assertEqual(len(result["reviews"]), 3)
+                             {"r11-tech","r10-game","r10-motion"})
+            self.assertEqual(result["reviews"][0]["role"], "research_tech")
+            self.assertEqual(result["reviews"][1:], saved)
 
     def test_live_check_detects_stale_service_even_when_disk_is_clean(self):
         disk = catalog.Catalog(ROOT)
