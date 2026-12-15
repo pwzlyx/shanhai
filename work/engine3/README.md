@@ -4,7 +4,20 @@
 
 下载对照台后用支持 WebGL 2 的浏览器打开，选「六秒跟拍」。角色穿过树影、踏水、转向瀑布。空格停住，按 3 拖分界线，按 1 或 2 查看同一时刻的 02 或 03。可在「双路线对测」中导出本机结果。关闭自动分辨率后再比较固定视点。V10 稳定试玩保持原样。
 
-![雨后山门与洄水滩六组固定机位，左为 02，右为 03](frames/compare.jpg)
+![山门、石阶、浅滩三组固定机位，左为 02，右为 03](frames/compare.jpg)
+
+### 六个机位的原尺寸画面
+
+每张图为 1280 × 720。按表中左右两列打开，可分别检查湿石的高光、树冠背光与地面阴影。图像只记录一个时刻，转身与踏水的连续性请看跟拍。
+
+| 机位 | 渲染 02 | 渲染 03 |
+| --- | --- | --- |
+| 山门 | [旧版](frames/gate-A.jpg) | [新版](frames/gate-B.jpg) |
+| 庭院 | [旧版](frames/court-A.jpg) | [新版](frames/court-B.jpg) |
+| 湿石阶 | [旧版](frames/stone-A.jpg) | [新版](frames/stone-B.jpg) |
+| 远谷 | [旧版](frames/valley-A.jpg) | [新版](frames/valley-B.jpg) |
+| 水岸 | [旧版](frames/bank-A.jpg) | [新版](frames/bank-B.jpg) |
+| 浅滩 | [旧版](frames/path-A.jpg) | [新版](frames/path-B.jpg) |
 
 ## 这轮改了什么
 
