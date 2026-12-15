@@ -1,0 +1,60 @@
+[
+  {
+    "id": "s7-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "title": "山海图形引擎 · 双场景对照",
+    "summary": "进入雨后山门巡游，按 3 左右对照。选第三人称可以在洄水滩跑动，查看蒙皮运动矢量。固定路线可分别测两种模式的帧间隔。",
+    "ask": "穿过明暗交界时，曝光变化是否自然？转动镜头时，哪些边缘还会闪烁或拖影？",
+    "cover": "work/engine2/frames/gate-B.jpg",
+    "links": [
+      {
+        "label": "图形引擎 02",
+        "path": "outputs/Shanhai-Render-II.html"
+      },
+      {
+        "label": "洄水滩行走",
+        "path": "outputs/Shanhai-Render-II.html#path"
+      },
+      {
+        "label": "独立开发包",
+        "path": "outputs/Shanhai-Renderer-SDK.zip"
+      },
+      {
+        "label": "SDK 接入",
+        "path": "work/engine2/SDK.md"
+      }
+    ],
+    "date": "2026-12-15"
+  },
+  {
+    "id": "s7-environment",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "title": "雨后山门 · 新地图接入",
+    "summary": "山门、檐下和湿石阶共用软阴影、局部反射、光场与曝光。对比左侧标准 Three.js 和右侧山海渲染。",
+    "ask": "最影响空间真实感的地方是檐下、远山、石阶还是倒影？",
+    "cover": "work/engine2/frames/stone-B.jpg",
+    "links": [
+      {
+        "label": "山门湿石阶",
+        "path": "outputs/Shanhai-Render-II.html#stone"
+      },
+      {
+        "label": "檐下看远山",
+        "path": "outputs/Shanhai-Render-II.html#court"
+      },
+      {
+        "label": "实机对照图",
+        "path": "work/engine2/frames/compare.jpg"
+      },
+      {
+        "label": "场景结构",
+        "path": "work/engine2/gate/README.md"
+      }
+    ],
+    "date": "2026-12-15"
+  }
+]

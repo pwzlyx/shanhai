@@ -10,8 +10,8 @@ export const shots={
  path:{label:'跟拍',pos:[-7,-11],yaw:-.65},
  figure:{label:'人物',inspect:6,az:.12,tilt:.016,range:2.28},
 }
-export function makeStage(renderer,plain=false){
- const backend=makeBackend(),view=makeView(renderer,undefined,plain?undefined:backend)
+export function makeStage(renderer,plain=false,factory=makeBackend){
+ const backend=factory(),view=makeView(renderer,undefined,plain?undefined:backend)
  let d,viewKey,inspect,display='',opening=false
  function frame(dt=0,real=dt){
   view.draw(dt,real,d,opening||!!inspect,inspect,false,true)

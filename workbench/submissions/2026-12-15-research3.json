@@ -1,0 +1,32 @@
+[
+  {
+    "id": "r3-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "version": "第三期",
+    "title": "AI 游戏渲染研究 · 从源码到引擎",
+    "summary": "核对 SALTLINE 所在仓库的六个项目和其他八个公开项目，提取局部反射、分辨率预算、曝光与可复现测量方法。",
+    "ask": "用固定路线对照后，哪一处画面差距值得优先投入？",
+    "cover": "work/engine2/frames/court-B.jpg",
+    "links": [
+      {
+        "label": "第三期研究",
+        "path": "outputs/Shanhai-Research-III.html#technology"
+      },
+      {
+        "label": "GPU 实测",
+        "path": "outputs/Shanhai-Research-III.html#quality"
+      },
+      {
+        "label": "14 个项目源码",
+        "path": "outputs/Shanhai-Research-III.html#sources"
+      },
+      {
+        "label": "运行图形引擎",
+        "path": "outputs/Shanhai-Render-II.html"
+      }
+    ],
+    "date": "2026-12-15",
+    "researchRole": "research_tech"
+  }
+]

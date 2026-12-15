@@ -1,10 +1,11 @@
 import * as T from 'three'
 // Cache the light's own view of static casters, independent of play-camera
 // visibility. The original short-range shadow remains live for moving actors.
-export function makeSunCache(scene,direction){
- const resolution=2048,span=43,origin=new T.Vector3()
+export function makeSunCache(scene,direction,options={}){
+ const {resolution=2048,span=43,soft=false,center=[0,0,0]}=options
+ const origin=new T.Vector3().fromArray(center)
  const ortho=new T.OrthographicCamera(-span,span,span,-span,1,158)
- ortho.position.copy(direction).normalize().multiplyScalar(82)
+ ortho.position.copy(direction).normalize().multiplyScalar(82).add(origin)
  ortho.lookAt(origin);ortho.updateMatrixWorld()
  const map=new T.WebGLRenderTarget(resolution,resolution,{
   depthTexture:new T.DepthTexture(resolution,resolution,T.UnsignedIntType),
@@ -12,12 +13,13 @@ export function makeSunCache(scene,direction){
  })
  const u={eSunMatrix:{value:new T.Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
   eSunDepth:{value:map.depthTexture},eSunOn:{value:0},eForward:{value:0}}
- const cache=new T.Scene(),materials=new Map(),visited=new WeakSet()
+ const casters=[],cache=new T.Scene(),materials=new Map(),visited=new WeakSet()
  scene.updateMatrixWorld(true)
  scene.traverseVisible(node=>{
   const m=node.material
-  if(!node.isMesh||node.isSkinnedMesh||node.isInstancedMesh||node.userData.water||node.castShadow||
+  if(!node.isMesh||node.isSkinnedMesh||(node.isInstancedMesh&&!soft)||node.userData.water||(node.castShadow&&!soft)||
      !(m?.isMeshStandardMaterial||m?.isMeshLambertMaterial)||m.transparent||!m.depthWrite)return
+  if(soft&&node.castShadow)casters.push(node)
   const cut=m.alphaTest>0&&m.map,key=cut?m:null
   if(!materials.has(key)){
    const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.BasicDepthPacking,
@@ -25,7 +27,8 @@ export function makeSunCache(scene,direction){
    depth.colorWrite=false
    materials.set(key,depth)
   }
-  const proxy=new T.Mesh(node.geometry,materials.get(key))
+  const proxy=node.isInstancedMesh?new T.InstancedMesh(node.geometry,materials.get(key),node.count):new T.Mesh(node.geometry,materials.get(key))
+  if(node.isInstancedMesh)proxy.instanceMatrix.copy(node.instanceMatrix)
   proxy.matrixAutoUpdate=false;proxy.matrix.copy(node.matrixWorld);cache.add(proxy)
  })
  const shared=`
@@ -38,12 +41,34 @@ export function makeSunCache(scene,direction){
    float fade=1.-smoothstep(.93,.999,max(abs(clip.x),abs(clip.y)));
    if(fade<=0.)return 1.;
    vec2 inv=vec2(1./${resolution}.);
+   ${soft?`
+   // A short blocker search estimates the penumbra in light-space metres.
+   // Use the same footprint under camera motion, including the reflection pass.
+   float blocked=0.,separation=0.;
+   vec2 tap=vec2(.91,.415);
+   mat2 rotor=mat2(-.73737,.67549,-.67549,-.73737);
+   for(int i=0;i<6;i++){
+    float d=tc.z-texture2D(eSunDepth,tc.xy+tap*inv*(1.4+float(i)*.71)).r;
+    float hit=step(.0013,d);
+    separation+=hit*d;blocked+=hit;tap=rotor*tap;
+   }
+   float radius=clamp(.84+(separation/max(blocked,1.))*157.*.012*${resolution.toFixed(1)}/${(2*span).toFixed(2)},.84,5.8);
+   float lit=0.;
+   for(int i=0;i<13;i++){
+    vec2 delta=tap*inv*radius*sqrt((float(i)+.1)/13.);
+    float z=texture2D(eSunDepth,tc.xy+delta).r;
+    lit+=smoothstep(-.00025,.00025,z-tc.z+.00018+radius*.00006);
+    tap=rotor*tap;
+   }
+   return mix(1.,lit/13.,fade);
+   `:`
    float lit=0.;
    for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
     float z=texture2D(eSunDepth,tc.xy+vec2(float(i),float(j))*inv).r;
     lit+=smoothstep(-.00052,.00052,z-tc.z+.00029);
    }
    return mix(1.,lit/9.,fade);
+   `}
   }
  `
  const at='getDirectionalLightInfo( directionalLight, directLight );'
@@ -54,7 +79,7 @@ export function makeSunCache(scene,direction){
     if(eSunOn>.5){
      vec3 ePosition=cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz;
      vec3 eNormal=(vec4(normal,0.)*viewMatrix).xyz;
-     directLight.color*=eSunTest(ePosition+.044*eNormal);
+     directLight.color*=eSunTest(ePosition+${soft?(span*1.72/resolution).toFixed(6):'.044'}*eNormal);
     }
    #endif
  `)
@@ -112,6 +137,6 @@ export function makeSunCache(scene,direction){
   }
   u.eSunOn.value=+active
  }
- function dispose(){map.dispose();for(const m of materials.values())m.dispose();cache.clear()}
- return {install,prepare,u,dispose,stats:{resolution,casters:cache.children.length}}
+ function dispose(){map.dispose();for(const o of cache.children)if(o.isInstancedMesh)o.dispose();for(const m of materials.values())m.dispose();cache.clear()}
+ return {install,prepare,u,dispose,casters,stats:{resolution,casters:cache.children.length}}
 }

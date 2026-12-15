@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 渲染 02 · 山海渲染器与双场景演示
+
+[离线演示](outputs/Shanhai-Render-II.html) · [SDK](outputs/Shanhai-Renderer-SDK.zip) · [接入指南](work/engine2/SDK.md) · [实测与复现](work/engine2/README.md) · [14 个项目的源码研究](outputs/Shanhai-Research-III.html)
+
+下载演示后打开。山门可播放巡游或跑固定测试，洄水滩可以进入自由行走。按 3 拖分界线，按 1、2 切换基础与山海渲染。静帧与移动路线分别测试。稳定试玩仍为 V10。
+
+![雨后山门的逆光与湿石倒影](work/engine2/frames/gate-B.jpg)
+
 ## 渲染 01 · 全场景光照与时域重建
 
 [离线对照台](outputs/Shanhai-Render-I.html) · [五机位验收与运行说明](work/engine1/README.md) · [技术研究](work/engine1/research.md)

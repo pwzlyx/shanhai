@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 研究手记 03 · 从港口到山门</title>
+<style>
+:root{--night:#102724;--paper:#f7f5ee;--ink:#1a3430;--gold:#f3bd79;--line:#d5dbcd;--serif:"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}html{scroll-padding-top:68px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header,.hero{background:var(--night);color:var(--paper)}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #41554d}
+.wrap,header>div,article{width:min(92%,1260px);margin:auto}header>div,nav,.head,.buttons,figcaption{display:flex;align-items:center;gap:15px}header>div,.head,figcaption{justify-content:space-between}
+.brand{font:600 21px var(--serif);letter-spacing:.13em;white-space:nowrap}.brand b{background:#974c35;color:white;padding:6px;font:13px var(--serif);vertical-align:2px}
+nav a,button{font:inherit;text-decoration:none;color:#c7d9d0;white-space:nowrap;font-size:15px}
+nav a{padding:17px 0 13px;border-bottom:3px solid transparent}nav a:hover,nav a[aria-current]{color:var(--gold);border-color:var(--gold)}
+a{color:#1f6458;text-underline-offset:.2em}a:hover{color:#99462b}:focus-visible{outline:3px solid #dc8e40;outline-offset:3px}
+.hero{padding:30px 0 24px}.head{align-items:end;margin-bottom:20px;flex-wrap:wrap}.buttons{gap:7px;flex-wrap:wrap}
+button{cursor:pointer;border:1px solid #587067;border-radius:5px;background:transparent;padding:6px 13px}button:hover{border-color:var(--gold)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#102724;font-weight:600}
+h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{font-family:var(--serif);line-height:1.4}h1{font-size:clamp(29px,3.1vw,49px)}h2{font-size:clamp(24px,2.3vw,34px);margin-bottom:14px}h3{font-size:23px;margin:30px 0 12px}h4{font-size:19px;margin:23px 0 9px}
+.small{font:bold 12px/1.7 system-ui;letter-spacing:.12em;color:#98512e;margin-bottom:7px}.hero .small{color:var(--gold)}
+.feature{display:grid;grid-template-columns:2.1fr 1fr;gap:clamp(22px,3vw,48px);align-items:center}
+.image{--cut:50%;--row:0%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:7px;background:#183933;isolation:isolate}
+.shot{position:absolute;inset:0;background-image:var(--photo);background-size:200% 300%;background-position:0 var(--row)}
+.b{background-position:100% var(--row);clip-path:inset(0 0 0 var(--cut))}
+.tag{position:absolute;top:12px;left:12px;padding:3px 10px;background:#0b1d1bcc;border-radius:4px;font-size:13px}.tag.new{left:auto;right:12px}
+.divider{position:absolute;left:var(--cut);top:0;bottom:0;width:2px;transform:translateX(-50%);background:#fff9e5}
+.divider:after{content:"◂  ▸";white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;line-height:38px;text-align:center;background:#fff9e5;color:var(--ink);box-shadow:0 2px 8px #0004}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.image:focus-within{outline:3px solid var(--gold);outline-offset:4px}
+figcaption{font-size:14px;color:#bdcfc5;margin-top:10px}figcaption strong{color:var(--gold);white-space:nowrap}
+aside{padding-bottom:28px}aside h2{font-size:clamp(22px,2vw,31px);margin:0 0 17px}aside p{font-size:15px;color:#c7d7ce;margin-top:12px}aside strong{color:#ffe2b8}aside a{color:var(--gold);font-size:14px;display:inline-block;margin-top:18px}aside a:hover{color:#fff}
+article{max-width:1040px;padding:38px 0 80px}article p{margin:12px 0}section+section{margin-top:38px;padding-top:32px;border-top:1px solid var(--line)}
+.scroll{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top;min-width:94px}th{background:#e6ebdf}tr:nth-child(odd) td{background:#f0f1e9}td:first-child{font-weight:600}.metrics td,.metrics th{white-space:nowrap;text-align:right}.metrics td:first-child,.metrics th:first-child{text-align:left}.metrics tr:last-child td{background:#f7e8d4;color:#773a20;font-weight:600}
+.note{border-left:3px solid #ba7c46;padding:1px 18px;margin:20px 0;background:#f0ede3}
+details{border-top:1px solid #bfcabb;overflow-wrap:anywhere}summary{cursor:pointer;padding:15px 0;font-weight:650;color:#18574d}summary:hover{color:#8b4b2a}details[open]>summary{color:#90492e}pre{overflow:auto;white-space:pre;font-size:13px;padding:16px;background:#e8ebdf}code{font-size:90%;background:#e6ebdf}li{margin:8px 0}ul,ol{padding-left:1.4em}footer{margin-top:28px;font-size:14px;color:#557165}
+@media(max-width:880px){.feature{display:block}aside{margin-top:24px;padding-bottom:3px}aside p{margin-top:8px}.hero{padding-top:22px}}
+@media(max-width:550px){.brand{font-size:18px}.brand b{display:none}nav{gap:11px}nav a,button{font-size:14px}figcaption{display:block}figcaption strong{display:block}article{padding-top:26px}th,td{padding:8px;min-width:80px}.metrics td,.metrics th{min-width:0}details td:not(:first-child){min-width:165px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">山海行 <b>研叁</b></div><nav><a href="#technology" aria-current="location">引擎研究</a><a href="#quality">本机实测</a><a href="#sources">源码笔记</a></nav></div></header>
+<main>
+<section id="technology" class="hero">
+<div class="wrap">
+<div class="head"><div><div class="small">技术研究组　 /　研究手记 03　 /　2026.12.15</div><h1>从港口到山门，光怎么变？</h1></div>
+<div class="buttons" role="group" aria-label="选择对照机位"><button aria-pressed="true">山门</button><button aria-pressed="false">檐下</button><button aria-pressed="false">洄水滩</button></div></div>
+<div class="feature">
+<figure>
+<div class="image" style="--photo:url(data:image/jpeg;base64,{{IMAGE}})">
+<div class="shot"></div><div class="shot b"></div><span class="tag">A　基础</span><span class="tag new">B　新引擎</span><div class="divider"></div>
+<input type="range" min="0" max="100" value="50" aria-label="对比基础与新引擎，向左看新引擎，向右看基础">
+</div>
+<figcaption><strong>拖动分界线对照</strong><span aria-live="polite" id="caption">看门洞后的逆光、石阶上的亮带与灯笼周围的光晕。</span></figcaption>
+</figure>
+<aside><div class="small">14 个项目　 /　3 项取舍</div><h2>同一场景，先看光落在哪里</h2>
+<p><strong>让反射认位置。</strong> SALTLINE 为室内材质单独采集一套环境反射。第三人称游戏里，镜头在阳光下，角色可能已经走到檐下。应按物体所在位置混合反射。</p>
+<p><strong>让远处的亮点稳定。</strong> 湿石的细小凹凸在远景里挤进同一像素。可根据法线分散程度加宽高光，再用慢速横移检查闪烁。</p>
+<p><strong>分开测画质与成本。</strong> Atlantis 把各阶段分开计时。山门实测中，两版帧间隔中位数相同，GPU 耗时中位数相差 8 至 8.4 毫秒。</p>
+<a href="#quality">查看测量条件与结果 ↓</a></aside>
+</div>
+</div>
+</section>
+<article>
+<section id="quality">
+<div class="small">01　 /　山门固定路线</div>
+<h2>帧间隔相同，GPU 还剩多少余量？</h2>
+<p>本机内置浏览器，1280 × 720。首轮结果如下，每轮预热 12 帧后记录 180 个帧间隔，GPU 各取 60 个样本。下表单位均为毫秒。</p>
+<div class="scroll"><table class="metrics">
+<tr><th>测量项</th><th>基础 A</th><th>新引擎 B</th><th>B − A</th></tr>
+<tr><td>帧间隔中位数</td><td>13.3</td><td>13.3</td><td>0.0</td></tr>
+<tr><td>帧间隔 P95</td><td>14.1</td><td>13.7</td><td>−0.4</td></tr>
+<tr><td>CPU 提交中位数</td><td>0.2</td><td>0.4</td><td>+0.2</td></tr>
+<tr><td>GPU 耗时中位数</td><td>1.4</td><td>9.4</td><td>+8.0</td></tr>
+</table></div>
+<div class="note"><p><strong>这轮能确认的是 GPU 工作量上升。</strong> 帧间隔还受浏览器调度和显示刷新影响，CPU 与 GPU 可并行工作。上方三组静帧仅作画面对照。</p></div>
+<h3>同一条路线增加分项统计后再跑一轮</h3>
+<p>两版的帧间隔中位数仍为 13.3 毫秒。基础版 GPU 中位数为 1.5 毫秒，新引擎为 9.9 毫秒，各取得 60 个异步样本。下表按新引擎的 GPU 耗时中位数排序。</p>
+<div class="scroll"><table class="metrics">
+<tr><th>渲染阶段</th><th>GPU 中位数（毫秒）</th></tr>
+<tr><td>曝光与成像</td><td>2.41</td></tr>
+<tr><td>运动与时域</td><td>2.13</td></tr>
+<tr><td>大气散射</td><td>1.92</td></tr>
+<tr><td>近场遮蔽</td><td>1.51</td></tr>
+<tr><td>场景着色</td><td>1.50</td></tr>
+<tr><td>局部倒影</td><td>0.84</td></tr>
+<tr><td>日照缓存</td><td>0.00</td></tr>
+</table></div>
+<p>曝光与成像含测光、泛光和最终调色。运动与时域在这条静态建筑路线只需处理相机运动。各项分别取中位数，加总会偏离整帧中位数。日照缓存已预热，结果保留两位小数。单机、单路线结果仍需在角色跑动和水岸场景下复核。</p>
+</section>
+<section><div class="small">02　 /　从源码判断取舍</div><h2>山门先查全屏处理，水岸另测反射</h2>
+<p><strong>先记录真实绘制尺寸。</strong> 按 SALTLINE 高档公式复算，在 1920 × 1080 窗口、设备像素比 2 时，把倍率从 1 降到 0.6，结果一直是 2022 × 1137。先限制基础像素再乘倍率，最低才会降到 1213 × 682。比较前应关闭自动调节，另测自动档。</p>
+<p><strong>给水岸镜面单独计时。</strong> 旧版洄水滩的湿岸机位中，林地镜面候选几何共 143,166 面，松针与霜叶占 22,072 面。简化树叶能省多少 GPU 时间，还得沿水岸横移，分开测完整、简化、关闭三种倒影，同时核对树冠有没有消失。</p>
+</section>
+<section id="sources"><div class="small">03　 /　研究底稿</div><h2>回到源码复核</h2>
+<p>两份笔记可离线展开。外部资料链接需要联网。AI 的参与方式来自作者或整理者说明，技术判断对应到具体版本的源码。本轮未运行第三方游戏或移入其资产。</p>
+<details><summary>一　SALTLINE 与同仓五个项目　·　光照、材质与动态分辨率</summary>{{SALTLINE}}</details>
+<details><summary>二　另外八个项目　·　场景组织、镜面、帧预算与离线出片</summary>{{PROJECTS}}</details>
+</section>
+<footer>山海行　·　技术研究组　 /　<a href="#technology">回到画面对照 ↑</a></footer>
+</article>
+</main>
+<script>
+const stage=document.querySelector('.image'),slider=stage.querySelector('input'),buttons=document.querySelectorAll('button');
+const captions=[document.getElementById('caption').textContent,'看牌匾金字、檐下的木纹与背光处的梁架。','看水岸的高光、远山轮廓和人物身后的岩石。'];
+slider.oninput=()=>{stage.style.setProperty('--cut',slider.value+'%');slider.setAttribute('aria-valuetext','基础画面占 '+slider.value+'%')};
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ stage.style.setProperty('--row',i*50+'%');
+ document.getElementById('caption').textContent=captions[i];
+});
+function mark(){
+ document.querySelectorAll('nav a').forEach(a=>{
+ if(a.hash===(location.hash||'#technology'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ })
+}
+window.addEventListener('hashchange',mark);mark();slider.oninput();
+</script>
+</body>
+</html>

@@ -2,16 +2,16 @@
 // terminates each ray. In-scattering samples the same sun atlas as surfaces.
 import * as T from 'three'
 export const vs='varying vec2 tc; void main(){tc=uv;gl_Position=vec4(position.xy,0.,1.);}'
-export function makeAtmosphere(renderer,hdr,cache,dir){
+export function makeAtmosphere(renderer,hdr,cache,dir,density=1){
  const output=new T.WebGLRenderTarget(1,1,{depthBuffer:false,type:hdr?T.HalfFloatType:T.UnsignedByteType})
  const uniforms={...cache.u,image:{value:null},depthImage:{value:null},toWS:{value:new T.Matrix4()},
-  eye:{value:new T.Vector3()},sunDir:{value:dir},offset:{value:0},quality:{value:1},diagnostic:{value:0}}
+  eye:{value:new T.Vector3()},sunDir:{value:dir},offset:{value:0},medium:{value:density},quality:{value:1},diagnostic:{value:0}}
  const shader=new T.ShaderMaterial({uniforms,vertexShader:vs,depthTest:false,depthWrite:false,fragmentShader:`
  varying vec2 tc;
  uniform highp sampler2D image,depthImage,eSunDepth;
  uniform mat4 toWS,eSunMatrix;
  uniform vec3 eye,sunDir;
- uniform float offset,quality,eSunOn,diagnostic;
+ uniform float offset,medium,quality,eSunOn,diagnostic;
  float visibility(vec3 pos){
   vec3 p=(eSunMatrix*vec4(pos,1.)).xyz;
   float border=smoothstep(.935,1.,max(abs(p.x),abs(p.y)));
@@ -46,7 +46,7 @@ export function makeAtmosphere(renderer,hdr,cache,dir){
    vec3 pos=eye+along*ray;
    float rho=.0035+.007*exp(-max(pos.y,0.)*.295);
    rho*=smoothstep(.8,13.,along);
-   float stepT=exp(-ds*rho);
+   float stepT=exp(-ds*rho*medium);
    float direct=mix(1.,visibility(pos),eSunOn);
    scatter+=T*(1.-stepT)*(sky+sun*direct);
    T*=stepT;

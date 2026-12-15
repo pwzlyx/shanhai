@@ -227,3 +227,6 @@ export function makeSpecular(scene,sunDirection){
  cache.set(scene,api)
  return api
 }
+
+// Share the CPU bake with the multi-volume renderer.
+export {collect,raster,prefilter,W,H,BANDS}
