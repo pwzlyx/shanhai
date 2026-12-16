@@ -8,9 +8,13 @@
 
 ## 当前优先级与验收边界
 
-工程基线为 [Form III · 解剖约束形变](work/form3/README.md)。从[溪畔遇狰](outputs/Shanhai-Form-III.html)和[同机位原图](work/form3/frames/encounter.png)检查完整画面。人物、狰与验收接续 s15-hunter、s15-zheng、s15-qa。实测样本、设计比例与拟合结果分开记录。先检查独立截面、肩髋与足趾负重，再看形变后材质和毛根。保留每物种的拓扑与 UV 对应、旧工况、腰围留出、局部面积和相同视距的原始画布。自动回归与整体画质分开验收。尚未通过玩家画质验收，V10 保持稳定试玩，暂停玩法、交互、布景与后期扩展。
+工程基线为 [Form IV · 山涧潜行](work/form4/README.md)。从[实景对照](outputs/Shanhai-Form-IV.html)和[同机位原图](work/form4/frames/encounter.png)进入。人物、狰、验收和技术研究接续 s16-hunter、s16-zheng、s16-qa、r10-tech。稳定试玩保留 V10，仍在第一阶段。暂停玩法、战斗、场景、打光与后期扩展。
+
+先检查完整视距下的重心、轮廓与负重，再检查灰模、受力关节和毛流。保持相机与基体版本可复现，隔离形体拟合与姿势的贡献。保留三视图和开关拟合的全部结果。后侧留出本轮退步，后续若据此调参，须另找独立数据验证。外部雕塑只在本地测量，按来源记录许可、去重、测量值及艺术假设，保留拓扑、UV、体积、穿插与承重足检查。工程回归、画稿重合度和玩家画质验收分开记录。画质尚未获玩家确认。
 
 ## 历史任务与复验入口
+
+前一版 [Form III · 解剖约束形变](work/form3/README.md) 接续 s15-hunter、s15-zheng、s15-qa。保留独立截面测量、腰围留出、旧工况、[原图](work/form3/frames/encounter.png)与[离线版](outputs/Shanhai-Form-III.html)。
 
 前期研究组接续 [r9-tech · 多视图重建](work/optics3/README.md)与[离线实验台](outputs/Shanhai-Research-IX.html)。工程基线仍为 Form II，稳定试玩 V10。已完成模拟测距、光度法线、骨点和截面对照。下一步用独立的形体参考约束可变形基体，先验证已知形变下的固定拓扑、骨骼和 UV 对应，再复核未参与拟合的体型与机位。记录肢体间错误连接、截面、关节翻面和体积变化。实拍数据单独验收，避免把模拟重建精度当成原画相似度。延续[画质原理研究](work/optics/README.md)和[第八期对照](work/optics2/README.md)，暂缓局部配件、反射调参、布景和后期。
 

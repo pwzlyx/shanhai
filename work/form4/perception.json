@@ -1,0 +1,431 @@
+{
+  "art": {
+    "sha256": "0ab3d89b08a1e68cc7913af1703cafdf8362d55eb7d6d3881891f45bafdd423a",
+    "threshold": 205,
+    "units": "height H, except runs (counts) and IoU (fraction)",
+    "holdout": "rear: from +X toward -Z by 70 deg, elevation 3 deg",
+    "side": {
+      "transform": {
+        "base": 477,
+        "crest": 59,
+        "height": 418,
+        "centre": 504,
+        "scale": 0.956938
+      },
+      "ratios": {
+        "supportSpan": 2.235,
+        "shankSpan": 2.01,
+        "shankRuns": 4,
+        "widestShankGap": 0.535,
+        "chestDepth": 0.5425,
+        "bellyDepth": 0.5075,
+        "bellyClearance": 0.4025,
+        "shoulderPeak": 1.0125,
+        "croupPeak": 0.9575,
+        "headPeak": 0.8675,
+        "noseReach": 0.955,
+        "jawClearance": 0.3175,
+        "outerForeWidth": 0.31,
+        "outerHindWidth": 0.1825,
+        "fullSpan": 3.3825
+      }
+    },
+    "front": {
+      "transform": {
+        "base": 979,
+        "crest": 508,
+        "height": 471,
+        "centre": 283.5,
+        "scale": 0.849257
+      },
+      "ratios": {
+        "supportSpan": 0.45,
+        "shankSpan": 0.3625,
+        "shankRuns": 2,
+        "widestShankGap": 0.0175,
+        "shoulderWidth": 0.5175,
+        "shankCentreGap": 0.0175
+      }
+    },
+    "rear": {
+      "transform": {
+        "base": 972,
+        "crest": 521,
+        "height": 451,
+        "centre": 815.5,
+        "scale": 0.886918
+      },
+      "ratios": {
+        "supportSpan": 1.1175,
+        "shankSpan": 0.9725,
+        "shankRuns": 4,
+        "widestShankGap": 0.245,
+        "headZonePeak": 1,
+        "shoulderZonePeak": 1.0025,
+        "rumpZonePeak": 0.88,
+        "fullSpan": 1.9925
+      }
+    }
+  },
+  "III": {
+    "triangles": 314038,
+    "tailTriangles": 7860,
+    "side": {
+      "transform": {
+        "base": 760,
+        "crest": 326,
+        "height": 434,
+        "centre": 632,
+        "scale": 0.921659
+      },
+      "ratios": {
+        "supportSpan": 1.79,
+        "shankSpan": 1.685,
+        "shankRuns": 4,
+        "widestShankGap": 0.8725,
+        "chestDepth": 0.4125,
+        "bellyDepth": 0.3625,
+        "bellyClearance": 0.535,
+        "shoulderPeak": 1.0075,
+        "croupPeak": 0.93,
+        "headPeak": 1.035,
+        "noseReach": 1.07,
+        "jawClearance": 0.4075,
+        "outerForeWidth": 0.21,
+        "outerHindWidth": 0.145,
+        "fullSpan": 3.49
+      },
+      "main": {
+        "iou": 0.588833,
+        "meanH": 0.073742,
+        "p95H": 0.23384
+      },
+      "full": {
+        "iou": 0.526886,
+        "meanH": 0.05625,
+        "p95H": 0.174141
+      }
+    },
+    "front": {
+      "transform": {
+        "base": 760,
+        "crest": 323,
+        "height": 437,
+        "centre": 667,
+        "scale": 0.915332
+      },
+      "ratios": {
+        "supportSpan": 0.7225,
+        "shankSpan": 0.64,
+        "shankRuns": 2,
+        "widestShankGap": 0.3325,
+        "shoulderWidth": 0.6575,
+        "shankCentreGap": 0.3325
+      },
+      "main": {
+        "iou": 0.496255,
+        "meanH": 0.057091,
+        "p95H": 0.135324
+      },
+      "full": {
+        "iou": 0.391994,
+        "meanH": 0.096755,
+        "p95H": 0.347032
+      }
+    },
+    "rear": {
+      "transform": {
+        "base": 779,
+        "crest": 316,
+        "height": 463,
+        "centre": 650,
+        "scale": 0.863931
+      },
+      "ratios": {
+        "supportSpan": 1.0575,
+        "shankSpan": 0.9875,
+        "shankRuns": 3,
+        "widestShankGap": 0.385,
+        "headZonePeak": 1.055,
+        "shoulderZonePeak": 0.9925,
+        "rumpZonePeak": 0.885,
+        "fullSpan": 1.8775
+      },
+      "main": {
+        "iou": 0.663495,
+        "meanH": 0.039639,
+        "p95H": 0.117527
+      },
+      "full": {
+        "iou": 0.481219,
+        "meanH": 0.079424,
+        "p95H": 0.313299
+      }
+    }
+  },
+  "noField": {
+    "triangles": 314038,
+    "tailTriangles": 7860,
+    "side": {
+      "transform": {
+        "base": 760,
+        "crest": 329,
+        "height": 431,
+        "centre": 661.5,
+        "scale": 0.928074
+      },
+      "ratios": {
+        "supportSpan": 2.2,
+        "shankSpan": 2.07,
+        "shankRuns": 4,
+        "widestShankGap": 0.58,
+        "chestDepth": 0.4225,
+        "bellyDepth": 0.385,
+        "bellyClearance": 0.515,
+        "shoulderPeak": 1.015,
+        "croupPeak": 0.9375,
+        "headPeak": 0.8925,
+        "noseReach": 1.025,
+        "jawClearance": 0.3375,
+        "outerForeWidth": 0.27,
+        "outerHindWidth": 0.145,
+        "fullSpan": 3.3975
+      },
+      "main": {
+        "iou": 0.745349,
+        "meanH": 0.041519,
+        "p95H": 0.104403
+      },
+      "full": {
+        "iou": 0.617775,
+        "meanH": 0.036182,
+        "p95H": 0.093341
+      }
+    },
+    "front": {
+      "transform": {
+        "base": 760,
+        "crest": 324,
+        "height": 436,
+        "centre": 667,
+        "scale": 0.917431
+      },
+      "ratios": {
+        "supportSpan": 0.4275,
+        "shankSpan": 0.35,
+        "shankRuns": 2,
+        "widestShankGap": 0.09,
+        "shoulderWidth": 0.6825,
+        "shankCentreGap": 0.09
+      },
+      "main": {
+        "iou": 0.772712,
+        "meanH": 0.030851,
+        "p95H": 0.078142
+      },
+      "full": {
+        "iou": 0.667885,
+        "meanH": 0.046517,
+        "p95H": 0.15752
+      }
+    },
+    "rear": {
+      "transform": {
+        "base": 786,
+        "crest": 318,
+        "height": 468,
+        "centre": 659,
+        "scale": 0.854701
+      },
+      "ratios": {
+        "supportSpan": 0.22,
+        "shankSpan": 0.7525,
+        "shankRuns": 3,
+        "widestShankGap": 0.2375,
+        "headZonePeak": 0.89,
+        "shoulderZonePeak": 1,
+        "rumpZonePeak": 0.89,
+        "fullSpan": 1.42
+      },
+      "main": {
+        "iou": 0.641333,
+        "meanH": 0.053624,
+        "p95H": 0.180849
+      },
+      "full": {
+        "iou": 0.461621,
+        "meanH": 0.123682,
+        "p95H": 0.595116
+      }
+    }
+  },
+  "IV": {
+    "triangles": 314038,
+    "tailTriangles": 7860,
+    "side": {
+      "transform": {
+        "base": 760,
+        "crest": 335,
+        "height": 425,
+        "centre": 661.5,
+        "scale": 0.941176
+      },
+      "ratios": {
+        "supportSpan": 2.23,
+        "shankSpan": 2.1025,
+        "shankRuns": 4,
+        "widestShankGap": 0.59,
+        "chestDepth": 0.4775,
+        "bellyDepth": 0.475,
+        "bellyClearance": 0.465,
+        "shoulderPeak": 1.0175,
+        "croupPeak": 0.955,
+        "headPeak": 0.87,
+        "noseReach": 1.04,
+        "jawClearance": 0.34,
+        "outerForeWidth": 0.2725,
+        "outerHindWidth": 0.1475,
+        "fullSpan": 3.4475
+      },
+      "main": {
+        "iou": 0.757819,
+        "meanH": 0.040023,
+        "p95H": 0.097372
+      },
+      "full": {
+        "iou": 0.618971,
+        "meanH": 0.035229,
+        "p95H": 0.089233
+      }
+    },
+    "front": {
+      "transform": {
+        "base": 760,
+        "crest": 329,
+        "height": 431,
+        "centre": 665,
+        "scale": 0.928074
+      },
+      "ratios": {
+        "supportSpan": 0.4375,
+        "shankSpan": 0.355,
+        "shankRuns": 2,
+        "widestShankGap": 0.09,
+        "shoulderWidth": 0.5775,
+        "shankCentreGap": 0.09
+      },
+      "main": {
+        "iou": 0.844407,
+        "meanH": 0.019575,
+        "p95H": 0.045621
+      },
+      "full": {
+        "iou": 0.695706,
+        "meanH": 0.039357,
+        "p95H": 0.160721
+      }
+    },
+    "rear": {
+      "transform": {
+        "base": 786,
+        "crest": 323,
+        "height": 463,
+        "centre": 655,
+        "scale": 0.863931
+      },
+      "ratios": {
+        "supportSpan": 0.2225,
+        "shankSpan": 0.7625,
+        "shankRuns": 3,
+        "widestShankGap": 0.2375,
+        "headZonePeak": 0.88,
+        "shoulderZonePeak": 1.005,
+        "rumpZonePeak": 0.915,
+        "fullSpan": 1.4275
+      },
+      "main": {
+        "iou": 0.623044,
+        "meanH": 0.053757,
+        "p95H": 0.185826
+      },
+      "full": {
+        "iou": 0.452331,
+        "meanH": 0.11996,
+        "p95H": 0.577603
+      }
+    }
+  },
+  "IVminusIII": {
+    "side": {
+      "main": {
+        "iou": 0.168985,
+        "meanH": -0.03372,
+        "p95H": -0.136469
+      },
+      "full": {
+        "iou": 0.092085,
+        "meanH": -0.021021,
+        "p95H": -0.084908
+      },
+      "absoluteRatioErrorChange": {
+        "supportSpan": -0.44,
+        "shankSpan": -0.2325,
+        "shankRuns": 0,
+        "widestShankGap": -0.2825,
+        "chestDepth": -0.065,
+        "bellyDepth": -0.1125,
+        "bellyClearance": -0.07,
+        "shoulderPeak": 0,
+        "croupPeak": -0.025,
+        "headPeak": -0.165,
+        "noseReach": -0.03,
+        "jawClearance": -0.0675,
+        "outerForeWidth": -0.0625,
+        "outerHindWidth": -0.0025,
+        "fullSpan": -0.0425
+      }
+    },
+    "front": {
+      "main": {
+        "iou": 0.348153,
+        "meanH": -0.037516,
+        "p95H": -0.089703
+      },
+      "full": {
+        "iou": 0.303712,
+        "meanH": -0.057398,
+        "p95H": -0.186311
+      },
+      "absoluteRatioErrorChange": {
+        "supportSpan": -0.26,
+        "shankSpan": -0.27,
+        "shankRuns": 0,
+        "widestShankGap": -0.2425,
+        "shoulderWidth": -0.08,
+        "shankCentreGap": -0.2425
+      }
+    },
+    "rear": {
+      "main": {
+        "iou": -0.040451,
+        "meanH": 0.014118,
+        "p95H": 0.068299
+      },
+      "full": {
+        "iou": -0.028889,
+        "meanH": 0.040537,
+        "p95H": 0.264304
+      },
+      "absoluteRatioErrorChange": {
+        "supportSpan": 0.835,
+        "shankSpan": 0.195,
+        "shankRuns": 0,
+        "widestShankGap": -0.1325,
+        "headZonePeak": 0.065,
+        "shoulderZonePeak": -0.0075,
+        "rumpZonePeak": 0.03,
+        "fullSpan": 0.45
+      }
+    }
+  }
+}

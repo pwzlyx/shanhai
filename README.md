@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 第一阶段 · 山涧潜行
+
+[实景与原画对照](outputs/Shanhai-Form-IV.html) · [4K 画布](work/form4/frames/encounter-4k.png) · [全身](work/form4/frames/beast.png) · [成形方法与检查](work/form4/README.md)
+
+![山涧潜行 · 同机位实景](work/form4/frames/encounter.png)
+
+保留镜头切换上版 III 和本版 IV。选「狰 · 全身」和「灰模」，点「截面拟合」单独开关躯干曲面修正。点「原画对照」看三个方向的轮廓差异。正面与侧面改善，后侧仍有偏差。稳定试玩继续使用 V10。
+
 ## 第一阶段 · 解剖约束形变
 
 [溪畔遇狰 · 离线场景](outputs/Shanhai-Form-III.html) · [4K 实机原图](work/form3/frames/encounter-4k.png) · [狰的全身](work/form3/frames/beast.png) · [测量与复验](work/form3/README.md)

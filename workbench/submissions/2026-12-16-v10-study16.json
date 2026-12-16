@@ -1,0 +1,55 @@
+[
+  {
+    "id": "s16-zheng", "role": "character", "slot": "zheng", "version": "V10", "date": "2026-12-16",
+    "title": "山涧潜行 · 狰的形体和负重",
+    "summary": "低头跨步、承重臂、收腕与五尾弧线重做。进入实景，保留镜头切换上版和本版，点原画对照看正、侧、后侧。",
+    "ask": "第一眼能否看出狰的重量落在哪只前掌？头、肩、胸腹和尾根哪一处最像人工拼接？",
+    "cover": "work/form4/frames/encounter.png",
+    "links": [
+      {"label":"山涧潜行","path":"outputs/Shanhai-Form-IV.html#encounter"},
+      {"label":"全身","path":"outputs/Shanhai-Form-IV.html#beast"},
+      {"label":"近观","path":"work/form4/frames/watch.png"},
+      {"label":"4K 原图","path":"work/form4/frames/encounter-4k.png"},
+      {"label":"原画","path":"design/vol2/art/zheng-form.png"}
+    ]
+  },
+  {
+    "id": "s16-hunter", "role": "character", "slot": "hunter", "version": "V10", "date": "2026-12-16",
+    "title": "行山者 · 肩袖与袍摆",
+    "summary": "三种体型保持原骨架，调整肩袖松量、斜挎带压痕和膝前衣摆。切换上下版检查轻蹲时的褶皱。",
+    "ask": "对照灰模和原材质，肩、肘、膝的受力能看清吗？",
+    "cover": "work/form4/frames/human.png",
+    "links": [
+      {"label":"行山者","path":"outputs/Shanhai-Form-IV.html#human"},
+      {"label":"灰模","path":"work/form4/frames/human-clay.png"},
+      {"label":"裁片与复验","path":"work/form4/hunter/drape.md"}
+    ]
+  },
+  {
+    "id": "s16-qa", "role": "qa", "slot": "qa", "version": "V10", "date": "2026-12-16",
+    "title": "狰 · 留出视角与变形检查",
+    "summary": "主体轮廓重合度在正面与侧面上升，后侧从 66.3% 降至 62.3%。查看原画对照中的后侧留出，橙色是模型缺少的部分，蓝色是模型多出的部分。",
+    "ask": "从后侧看，哪处偏差最影响观感？可指出具体姿态和观察角度。",
+    "cover": "work/form4/frames/beast-clay.png",
+    "links": [
+      {"label":"后侧复核","path":"outputs/Shanhai-Form-IV.html#rear"},
+      {"label":"中性","path":"work/form4/frames/beast-rest.png"},
+      {"label":"受力","path":"work/form4/frames/beast.png"},
+      {"label":"同姿灰模","path":"work/form4/frames/beast-clay.png"},
+      {"label":"测量和限制","path":"work/form4/README.md"}
+    ]
+  },
+  {
+    "id": "r10-tech", "role": "lead", "slot": "research_tech", "researchRole": "research_tech", "version": "第十期", "date": "2026-12-16",
+    "title": "两视图与猫科截面驱动的隐式躯干",
+    "summary": "从猫科雕塑测量胸腹与腰，结合原画拟合神经隐式曲面。在灰模中单独开关截面拟合，保留同一姿态。",
+    "ask": "打开拟合后，肩宽、腰厚和腹底是否更可信？后侧的比例有什么损失？",
+    "cover": "work/form4/frames/beast.png",
+    "links": [
+      {"label":"同姿态切换","path":"outputs/Shanhai-Form-IV.html#beast"},
+      {"label":"截面来源","path":"work/form4/prior/README.md"},
+      {"label":"对照实验","path":"work/form4/README.md"},
+      {"label":"测试口径","path":"work/form4/perception.md"}
+    ]
+  }
+]
