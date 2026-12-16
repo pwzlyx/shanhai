@@ -1,0 +1,495 @@
+{
+  "human": {
+    "levels": [
+      {
+        "step_mm": 12,
+        "faces": 32824
+      },
+      {
+        "step_mm": 8,
+        "faces": 73828
+      },
+      {
+        "step_mm": 5.76,
+        "faces": 142984
+      }
+    ],
+    "coarseToDefault": [
+      {
+        "angle": 0,
+        "maskIoU_percent": 99.1747,
+        "maskPixelDifference": 295,
+        "coverage": 35745,
+        "meanDepthDiff_mm": 0.8358,
+        "meanNormalDiff_deg": 2.2961,
+        "p95NormalDiff_deg": 7.1239
+      },
+      {
+        "angle": 45,
+        "maskIoU_percent": 99.34,
+        "maskPixelDifference": 222,
+        "coverage": 33636,
+        "meanDepthDiff_mm": 0.9591,
+        "meanNormalDiff_deg": 2.5448,
+        "p95NormalDiff_deg": 7.0785
+      },
+      {
+        "angle": 90,
+        "maskIoU_percent": 98.9164,
+        "maskPixelDifference": 295,
+        "coverage": 27225,
+        "meanDepthDiff_mm": 1.1218,
+        "meanNormalDiff_deg": 2.3297,
+        "p95NormalDiff_deg": 6.1352
+      }
+    ],
+    "defaultToFine": [
+      {
+        "angle": 0,
+        "maskIoU_percent": 99.6707,
+        "maskPixelDifference": 118,
+        "coverage": 35833,
+        "meanDepthDiff_mm": 0.3055,
+        "meanNormalDiff_deg": 1.286,
+        "p95NormalDiff_deg": 3.958
+      },
+      {
+        "angle": 45,
+        "maskIoU_percent": 99.7686,
+        "maskPixelDifference": 78,
+        "coverage": 33707,
+        "meanDepthDiff_mm": 0.3693,
+        "meanNormalDiff_deg": 1.3688,
+        "p95NormalDiff_deg": 3.9635
+      },
+      {
+        "angle": 90,
+        "maskIoU_percent": 99.6593,
+        "maskPixelDifference": 93,
+        "coverage": 27296,
+        "meanDepthDiff_mm": 0.4268,
+        "meanNormalDiff_deg": 1.3218,
+        "p95NormalDiff_deg": 3.5922
+      }
+    ],
+    "sectionSensitivity": {
+      "radiiScale": 1.1,
+      "faces": 74364,
+      "delta": [
+        {
+          "angle": 0,
+          "maskIoU_percent": 99.0847,
+          "maskPixelDifference": 330,
+          "coverage": 36054,
+          "meanDepthDiff_mm": 4.2123,
+          "meanNormalDiff_deg": 3.2986,
+          "p95NormalDiff_deg": 16.5153
+        },
+        {
+          "angle": 45,
+          "maskIoU_percent": 99.671,
+          "maskPixelDifference": 111,
+          "coverage": 33741,
+          "meanDepthDiff_mm": 3.9227,
+          "meanNormalDiff_deg": 2.5975,
+          "p95NormalDiff_deg": 12.7089
+        },
+        {
+          "angle": 90,
+          "maskIoU_percent": 98.1673,
+          "maskPixelDifference": 508,
+          "coverage": 27719,
+          "meanDepthDiff_mm": 4.4527,
+          "meanNormalDiff_deg": 1.9367,
+          "p95NormalDiff_deg": 11.6749
+        }
+      ]
+    }
+  },
+  "zheng": {
+    "levels": [
+      {
+        "step_mm": 29.25,
+        "faces": 116540,
+        "side": {
+          "shoulderZ": 1.0374,
+          "hipZ": -1.3633,
+          "height_m": 2.851,
+          "neutral": [
+            {
+              "x": 510,
+              "art": 54.9161,
+              "projected": 50.0289
+            },
+            {
+              "x": 515,
+              "art": 54.9161,
+              "projected": 49.1438
+            },
+            {
+              "x": 520,
+              "art": 52.9976,
+              "projected": 48.2841
+            },
+            {
+              "x": 525,
+              "art": 53.2374,
+              "projected": 47.447
+            },
+            {
+              "x": 530,
+              "art": 53.9568,
+              "projected": 46.6586
+            },
+            {
+              "x": 535,
+              "art": 53.4772,
+              "projected": 45.9402
+            },
+            {
+              "x": 540,
+              "art": 52.518,
+              "projected": 45.2458
+            },
+            {
+              "x": 545,
+              "art": 52.518,
+              "projected": 44.5958
+            },
+            {
+              "x": 550,
+              "art": 52.0384,
+              "projected": 43.9869
+            },
+            {
+              "x": 555,
+              "art": 51.3189,
+              "projected": 43.397
+            },
+            {
+              "x": 560,
+              "art": 52.0384,
+              "projected": 42.8578
+            },
+            {
+              "x": 565,
+              "art": 52.0384,
+              "projected": 42.3202
+            },
+            {
+              "x": 570,
+              "art": 51.0791,
+              "projected": 41.8186
+            }
+          ],
+          "meanGap_pp": 7.3327,
+          "extremes": [
+            {
+              "h": 427,
+              "t": 155,
+              "a": 400,
+              "b": 740,
+              "gap": -0.2914
+            },
+            {
+              "h": 407,
+              "t": 195,
+              "a": 380,
+              "b": 720,
+              "gap": 10.2946
+            }
+          ],
+          "sensitivity_pp": [
+            -0.2914,
+            10.2946
+          ]
+        }
+      },
+      {
+        "step_mm": 19.5,
+        "faces": 263268,
+        "side": {
+          "shoulderZ": 1.0374,
+          "hipZ": -1.3633,
+          "height_m": 2.8514,
+          "neutral": [
+            {
+              "x": 510,
+              "art": 54.9161,
+              "projected": 50.06
+            },
+            {
+              "x": 515,
+              "art": 54.9161,
+              "projected": 49.1634
+            },
+            {
+              "x": 520,
+              "art": 52.9976,
+              "projected": 48.2938
+            },
+            {
+              "x": 525,
+              "art": 53.2374,
+              "projected": 47.4673
+            },
+            {
+              "x": 530,
+              "art": 53.9568,
+              "projected": 46.6799
+            },
+            {
+              "x": 535,
+              "art": 53.4772,
+              "projected": 45.9485
+            },
+            {
+              "x": 540,
+              "art": 52.518,
+              "projected": 45.2565
+            },
+            {
+              "x": 545,
+              "art": 52.518,
+              "projected": 44.6088
+            },
+            {
+              "x": 550,
+              "art": 52.0384,
+              "projected": 43.9967
+            },
+            {
+              "x": 555,
+              "art": 51.3189,
+              "projected": 43.4177
+            },
+            {
+              "x": 560,
+              "art": 52.0384,
+              "projected": 42.8676
+            },
+            {
+              "x": 565,
+              "art": 52.0384,
+              "projected": 42.3415
+            },
+            {
+              "x": 570,
+              "art": 51.0791,
+              "projected": 41.8432
+            }
+          ],
+          "meanGap_pp": 7.3158,
+          "extremes": [
+            {
+              "h": 427,
+              "t": 155,
+              "a": 400,
+              "b": 740,
+              "gap": -0.3061
+            },
+            {
+              "h": 407,
+              "t": 195,
+              "a": 380,
+              "b": 720,
+              "gap": 10.2788
+            }
+          ],
+          "sensitivity_pp": [
+            -0.3061,
+            10.2788
+          ]
+        }
+      },
+      {
+        "step_mm": 14.04,
+        "faces": 506500,
+        "side": {
+          "shoulderZ": 1.0374,
+          "hipZ": -1.3633,
+          "height_m": 2.8516,
+          "neutral": [
+            {
+              "x": 510,
+              "art": 54.9161,
+              "projected": 50.071
+            },
+            {
+              "x": 515,
+              "art": 54.9161,
+              "projected": 49.1693
+            },
+            {
+              "x": 520,
+              "art": 52.9976,
+              "projected": 48.2968
+            },
+            {
+              "x": 525,
+              "art": 53.2374,
+              "projected": 47.4757
+            },
+            {
+              "x": 530,
+              "art": 53.9568,
+              "projected": 46.6869
+            },
+            {
+              "x": 535,
+              "art": 53.4772,
+              "projected": 45.9519
+            },
+            {
+              "x": 540,
+              "art": 52.518,
+              "projected": 45.2578
+            },
+            {
+              "x": 545,
+              "art": 52.518,
+              "projected": 44.6123
+            },
+            {
+              "x": 550,
+              "art": 52.0384,
+              "projected": 44.0038
+            },
+            {
+              "x": 555,
+              "art": 51.3189,
+              "projected": 43.4226
+            },
+            {
+              "x": 560,
+              "art": 52.0384,
+              "projected": 42.8661
+            },
+            {
+              "x": 565,
+              "art": 52.0384,
+              "projected": 42.344
+            },
+            {
+              "x": 570,
+              "art": 51.0791,
+              "projected": 41.8459
+            }
+          ],
+          "meanGap_pp": 7.3113,
+          "extremes": [
+            {
+              "h": 427,
+              "t": 155,
+              "a": 400,
+              "b": 740,
+              "gap": -0.3047
+            },
+            {
+              "h": 407,
+              "t": 195,
+              "a": 380,
+              "b": 720,
+              "gap": 10.2741
+            }
+          ],
+          "sensitivity_pp": [
+            -0.3047,
+            10.2741
+          ]
+        }
+      }
+    ],
+    "coarseToDefault": [
+      {
+        "angle": 0,
+        "maskIoU_percent": 99.8584,
+        "maskPixelDifference": 124,
+        "coverage": 87601,
+        "meanDepthDiff_mm": 2.5234,
+        "meanNormalDiff_deg": 1.3949,
+        "p95NormalDiff_deg": 6.4213
+      },
+      {
+        "angle": 45,
+        "maskIoU_percent": 99.8146,
+        "maskPixelDifference": 306,
+        "coverage": 165014,
+        "meanDepthDiff_mm": 1.3183,
+        "meanNormalDiff_deg": 1.2249,
+        "p95NormalDiff_deg": 4.8927
+      },
+      {
+        "angle": 90,
+        "maskIoU_percent": 99.7911,
+        "maskPixelDifference": 328,
+        "coverage": 157003,
+        "meanDepthDiff_mm": 1.0853,
+        "meanNormalDiff_deg": 0.7954,
+        "p95NormalDiff_deg": 2.4232
+      }
+    ],
+    "defaultToFine": [
+      {
+        "angle": 0,
+        "maskIoU_percent": 99.9452,
+        "maskPixelDifference": 48,
+        "coverage": 87643,
+        "meanDepthDiff_mm": 1.1333,
+        "meanNormalDiff_deg": 0.9348,
+        "p95NormalDiff_deg": 4.3176
+      },
+      {
+        "angle": 45,
+        "maskIoU_percent": 99.9467,
+        "maskPixelDifference": 88,
+        "coverage": 165074,
+        "meanDepthDiff_mm": 0.6007,
+        "meanNormalDiff_deg": 0.7404,
+        "p95NormalDiff_deg": 2.6791
+      },
+      {
+        "angle": 90,
+        "maskIoU_percent": 99.9001,
+        "maskPixelDifference": 157,
+        "coverage": 157101,
+        "meanDepthDiff_mm": 0.506,
+        "meanNormalDiff_deg": 0.4816,
+        "p95NormalDiff_deg": 1.5505
+      }
+    ],
+    "sectionSensitivity": {
+      "radiiScale": 1.1,
+      "faces": 266232,
+      "delta": [
+        {
+          "angle": 0,
+          "maskIoU_percent": 97.3409,
+          "maskPixelDifference": 2393,
+          "coverage": 89993,
+          "meanDepthDiff_mm": 43.8386,
+          "meanNormalDiff_deg": 5.2187,
+          "p95NormalDiff_deg": 21.374
+        },
+        {
+          "angle": 45,
+          "maskIoU_percent": 97.6111,
+          "maskPixelDifference": 4038,
+          "coverage": 169034,
+          "meanDepthDiff_mm": 22.7461,
+          "meanNormalDiff_deg": 2.8245,
+          "p95NormalDiff_deg": 12.6322
+        },
+        {
+          "angle": 90,
+          "maskIoU_percent": 96.2129,
+          "maskPixelDifference": 6178,
+          "coverage": 163134,
+          "meanDepthDiff_mm": 15.4015,
+          "meanNormalDiff_deg": 2.1616,
+          "p95NormalDiff_deg": 9.2236
+        }
+      ]
+    }
+  }
+}

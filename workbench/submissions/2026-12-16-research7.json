@@ -1,0 +1,19 @@
+[
+  {
+    "id": "r7-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "researchRole": "research_tech",
+    "version": "第七期",
+    "date": "2026-12-16",
+    "title": "画质差距从哪里开始",
+    "summary": "从三维结构到屏幕像素，分开检验源形体、采样密度与整帧明暗。使用已发布模型做对照，未更改游戏。",
+    "ask": "最影响体积感的是静止时的轮廓、转动后的形体，还是一进场景就难以辨认？",
+    "cover": "work/optics/silhouettes.png",
+    "links": [
+      {"label":"研究结论与证据","path":"work/optics/README.md"},
+      {"label":"轮廓像素实验","path":"work/optics/silhouettes.png"},
+      {"label":"已有全身画面","path":"outputs/Shanhai-Form-II-Compare.html#tails"}
+    ]
+  }
+]
