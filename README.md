@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 第一阶段 · 同机位形体复核
+
+[全身对照](outputs/Shanhai-Form-I-Compare.html#body) · [行山者](outputs/Shanhai-Form-I.html#drape) · [狰](outputs/Shanhai-Form-I.html#tails) · [模型与验收](work/form1/README.md)
+
+下载单个 HTML 可离线打开。按 B 切换两版，按 G 恢复材质。两版沿用相同溪谷、站姿和光照。人物肩线和掌指有变化，背后常用视距差别仍小。本轮是可旋转的静态造型复核，尚未通过画质验收。稳定试玩仍为 V10。
+
 ## 第一阶段 · 章莪山记
 
 [从人物背后看山涧](outputs/Shanhai-Visions-I.html#back) · [行山者](outputs/Shanhai-Visions-I.html#hunter) · [狰](outputs/Shanhai-Visions-I.html#zheng) · [临水](outputs/Shanhai-Visions-I.html#creek) · [新旧画面对照](outputs/Shanhai-Visions-I-Compare.html) · [十张实机原图与说明](work/visual1/README.md)

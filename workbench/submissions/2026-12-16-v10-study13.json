@@ -1,0 +1,97 @@
+[
+  {
+    "id": "s13-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "行山者 · 连肩衣身与掌指",
+    "summary": "先从正常距离看两版的肩线和下摆，再近看掌指。按 B 交替看两版，G 恢复材质，保留观察角度。",
+    "ask": "普通视距下，肩背到上臂、手套到腕口，还有哪些地方像拼在一起的？",
+    "cover": "work/form1/frames/drape.jpg",
+    "links": [
+      {
+        "label": "全身",
+        "path": "outputs/Shanhai-Form-I.html#body"
+      },
+      {
+        "label": "肩背",
+        "path": "outputs/Shanhai-Form-I.html#drape"
+      },
+      {
+        "label": "掌指",
+        "path": "outputs/Shanhai-Form-I.html#hand"
+      },
+      {
+        "label": "面容",
+        "path": "outputs/Shanhai-Form-I.html#hunter"
+      },
+      {
+        "label": "并排查看",
+        "path": "outputs/Shanhai-Form-I-Compare.html#drape"
+      }
+    ]
+  },
+  {
+    "id": "s13-zheng",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "狰 · 肩胛、腹线与颅面",
+    "summary": "四掌落点和五尾沿用上一版。去掉毛发和斑纹，检查肩胛、胸腹、后膝和唇颌。按 G 查看皮毛，按 B 切换两版。",
+    "ask": "先看全身，再转到正面。哪些部位仍像圆块？打开皮毛后，哪一处骨点看不清了？",
+    "cover": "work/form1/frames/bc/zheng.jpg",
+    "links": [
+      {
+        "label": "全身",
+        "path": "outputs/Shanhai-Form-I.html#tails"
+      },
+      {
+        "label": "正面",
+        "path": "outputs/Shanhai-Form-I.html#front"
+      },
+      {
+        "label": "头颈",
+        "path": "outputs/Shanhai-Form-I.html#zheng"
+      },
+      {
+        "label": "两版并排",
+        "path": "outputs/Shanhai-Form-I-Compare.html#zheng"
+      },
+      {
+        "label": "造型记录",
+        "path": "work/form1/zheng/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s13-qa",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "第一阶段 · 同姿势、同机位对照",
+    "summary": "十个机位，各保留两版灰模和材质实拍。分辨率、视角与光照相同。近景改动可见，背后常用视距差别仍小。",
+    "ask": "从全身和背影看，哪些造型变化在上色后仍能看出来？",
+    "cover": "work/form1/frames/body.jpg",
+    "links": [
+      {
+        "label": "看两版实拍",
+        "path": "outputs/Shanhai-Form-I-Compare.html#body"
+      },
+      {
+        "label": "背影并排",
+        "path": "outputs/Shanhai-Form-I-Compare.html#back"
+      },
+      {
+        "label": "实时旋转",
+        "path": "outputs/Shanhai-Form-I.html#body"
+      },
+      {
+        "label": "复核标准",
+        "path": "work/form1/README.md"
+      }
+    ]
+  }
+]
