@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 形体与成像｜技术研究 08</title>
+<style>
+:root{color-scheme:dark;--bg:#121615;--ink:#f4f0e6;--muted:#b4bab3;--rule:#38403c;--accent:#e5bf80;--teal:#9dd4be;--serif:"Songti SC","Noto Serif SC","STSong",serif;--num:ui-monospace,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"PingFang SC",sans-serif}
+button{font:inherit;background:transparent;border:none;cursor:pointer;color:inherit;padding:0}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button:hover{color:white}button[aria-pressed=true]{color:var(--accent)}[hidden]{display:none!important}
+main{max-width:1290px;margin:auto;padding:0 4.6% 42px}
+header,nav,.between,.line,.cap,.bar span,footer,.actions{display:flex;align-items:center;justify-content:space-between}
+header{min-height:66px;border-bottom:1px solid var(--rule);gap:12px}header b{font:600 21px var(--serif);letter-spacing:.18em}header small{color:var(--muted);font:12px var(--num);letter-spacing:.08em}header i{font-style:normal;color:var(--accent);font-size:12px;margin-left:17px;letter-spacing:.18em}
+nav{gap:22px;justify-content:start;color:var(--muted);margin:0 0 20px;min-height:53px;border-bottom:1px solid var(--rule)}
+nav button{border-bottom:2px solid transparent;padding:15px 1px 12px;white-space:nowrap;font-size:15px}
+nav button[aria-pressed=true]{border-color:var(--accent)}
+nav span{font:11px var(--num);margin-right:7px}nav .link{margin-left:auto;color:var(--muted);font-size:13px}
+section{display:grid;grid-template-columns:minmax(0,clamp(480px,calc(100vh - 268px),800px)) minmax(324px,420px);justify-content:center;gap:clamp(26px,3.7vw,58px);align-items:start}
+#images{width:100%;max-width:100%;margin-left:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;background:#202624;overflow:hidden;border-radius:4px;cursor:zoom-in}
+.view{background:#808080;position:relative;overflow:hidden;display:block;aspect-ratio:1}
+.view img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 37%}
+.zoom .view img{transform:scale(1.95)}.zoom .view img[data-view=side]{transform-origin:58% 45%}.zoom .view img[data-view=high]{transform-origin:48% 47%}
+.view.error{background:#192124}.tag{position:absolute;left:10px;top:10px;color:#f2f0df;background:rgba(18,22,21,.79);font:13px var(--num);width:24px;line-height:24px;text-align:center;border-radius:2px}
+.cap{padding:7px 12px;gap:4px;font-size:13px;min-height:34px}
+.cap small{font-size:12px;color:var(--muted)}.tile:hover .cap{color:var(--accent)}
+.actions{max-width:100%;margin:10px 0 0 auto;gap:10px;min-height:24px;font-size:12px;color:var(--muted)}.actions button{color:var(--teal);font-size:13px}
+.kicker{font:12px var(--num);letter-spacing:.14em;color:var(--accent);line-height:22px}
+h1,h2{font-family:var(--serif);font-weight:600;margin:6px 0 10px;line-height:1.25}h1{font-size:clamp(24px,2.2vw,34px);letter-spacing:.045em}
+p{margin:0 0 14px;color:var(--muted);line-height:1.8}.intro{min-height:3.6em}
+.line{margin:12px 0;gap:10px}.line>span{font-size:13px;color:var(--muted);white-space:nowrap}
+.choose{display:flex;align-items:stretch;gap:3px;border-radius:5px;background:#252b29;padding:3px;flex:1}
+.choose button{white-space:nowrap;flex:1;font-size:13px;padding:6px 8px;border-radius:3px;color:#c4c8c1}
+.choose button[aria-pressed=true]{background:#46544d;color:#fff5e3;font-weight:550}
+.choose button:hover:not([aria-pressed=true]){background:#343c38}
+#numbers{margin:19px 0 0;padding:15px 0 2px;border-top:1px solid var(--rule)}
+.eyebrow{letter-spacing:.06em;font-size:12px;color:var(--muted)}
+.values{display:flex;gap:20px;margin:9px 0 17px}.values>div{flex:1;white-space:nowrap}.values b{font:500 clamp(20px,2vw,27px) var(--num);color:var(--teal)}.values small{font-size:12px;color:var(--muted);display:block}
+.values i{font-size:12px;font-style:normal;color:var(--teal)}
+.bar{margin:9px 0;font-size:13px}.bar span b{font:14px var(--num)}.bar em{display:block;height:4px;border-radius:5px;background:#2b3330;overflow:hidden;margin-top:5px}
+.bar u{display:block;background:var(--teal);height:100%}.bar:nth-child(even) u{background:var(--accent)}
+.note{font-size:12px;margin:12px 0;color:var(--muted)}
+#lesson{padding:12px 0 0;border-top:1px solid var(--rule);color:var(--ink);font-size:13px}
+#lesson strong{color:var(--accent);font-weight:500}
+#legend{font-size:12px;color:var(--muted);margin-bottom:14px}.ramp{display:inline-block;width:70px;height:8px;background:linear-gradient(90deg,#205765,#ffd552);margin:0 6px;border-radius:1px}.pink{color:#ff92a9}
+details{border-top:1px solid var(--rule);padding:19px 0 14px;margin-top:25px}summary{cursor:pointer;font-size:16px;line-height:2}summary::marker{color:var(--accent)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:14px 0 0}h2{font-size:21px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 15px}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:8px 4px;font-weight:400}
+th{color:var(--muted)}td{font-family:var(--num)}th:first-child,td:first-child{text-align:left;font-family:inherit}
+footer{border-top:1px solid var(--rule);padding-top:15px;color:var(--muted);font-size:12px;gap:20px;align-items:start}footer span{max-width:850px}a{color:var(--teal);text-underline-offset:3px}
+dialog{border:1px solid #59615c;padding:9px;background:#171e1b;border-radius:5px;max-width:96vw}dialog::backdrop{background:rgba(5,7,5,.87)}
+dialog img{display:block;width:min(82vh,86vw,780px);background:#808080}
+dialog .between{padding:8px 4px 0;gap:16px}dialog button{color:var(--accent);min-width:56px}
+@media(min-width:1400px){main{padding-left:44px;padding-right:44px}}
+@media(max-height:820px) and (min-width:901px){section{grid-template-columns:minmax(0,clamp(455px,calc(100vh - 212px),650px)) minmax(324px,440px)}header{min-height:48px}nav{margin-bottom:14px;min-height:40px}nav button{padding:11px 0 10px}h1{font-size:26px}.intro{font-size:13px;min-height:auto}.line{margin:8px 0}#numbers{margin-top:13px;padding-top:10px}.values{margin:6px 0 10px}.bar{margin:7px 0}.cap{padding:4px 10px;min-height:28px}.actions{margin-top:6px}}
+@media(max-width:1000px){main{padding:0 3% 25px}section{gap:22px} .cap{padding:4px 6px}}
+@media(max-width:900px){main{max-width:720px}section{display:flex;flex-direction:column;gap:0}aside,article{display:contents}#top{order:-2;width:100%}#controls{order:-1;width:100%}#images,.actions{max-width:none}#numbers{width:100%}.intro{min-height:0}.line{margin:9px 0}#controls{margin:0 0 9px}.actions{width:100%}.notes{display:block}.values{max-width:470px}.values b{font-size:24px}.choose button{padding:6px}.cap small{display:block}.note{margin-bottom:12px}}
+@media(max-width:560px){header{min-height:51px}header small,nav span,.link{display:none}nav{justify-content:space-between;gap:9px;margin-bottom:15px;min-height:42px}nav button{font-size:14px;padding:10px 2px}#images{gap:6px}.cap{font-size:12px;padding:4px 7px;display:block;min-height:43px}.cap small{font-size:11px;display:block;color:#bdd1c6}.intro{font-size:13px;margin:4px 0}.tag{font-size:11px;line-height:18px;width:18px;left:5px;top:5px}.actions{font-size:11px}.choose button{font-size:12px}.values{gap:7px}.values b{font-size:22px}footer{display:block}footer a{display:inline-block}.note{font-size:12px}h1{font-size:25px}.kicker{font-size:11px}}
+@media (min-width:901px) and (max-height:760px){.intro{margin-bottom:8px}.line{margin:6px 0}.choose button{padding:4px 6px}.kicker{line-height:17px}#numbers{margin-top:10px;padding-top:9px}#lesson{padding-top:8px}.note{margin:7px 0}.bar{margin:5px 0}.bar em{margin-top:3px}.values{margin:6px 0}.cap{padding:4px 9px}}
+</style>
+</head>
+<body><main>
+<header><div><b>山海行</b><i>技术研究　卷八</i></div><small>FORM &amp; IMAGE　 /　 2026.12.16</small></header>
+<nav id="tabs" aria-label="实验选择">
+<button data-v="study"><span>01</span>四组对照</button>
+<button data-v="gain"><span>02</span>改进效果</button>
+<button data-v="body"><span>03</span>角色复验</button>
+<button class="link" id="jump">测量方法 ↓</button>
+</nav>
+<section>
+<article>
+<div id="images"></div>
+<div class="actions"><span id="hint"></span><button id="zoom">同步放大面部</button></div>
+</article>
+<aside>
+<div id="top"><div class="kicker" id="view"></div><h1 id="title"></h1><p class="intro" id="about"></p></div>
+<div id="controls">
+<div class="line"><span>机位</span><div class="choose" id="angle" aria-label="机位"><button data-v="oblique">斜前</button><button data-v="side">侧面</button><button data-v="high">俯视</button><button data-v="front">正面 · 已见</button></div></div>
+<div class="line"><span>重建</span><div class="choose" id="mode" aria-label="重建输入"><button data-v="mask">只用轮廓</button><button data-v="depth">轮廓＋深度</button></div></div>
+<div class="line"><span>实时</span><div class="choose" id="engine" aria-label="实时自遮挡"><button data-v="real">原始设置</button><button data-v="vis">加入自遮挡</button></div></div>
+<div class="line"><span>基体</span><div class="choose" id="subject" aria-label="体型"><button data-v="human">行山者</button><button data-v="zheng">狰</button></div></div>
+</div>
+<div id="numbers" aria-live="polite"></div>
+<div id="legend">误差为零<span class="ramp"></span>对角线的 1% 及以上　<span class="pink">粉色为轮廓错位</span></div>
+<p id="lesson"></p>
+</aside>
+</section>
+<details id="methods"><summary>三组留出机位的结果与测量方法</summary>
+<div class="notes"><div>
+<h2>形体信息能保留多少</h2>
+<p>先从同一个头部扫描投影出 16 组正交观测。第一版只取轮廓，第二版还读取每条视线首先碰到表面的位置。两版沿用同一网格间距和曲面提取方法。下表按三个未参与重建的角度等权计算。</p>
+<table><thead><tr><th>重建输入</th><th>三角面</th><th>轮廓交并比</th><th>深度差</th><th>法线夹角</th></tr></thead><tbody id="shapeTable"></tbody></table>
+<p>深度与法线只在双方都命中的像素上计算，轮廓交并比另计漏掉或多出的部分。原始扫描是已知目标。深度由它直接投影得出，单张原画没有这些信息。</p>
+</div><div>
+<h2>最终像素保留了多少</h2>
+<p>固定正交相机、灰模材质、平行光、常量天空和 sRGB 输出。实时使用 Three.js r180，离线参考来自独立 CPU 路径追踪器。实验采用校准环境，关闭后期。下表都与原扫描的离线图比较。</p>
+<table><thead><tr><th>实时重建</th><th>斜前</th><th>侧面</th><th>俯视</th><th>均值</th></tr></thead><tbody id="gainTable"></tbody></table>
+<p id="calib"></p>
+</div></div>
+<p>每帧先在中灰底上合成。亮度差取 sRGB 亮度码值 Y′ 之差的绝对值，再在同一机位的九图前景并集内求均值。数值越小，越接近本次离线参考。两项影响会互相改变，无法直接相加，也不能换算成美术评分。</p>
+<p>角色复验沿用 Form II 的中性躯干与四肢。三维误差按原始模型尺度还原。只检查已知形体经过重建后保留了多少，无法据此判定原画相似度、运动表现或完整游戏画质。游戏版本保持 V10。</p>
+</details>
+<footer><span>扫描原件 <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith">Infinite · Lee Perry-Smith</a>，由 Morgan McGuire、Guedis Cardenas 转换，Keijiro Takahashi 调整。本次缩放原件，重新投影、重建并以统一灰模渲染。<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span><span>山海行　/　独立实验</span></footer>
+</main>
+<dialog id="large"><img alt=""><div class="between"><span></span><button id="close">关闭 ×</button></div></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>__LOGIC__</script>
+</body></html>

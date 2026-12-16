@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 技术研究 · 形体与成像
+
+[打开四组对照](outputs/Shanhai-Research-VIII.html) · [比较两项改进](outputs/Shanhai-Research-VIII.html#gain) · [行山者与狰的基体复验](outputs/Shanhai-Research-VIII.html#body) · [测量方法和限制](work/optics2/README.md)
+
+下载单个 HTML 可离线对照同一对象在不同重建输入和渲染路径下的画面。使用已知扫描和三个留出机位验证，原画相似度和完整游戏画质仍待验收。试玩继续使用 V10。
+
 ## 第一阶段 · 共用模型生成
 
 [打开模型生成器](outputs/Shanhai-Model-Lab.html#human) · [四足体型](outputs/Shanhai-Model-Lab.html#zheng) · [生产方法与测试](work/form2/README.md) · [完整角色对照](outputs/Shanhai-Form-II-Compare.html#body)

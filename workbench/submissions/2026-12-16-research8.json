@@ -1,0 +1,19 @@
+[
+  {
+    "id": "r8-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "researchRole": "research_tech",
+    "version": "第八期",
+    "date": "2026-12-16",
+    "title": "模型与渲染，各丢了什么？",
+    "summary": "用同一头部扫描、两种重建输入和两套渲染器交叉测量。另用行山者与狰的中性基体复验。支持切换视角、同步放大、检查深度误差。V10 保持不变。",
+    "ask": "先看改进效果，再到角色复验切换侧面和俯视。哪些形体即便看原始基体也不可信？",
+    "cover": "work/optics2/frames/scan-oblique-path.png",
+    "links": [
+      {"label":"四组对照与角色复验","path":"outputs/Shanhai-Research-VIII.html"},
+      {"label":"结论与复现","path":"work/optics2/README.md"},
+      {"label":"第七期研究","path":"work/optics/README.md"}
+    ]
+  }
+]

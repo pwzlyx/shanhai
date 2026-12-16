@@ -1,0 +1,318 @@
+{
+  "scope": "Form II neutral support meshes only. Measures structure retention, not agreement with concept art.",
+  "protocol": {
+    "training": {
+      "angles": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          90,
+          0
+        ],
+        [
+          135,
+          0
+        ],
+        [
+          180,
+          0
+        ],
+        [
+          -135,
+          0
+        ],
+        [
+          -90,
+          0
+        ],
+        [
+          -45,
+          0
+        ],
+        [
+          0,
+          52
+        ],
+        [
+          90,
+          52
+        ],
+        [
+          180,
+          52
+        ],
+        [
+          -90,
+          52
+        ],
+        [
+          0,
+          -52
+        ],
+        [
+          90,
+          -52
+        ],
+        [
+          180,
+          -52
+        ],
+        [
+          -90,
+          -52
+        ]
+      ],
+      "size": 384,
+      "span": 0.48
+    },
+    "heldOut": {
+      "size": 640,
+      "span": 0.428,
+      "mean": "Three views weighted equally. IoU uses union. Absolute ray depth and normal angle use common hits only."
+    },
+    "normalization": "Subtract AABB centre and scale uniformly to sphere radius. Report depths in original millimetres and percent of original AABB diagonal.",
+    "radius": 0.2,
+    "step": 0.0025,
+    "reconstruction": "4e0bd4880ed6ee91a71d9955f3037a79f2d3e35bb38f5b276d685787eae369dd"
+  },
+  "human": {
+    "centerM": [
+      -0.000012472,
+      0.766164254,
+      0.052312918
+    ],
+    "diagonalM": 1.70139727,
+    "scale": 0.250460743,
+    "originalStepMM": 9.981604195,
+    "meshes": {
+      "source": {
+        "vertices": 36916,
+        "triangles": 73828,
+        "componentTriangles": [
+          73828
+        ]
+      },
+      "mask": {
+        "vertices": 23988,
+        "triangles": 47968,
+        "componentTriangles": [
+          47956,
+          12
+        ]
+      },
+      "depth": {
+        "vertices": 22712,
+        "triangles": 45420,
+        "componentTriangles": [
+          45420
+        ]
+      }
+    },
+    "mean": {
+      "mask": {
+        "iou": 0.946969777,
+        "depthMeanMM": 8.876328612,
+        "depthMeanPctDiagonal": 0.521708173,
+        "normalMeanDeg": 13.167447688
+      },
+      "depth": {
+        "iou": 0.98253758,
+        "depthMeanMM": 2.466787432,
+        "depthMeanPctDiagonal": 0.144985976,
+        "normalMeanDeg": 3.717108415
+      }
+    },
+    "views": {
+      "oblique": {
+        "yaw": 22.5,
+        "pitch": 8,
+        "mask": {
+          "iou": 0.953701384,
+          "depthMeanMM": 7.672144665,
+          "depthP95MM": 31.723256826,
+          "normalMeanDeg": 13.467012237,
+          "pixels": 68512,
+          "xor": 3326,
+          "depthMeanPctDiagonal": 0.450931996
+        },
+        "depth": {
+          "iou": 0.983567904,
+          "depthMeanMM": 1.874724243,
+          "depthP95MM": 4.36142951,
+          "normalMeanDeg": 3.498458431,
+          "pixels": 67578,
+          "xor": 1129,
+          "depthMeanPctDiagonal": 0.110187331
+        }
+      },
+      "side": {
+        "yaw": -67.5,
+        "pitch": -6,
+        "mask": {
+          "iou": 0.938442642,
+          "depthMeanMM": 11.733872498,
+          "depthP95MM": 66.858016287,
+          "normalMeanDeg": 13.60555311,
+          "pixels": 51955,
+          "xor": 3408,
+          "depthMeanPctDiagonal": 0.689660946
+        },
+        "depth": {
+          "iou": 0.982846191,
+          "depthMeanMM": 3.680808477,
+          "depthP95MM": 5.38084654,
+          "normalMeanDeg": 4.185308525,
+          "pixels": 51280,
+          "xor": 895,
+          "depthMeanPctDiagonal": 0.216340331
+        }
+      },
+      "high": {
+        "yaw": -22.5,
+        "pitch": 27,
+        "mask": {
+          "iou": 0.948765306,
+          "depthMeanMM": 7.222968674,
+          "depthP95MM": 32.445500063,
+          "normalMeanDeg": 12.429777717,
+          "pixels": 65239,
+          "xor": 3523,
+          "depthMeanPctDiagonal": 0.424531578
+        },
+        "depth": {
+          "iou": 0.981198644,
+          "depthMeanMM": 1.844829577,
+          "depthP95MM": 4.802510546,
+          "normalMeanDeg": 3.467558289,
+          "pixels": 64243,
+          "xor": 1231,
+          "depthMeanPctDiagonal": 0.108430266
+        }
+      }
+    }
+  },
+  "zheng": {
+    "centerM": [
+      0.000027955,
+      1.439828891,
+      -0.063107729
+    ],
+    "diagonalM": 5.747111862,
+    "scale": 0.080818944,
+    "originalStepMM": 30.933341409,
+    "meshes": {
+      "source": {
+        "vertices": 131636,
+        "triangles": 263268,
+        "componentTriangles": [
+          263268
+        ]
+      },
+      "mask": {
+        "vertices": 53490,
+        "triangles": 106964,
+        "componentTriangles": [
+          106880,
+          44,
+          28,
+          12
+        ]
+      },
+      "depth": {
+        "vertices": 51458,
+        "triangles": 102912,
+        "componentTriangles": [
+          102912
+        ]
+      }
+    },
+    "mean": {
+      "mask": {
+        "iou": 0.966420664,
+        "depthMeanMM": 63.505450449,
+        "depthMeanPctDiagonal": 1.10499764,
+        "normalMeanDeg": 12.691417447
+      },
+      "depth": {
+        "iou": 0.99249855,
+        "depthMeanMM": 6.28254419,
+        "depthMeanPctDiagonal": 0.109316546,
+        "normalMeanDeg": 2.708180892
+      }
+    },
+    "views": {
+      "oblique": {
+        "yaw": 22.5,
+        "pitch": 8,
+        "mask": {
+          "iou": 0.956360978,
+          "depthMeanMM": 83.506894652,
+          "depthP95MM": 345.589489563,
+          "normalMeanDeg": 13.481394597,
+          "pixels": 91562,
+          "xor": 4178,
+          "depthMeanPctDiagonal": 1.453023652
+        },
+        "depth": {
+          "iou": 0.992394732,
+          "depthMeanMM": 6.992161029,
+          "depthP95MM": 18.505927785,
+          "normalMeanDeg": 2.849338506,
+          "pixels": 90950,
+          "xor": 697,
+          "depthMeanPctDiagonal": 0.12166391
+        }
+      },
+      "side": {
+        "yaw": -67.5,
+        "pitch": -6,
+        "mask": {
+          "iou": 0.984047794,
+          "depthMeanMM": 47.224892707,
+          "depthP95MM": 205.384454307,
+          "normalMeanDeg": 13.245308764,
+          "pixels": 125842,
+          "xor": 2040,
+          "depthMeanPctDiagonal": 0.821715217
+        },
+        "depth": {
+          "iou": 0.993330316,
+          "depthMeanMM": 6.180322924,
+          "depthP95MM": 11.546430423,
+          "normalMeanDeg": 2.715066969,
+          "pixels": 125103,
+          "xor": 840,
+          "depthMeanPctDiagonal": 0.107537892
+        }
+      },
+      "high": {
+        "yaw": -22.5,
+        "pitch": 27,
+        "mask": {
+          "iou": 0.958853221,
+          "depthMeanMM": 59.784563987,
+          "depthP95MM": 189.129563277,
+          "normalMeanDeg": 11.347548981,
+          "pixels": 101439,
+          "xor": 4353,
+          "depthMeanPctDiagonal": 1.040254051
+        },
+        "depth": {
+          "iou": 0.991770601,
+          "depthMeanMM": 5.675148617,
+          "depthP95MM": 17.478763057,
+          "normalMeanDeg": 2.5601372,
+          "pixels": 100751,
+          "xor": 836,
+          "depthMeanPctDiagonal": 0.098747836
+        }
+      }
+    }
+  }
+}
