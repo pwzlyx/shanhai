@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 技术研究 · 多视图形体重建
+
+[离线实验台](outputs/Shanhai-Research-IX.html) · [狰的躯干与四肢](outputs/Shanhai-Research-IX.html#zheng) · [三列灰模、误差与复现](work/optics3/README.md) · [数据与算法调研](work/optics3/datasets.md)
+
+下载单个 HTML 可在浏览器本地重建四个对象，切换 14 组观测条件并导出静态 GLB。狰在五个留出机位的平均深度误差从 58.31 降到 20.16 毫米，前肢和胸腹之间仍有错误连接。测量来自已知模型的模拟采集。稳定试玩继续使用 V10。
+
 ## 技术研究 · 形体与成像
 
 [打开四组对照](outputs/Shanhai-Research-VIII.html) · [比较两项改进](outputs/Shanhai-Research-VIII.html#gain) · [行山者与狰的基体复验](outputs/Shanhai-Research-VIII.html#body) · [测量方法和限制](work/optics2/README.md)

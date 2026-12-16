@@ -1,0 +1,2542 @@
+{
+  "protocol": {
+    "input": "Form II 中性骨点经已知正交相机投影后四舍五入到整数像素。对应关系预知，内部及被遮挡的点仍有标记。没有自动识别，没有人工实测误差。",
+    "fit": "16 个训练机位的二维坐标线性最小二乘求三维位置，不使用深度。训练重投影对比整数像素，留出重投影对比 5 个新机位的连续真值，以二维欧氏距离计算 RMS。",
+    "sampling": "用估计骨点插值确定截面中心，沿 X 和背腹轴双向取首次穿出，忽略更远的分离表面。相连表面的外扩仍计入误差。crossings 为整条直线的交点数。",
+    "reference": "以 source 在同一估计中心的厚度为基准。deltaMM 是重建减原件，deltaPct 逐条除以该处原件厚度。all 对每个对象六处双轴共 12 条等权。locator 单列估计站位引起的原件厚度绝对偏差。",
+    "limits": "只验证已知姿势的局部厚度保留。骨点位于模型内部，理想标注结果不能证明从实际图片可以获得骨点，也不能证明原件比例正确。",
+    "resolution": 256,
+    "span": 0.48,
+    "cameraAngles": [
+      [
+        0,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        135,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        -135,
+        0
+      ],
+      [
+        -90,
+        0
+      ],
+      [
+        -45,
+        0
+      ],
+      [
+        0,
+        52
+      ],
+      [
+        90,
+        52
+      ],
+      [
+        180,
+        52
+      ],
+      [
+        -90,
+        52
+      ],
+      [
+        0,
+        -52
+      ],
+      [
+        90,
+        -52
+      ],
+      [
+        180,
+        -52
+      ],
+      [
+        -90,
+        -52
+      ]
+    ],
+    "held": [
+      [
+        31,
+        12
+      ],
+      [
+        -59,
+        -17
+      ],
+      [
+        116,
+        24
+      ],
+      [
+        -157,
+        -28
+      ],
+      [
+        11,
+        38
+      ]
+    ]
+  },
+  "human": {
+    "scale": 0.250460743,
+    "center": [
+      -0.000012472,
+      0.766164254,
+      0.052312918
+    ],
+    "files": {
+      "source": "cce0bc7bf43853e88c8ebcbca6f2b3a6a7c71c5daf2191b1615e84b5688c3ffa",
+      "mask": "2ce1bc3c3d5ff15221e8e2a42215ff0e68fa0e7f09ba0e5d29939b7e433e78a3",
+      "guided": "477001871c08abbcc853a0b5e640c15553985c14134451ade28c13c202bcc97d",
+      "lights": "e8a88a4a3f2cd02af4eaa7b1b8fb1ac256d3406f3dfac96367685fc72f3b90bb",
+      "fusion": "a1426f4b820188f2d7aeb854c989eaf9fea209de812f48f7c1b554fb00a4cd0e",
+      "dense": "21b461614fd6a866f1a370ed6bf1f65ad4605124dee3e674698e6fb5cf9bcd69"
+    },
+    "landmarks": {
+      "joints": 27,
+      "meanMM": 2.534837354,
+      "maxMM": 4.386356838,
+      "rmsMM": 2.697540348,
+      "trainingRMSPx": 0.323548221,
+      "heldRMSPx": 0.306872885,
+      "labels": {
+        "sacrum": {
+          "originalM": [
+            0,
+            0.924,
+            -0.025
+          ],
+          "estimateM": [
+            0.002129739,
+            0.925490921,
+            -0.02695288
+          ],
+          "errorMM": 3.251518458,
+          "trainingRMSPx": 0.407813704,
+          "heldRMSPx": 0.34304501
+        },
+        "lumbar": {
+          "originalM": [
+            0,
+            1.12,
+            -0.032
+          ],
+          "estimateM": [
+            0.002129739,
+            1.121779224,
+            -0.031237302
+          ],
+          "errorMM": 2.878043319,
+          "trainingRMSPx": 0.417886146,
+          "heldRMSPx": 0.267107649
+        },
+        "thorax": {
+          "originalM": [
+            0,
+            1.391,
+            -0.037
+          ],
+          "estimateM": [
+            0.002129739,
+            1.390735048,
+            -0.035507779
+          ],
+          "errorMM": 2.613945414,
+          "trainingRMSPx": 0.356707812,
+          "heldRMSPx": 0.28027366
+        },
+        "collar": {
+          "originalM": [
+            0,
+            1.47,
+            -0.026
+          ],
+          "estimateM": [
+            0.002129739,
+            1.472173292,
+            -0.02695288
+          ],
+          "errorMM": 3.188568055,
+          "trainingRMSPx": 0.38400776,
+          "heldRMSPx": 0.33414367
+        },
+        "neckBase": {
+          "originalM": [
+            0,
+            1.518,
+            -0.015
+          ],
+          "estimateM": [
+            0.002129739,
+            1.517277776,
+            -0.012988167
+          ],
+          "errorMM": 3.017427679,
+          "trainingRMSPx": 0.375465911,
+          "heldRMSPx": 0.336995794
+        },
+        "bladeR": {
+          "originalM": [
+            0.118,
+            1.405,
+            -0.069
+          ],
+          "estimateM": [
+            0.115622109,
+            1.405769876,
+            -0.070866715
+          ],
+          "errorMM": 3.1195671,
+          "trainingRMSPx": 0.150370674,
+          "heldRMSPx": 0.35226817
+        },
+        "shoulderR": {
+          "originalM": [
+            0.19,
+            1.424,
+            -0.031
+          ],
+          "estimateM": [
+            0.190610457,
+            1.422475783,
+            -0.031237302
+          ],
+          "errorMM": 1.658977996,
+          "trainingRMSPx": 0.433993233,
+          "heldRMSPx": 0.208138083
+        },
+        "elbowR": {
+          "originalM": [
+            0.263,
+            1.137,
+            0.069
+          ],
+          "estimateM": [
+            0.265598804,
+            1.136814052,
+            0.070555081
+          ],
+          "errorMM": 3.034244057,
+          "trainingRMSPx": 0.135176174,
+          "heldRMSPx": 0.322493073
+        },
+        "wristR": {
+          "originalM": [
+            0.263,
+            0.878,
+            0.175
+          ],
+          "estimateM": [
+            0.264473414,
+            0.875793412,
+            0.175492551
+          ],
+          "errorMM": 2.698626961,
+          "trainingRMSPx": 0.338476754,
+          "heldRMSPx": 0.354548683
+        },
+        "carpusR": {
+          "originalM": [
+            0.263,
+            0.838,
+            0.185
+          ],
+          "estimateM": [
+            0.264473414,
+            0.836953032,
+            0.184047451
+          ],
+          "errorMM": 2.043144701,
+          "trainingRMSPx": 0.288905276,
+          "heldRMSPx": 0.236255607
+        },
+        "fingertipsR": {
+          "originalM": [
+            0.224,
+            0.756,
+            0.185
+          ],
+          "estimateM": [
+            0.221684969,
+            0.755514788,
+            0.184047451
+          ],
+          "errorMM": 2.549931184,
+          "trainingRMSPx": 0.251852392,
+          "heldRMSPx": 0.251136804
+        },
+        "hipR": {
+          "originalM": [
+            0.088,
+            0.916,
+            -0.023
+          ],
+          "estimateM": [
+            0.086682835,
+            0.919226816,
+            -0.024817641
+          ],
+          "errorMM": 3.930786962,
+          "trainingRMSPx": 0.272686481,
+          "heldRMSPx": 0.51089277
+        },
+        "kneeR": {
+          "originalM": [
+            0.132,
+            0.49,
+            -0.061
+          ],
+          "estimateM": [
+            0.13172206,
+            0.492823069,
+            -0.063321663
+          ],
+          "errorMM": 3.665663144,
+          "trainingRMSPx": 0.138054138,
+          "heldRMSPx": 0.455115881
+        },
+        "ankleR": {
+          "originalM": [
+            0.148,
+            0.092,
+            -0.084
+          ],
+          "estimateM": [
+            0.147822012,
+            0.089389333,
+            -0.083706037
+          ],
+          "errorMM": 2.6331877,
+          "trainingRMSPx": 0.430117968,
+          "heldRMSPx": 0.319328082
+        },
+        "ballR": {
+          "originalM": [
+            0.148,
+            0.043,
+            0.026
+          ],
+          "estimateM": [
+            0.147822012,
+            0.043449309,
+            0.025515855
+          ],
+          "errorMM": 0.684072144,
+          "trainingRMSPx": 0.291428047,
+          "heldRMSPx": 0.084476656
+        },
+        "toesR": {
+          "originalM": [
+            0.138,
+            0.038,
+            0.105
+          ],
+          "estimateM": [
+            0.13915157,
+            0.036349665,
+            0.106923864
+          ],
+          "errorMM": 2.784056765,
+          "trainingRMSPx": 0.27895678,
+          "heldRMSPx": 0.343307895
+        },
+        "bladeL": {
+          "originalM": [
+            -0.118,
+            1.405,
+            -0.069
+          ],
+          "estimateM": [
+            -0.115647053,
+            1.405769876,
+            -0.070866715
+          ],
+          "errorMM": 3.100595152,
+          "trainingRMSPx": 0.150370674,
+          "heldRMSPx": 0.322372223
+        },
+        "shoulderL": {
+          "originalM": [
+            -0.19,
+            1.424,
+            -0.031
+          ],
+          "estimateM": [
+            -0.190635401,
+            1.422475783,
+            -0.031237302
+          ],
+          "errorMM": 1.668318118,
+          "trainingRMSPx": 0.433993233,
+          "heldRMSPx": 0.175658969
+        },
+        "elbowL": {
+          "originalM": [
+            -0.263,
+            1.137,
+            -0.096
+          ],
+          "estimateM": [
+            -0.264613901,
+            1.136814052,
+            -0.095521566
+          ],
+          "errorMM": 1.693561709,
+          "trainingRMSPx": 0.383151446,
+          "heldRMSPx": 0.178568043
+        },
+        "wristL": {
+          "originalM": [
+            -0.263,
+            0.878,
+            0.01
+          ],
+          "estimateM": [
+            -0.26348851,
+            0.874957872,
+            0.010541294
+          ],
+          "errorMM": 3.128287864,
+          "trainingRMSPx": 0.306039123,
+          "heldRMSPx": 0.37408866
+        },
+        "carpusL": {
+          "originalM": [
+            -0.263,
+            0.838,
+            0.02
+          ],
+          "estimateM": [
+            -0.26348851,
+            0.837788572,
+            0.019096194
+          ],
+          "errorMM": 1.048908656,
+          "trainingRMSPx": 0.31694075,
+          "heldRMSPx": 0.095719848
+        },
+        "fingertipsL": {
+          "originalM": [
+            -0.224,
+            0.756,
+            0.02
+          ],
+          "estimateM": [
+            -0.222719762,
+            0.754679248,
+            0.019096194
+          ],
+          "errorMM": 2.049453584,
+          "trainingRMSPx": 0.293770188,
+          "heldRMSPx": 0.241035634
+        },
+        "hipL": {
+          "originalM": [
+            -0.088,
+            0.916,
+            0.006
+          ],
+          "estimateM": [
+            -0.085697931,
+            0.919226816,
+            0.004121633
+          ],
+          "errorMM": 4.386356838,
+          "trainingRMSPx": 0.110258949,
+          "heldRMSPx": 0.48163736
+        },
+        "kneeL": {
+          "originalM": [
+            -0.132,
+            0.49,
+            0.079
+          ],
+          "estimateM": [
+            -0.130737157,
+            0.492823069,
+            0.079109981
+          ],
+          "errorMM": 3.094605822,
+          "trainingRMSPx": 0.236733701,
+          "heldRMSPx": 0.331691359
+        },
+        "ankleL": {
+          "originalM": [
+            -0.148,
+            0.092,
+            0.062
+          ],
+          "estimateM": [
+            -0.147846956,
+            0.089389333,
+            0.062000181
+          ],
+          "errorMM": 2.615149328,
+          "trainingRMSPx": 0.384220986,
+          "heldRMSPx": 0.3206459
+        },
+        "ballL": {
+          "originalM": [
+            -0.148,
+            0.043,
+            0.172
+          ],
+          "estimateM": [
+            -0.147846956,
+            0.043449309,
+            0.171208128
+          ],
+          "errorMM": 0.923234754,
+          "trainingRMSPx": 0.45381837,
+          "heldRMSPx": 0.102889693
+        },
+        "toesL": {
+          "originalM": [
+            -0.138,
+            0.038,
+            0.251
+          ],
+          "estimateM": [
+            -0.138166666,
+            0.037185205,
+            0.250480899
+          ],
+          "errorMM": 0.980375104,
+          "trainingRMSPx": 0.279316529,
+          "heldRMSPx": 0.097154593
+        }
+      }
+    },
+    "locator": {
+      "meanAbsThicknessMM": 0.430677191,
+      "maxAbsThicknessMM": 1.191649773
+    },
+    "byMethod": {
+      "mask": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 15.693353471,
+          "meanAbsPct": 6.650901177,
+          "biasMM": 15.693353471,
+          "maxAbsMM": 44.633067677,
+          "extraCrossings": 6
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 20.409615941,
+          "meanAbsPct": 7.986443759,
+          "biasMM": 20.409615941,
+          "maxAbsMM": 44.633067677,
+          "extraCrossings": 6
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 10.977091,
+          "meanAbsPct": 5.315358596,
+          "biasMM": 10.977091,
+          "maxAbsMM": 20.887311063,
+          "extraCrossings": 0
+        }
+      },
+      "guided": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 12.059931677,
+          "meanAbsPct": 4.96741597,
+          "biasMM": 3.253997074,
+          "maxAbsMM": 39.513146173,
+          "extraCrossings": 6
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 15.656175178,
+          "meanAbsPct": 6.112780778,
+          "biasMM": 14.281307473,
+          "maxAbsMM": 39.513146173,
+          "extraCrossings": 6
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 8.463688175,
+          "meanAbsPct": 3.822051162,
+          "biasMM": -7.773313326,
+          "maxAbsMM": 18.321715091,
+          "extraCrossings": 0
+        }
+      },
+      "lights": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 8.220119982,
+          "meanAbsPct": 3.430057041,
+          "biasMM": 8.135425897,
+          "maxAbsMM": 30.052077341,
+          "extraCrossings": 6
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 11.337935939,
+          "meanAbsPct": 4.387058576,
+          "biasMM": 11.337935939,
+          "maxAbsMM": 30.052077341,
+          "extraCrossings": 6
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 5.102304025,
+          "meanAbsPct": 2.473055506,
+          "biasMM": 4.932915855,
+          "maxAbsMM": 9.605599738,
+          "extraCrossings": 0
+        }
+      },
+      "fusion": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 7.264117867,
+          "meanAbsPct": 3.015506026,
+          "biasMM": 6.900416725,
+          "maxAbsMM": 28.517055632,
+          "extraCrossings": 6
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 10.062110636,
+          "meanAbsPct": 3.882326564,
+          "biasMM": 10.062110636,
+          "maxAbsMM": 28.517055632,
+          "extraCrossings": 6
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 4.466125097,
+          "meanAbsPct": 2.148685487,
+          "biasMM": 3.738722814,
+          "maxAbsMM": 7.430037282,
+          "extraCrossings": 0
+        }
+      },
+      "dense": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 1.12379133,
+          "meanAbsPct": 0.461192128,
+          "biasMM": -0.561474409,
+          "maxAbsMM": 3.037765334,
+          "extraCrossings": 6
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 1.223433761,
+          "meanAbsPct": 0.466485144,
+          "biasMM": -0.255215813,
+          "maxAbsMM": 2.049084923,
+          "extraCrossings": 6
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 1.024148899,
+          "meanAbsPct": 0.455899111,
+          "biasMM": -0.867733004,
+          "maxAbsMM": 3.037765334,
+          "extraCrossings": 0
+        }
+      }
+    },
+    "measurements": [
+      {
+        "from": "sacrum",
+        "to": "lumbar",
+        "t": 0.25,
+        "centreM": [
+          0.002129739,
+          0.974562997,
+          -0.028023985
+        ],
+        "centreErrorMM": 2.932880044,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 285.603467406,
+          "source": {
+            "minusMM": 144.378053552,
+            "plusMM": 140.033764081,
+            "thicknessMM": 284.411817633,
+            "crossings": 4,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 144.690755679,
+            "plusMM": 140.566161455,
+            "thicknessMM": 285.256917134,
+            "crossings": 4,
+            "deltaMM": 0.8450995,
+            "deltaPct": 0.297139376
+          },
+          "guided": {
+            "minusMM": 140.989352101,
+            "plusMM": 139.297862416,
+            "thicknessMM": 280.287214517,
+            "crossings": 4,
+            "deltaMM": -4.124603116,
+            "deltaPct": -1.450222129
+          },
+          "lights": {
+            "minusMM": 144.437764757,
+            "plusMM": 140.53449761,
+            "thicknessMM": 284.972262367,
+            "crossings": 4,
+            "deltaMM": 0.560444734,
+            "deltaPct": 0.197053955
+          },
+          "fusion": {
+            "minusMM": 144.338619395,
+            "plusMM": 140.380208309,
+            "thicknessMM": 284.718827704,
+            "crossings": 4,
+            "deltaMM": 0.30701007,
+            "deltaPct": 0.10794561
+          },
+          "dense": {
+            "minusMM": 143.566407754,
+            "plusMM": 138.796324956,
+            "thicknessMM": 282.362732711,
+            "crossings": 4,
+            "deltaMM": -2.049084923,
+            "deltaPct": -0.720464058
+          }
+        },
+        "dorsoventral": {
+          "axis": "z",
+          "sourceAtKnownMM": 232.407399435,
+          "source": {
+            "minusMM": 95.752668835,
+            "plusMM": 136.675684712,
+            "thicknessMM": 232.428353548,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 96.157480757,
+            "plusMM": 137.347036755,
+            "thicknessMM": 233.504517512,
+            "crossings": 2,
+            "deltaMM": 1.076163965,
+            "deltaPct": 0.463008901
+          },
+          "guided": {
+            "minusMM": 87.09746069,
+            "plusMM": 127.009177766,
+            "thicknessMM": 214.106638457,
+            "crossings": 2,
+            "deltaMM": -18.321715091,
+            "deltaPct": -7.882736685
+          },
+          "lights": {
+            "minusMM": 95.702641274,
+            "plusMM": 136.424890329,
+            "thicknessMM": 232.127531603,
+            "crossings": 2,
+            "deltaMM": -0.300821944,
+            "deltaPct": -0.129425666
+          },
+          "fusion": {
+            "minusMM": 95.058361448,
+            "plusMM": 135.516811486,
+            "thicknessMM": 230.575172934,
+            "crossings": 2,
+            "deltaMM": -1.853180614,
+            "deltaPct": -0.797312628
+          },
+          "dense": {
+            "minusMM": 94.055706293,
+            "plusMM": 135.334881921,
+            "thicknessMM": 229.390588214,
+            "crossings": 2,
+            "deltaMM": -3.037765334,
+            "deltaPct": -1.306968486
+          }
+        }
+      },
+      {
+        "from": "sacrum",
+        "to": "lumbar",
+        "t": 0.5,
+        "centreM": [
+          0.002129739,
+          1.023635072,
+          -0.029095091
+        ],
+        "centreErrorMM": 2.750160581,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 261.695849613,
+          "source": {
+            "minusMM": 132.498119824,
+            "plusMM": 128.238633639,
+            "thicknessMM": 260.736753463,
+            "crossings": 4,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 136.851787622,
+            "plusMM": 132.556987403,
+            "thicknessMM": 269.408775025,
+            "crossings": 4,
+            "deltaMM": 8.672021562,
+            "deltaPct": 3.325968222
+          },
+          "guided": {
+            "minusMM": 132.45985943,
+            "plusMM": 131.171178519,
+            "thicknessMM": 263.631037949,
+            "crossings": 4,
+            "deltaMM": 2.894284486,
+            "deltaPct": 1.110040854
+          },
+          "lights": {
+            "minusMM": 134.537095799,
+            "plusMM": 131.329878893,
+            "thicknessMM": 265.866974693,
+            "crossings": 4,
+            "deltaMM": 5.13022123,
+            "deltaPct": 1.967586526
+          },
+          "fusion": {
+            "minusMM": 134.179191271,
+            "plusMM": 130.68395593,
+            "thicknessMM": 264.863147201,
+            "crossings": 4,
+            "deltaMM": 4.126393739,
+            "deltaPct": 1.582589982
+          },
+          "dense": {
+            "minusMM": 131.733056006,
+            "plusMM": 127.567697052,
+            "thicknessMM": 259.300753058,
+            "crossings": 4,
+            "deltaMM": -1.436000405,
+            "deltaPct": -0.550747214
+          }
+        },
+        "dorsoventral": {
+          "axis": "z",
+          "sourceAtKnownMM": 223.350483311,
+          "source": {
+            "minusMM": 88.791870815,
+            "plusMM": 134.032323599,
+            "thicknessMM": 222.824194414,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 90.191646933,
+            "plusMM": 133.809643367,
+            "thicknessMM": 224.0012903,
+            "crossings": 2,
+            "deltaMM": 1.177095886,
+            "deltaPct": 0.528262153
+          },
+          "guided": {
+            "minusMM": 77.8763207,
+            "plusMM": 127.696346475,
+            "thicknessMM": 205.572667175,
+            "crossings": 2,
+            "deltaMM": -17.251527239,
+            "deltaPct": -7.742214567
+          },
+          "lights": {
+            "minusMM": 90.208812721,
+            "plusMM": 132.408039129,
+            "thicknessMM": 222.61685185,
+            "crossings": 2,
+            "deltaMM": -0.207342564,
+            "deltaPct": -0.093052087
+          },
+          "fusion": {
+            "minusMM": 90.087621451,
+            "plusMM": 132.407546726,
+            "thicknessMM": 222.495168178,
+            "crossings": 2,
+            "deltaMM": -0.329026236,
+            "deltaPct": -0.147661809
+          },
+          "dense": {
+            "minusMM": 88.418096806,
+            "plusMM": 132.20782643,
+            "thicknessMM": 220.625923236,
+            "crossings": 2,
+            "deltaMM": -2.198271178,
+            "deltaPct": -0.986549591
+          }
+        }
+      },
+      {
+        "from": "sacrum",
+        "to": "lumbar",
+        "t": 0.75,
+        "centreM": [
+          0.002129739,
+          1.072707148,
+          -0.030166197
+        ],
+        "centreErrorMM": 2.730781186,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 249.55535346,
+          "source": {
+            "minusMM": 126.84003945,
+            "plusMM": 122.58054786,
+            "thicknessMM": 249.42058731,
+            "crossings": 4,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 135.897658925,
+            "plusMM": 133.204691579,
+            "thicknessMM": 269.102350504,
+            "crossings": 4,
+            "deltaMM": 19.681763194,
+            "deltaPct": 7.890993846
+          },
+          "guided": {
+            "minusMM": 128.622469423,
+            "plusMM": 131.636302933,
+            "thicknessMM": 260.258772356,
+            "crossings": 4,
+            "deltaMM": 10.838185047,
+            "deltaPct": 4.345345011
+          },
+          "lights": {
+            "minusMM": 131.689492322,
+            "plusMM": 126.903604526,
+            "thicknessMM": 258.593096848,
+            "crossings": 4,
+            "deltaMM": 9.172509538,
+            "deltaPct": 3.677527039
+          },
+          "fusion": {
+            "minusMM": 130.681769918,
+            "plusMM": 125.378061065,
+            "thicknessMM": 256.059830983,
+            "crossings": 4,
+            "deltaMM": 6.639243673,
+            "deltaPct": 2.661866747
+          },
+          "dense": {
+            "minusMM": 126.351231689,
+            "plusMM": 122.118492227,
+            "thicknessMM": 248.469723916,
+            "crossings": 4,
+            "deltaMM": -0.950863394,
+            "deltaPct": -0.381228913
+          }
+        },
+        "dorsoventral": {
+          "axis": "z",
+          "sourceAtKnownMM": 205.037563769,
+          "source": {
+            "minusMM": 78.92271015,
+            "plusMM": 125.755140876,
+            "thicknessMM": 204.677851026,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 89.609515365,
+            "plusMM": 134.882535087,
+            "thicknessMM": 224.492050452,
+            "crossings": 2,
+            "deltaMM": 19.814199425,
+            "deltaPct": 9.680675914
+          },
+          "guided": {
+            "minusMM": 75.159965436,
+            "plusMM": 129.612382881,
+            "thicknessMM": 204.772348317,
+            "crossings": 2,
+            "deltaMM": 0.094497291,
+            "deltaPct": 0.046168792
+          },
+          "lights": {
+            "minusMM": 83.249113853,
+            "plusMM": 130.200315258,
+            "thicknessMM": 213.449429111,
+            "crossings": 2,
+            "deltaMM": 8.771578084,
+            "deltaPct": 4.285553146
+          },
+          "fusion": {
+            "minusMM": 82.31940842,
+            "plusMM": 129.75640876,
+            "thicknessMM": 212.07581718,
+            "crossings": 2,
+            "deltaMM": 7.397966154,
+            "deltaPct": 3.614443926
+          },
+          "dense": {
+            "minusMM": 78.048867623,
+            "plusMM": 126.776922043,
+            "thicknessMM": 204.825789666,
+            "crossings": 2,
+            "deltaMM": 0.147938639,
+            "deltaPct": 0.072278773
+          }
+        }
+      },
+      {
+        "from": "sacrum",
+        "to": "lumbar",
+        "t": 1,
+        "centreM": [
+          0.002129739,
+          1.121779224,
+          -0.031237302
+        ],
+        "centreErrorMM": 2.878043319,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 241.486678421,
+          "source": {
+            "minusMM": 123.21612198,
+            "plusMM": 118.956640981,
+            "thicknessMM": 242.172762961,
+            "crossings": 4,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 138.843677848,
+            "plusMM": 135.188797195,
+            "thicknessMM": 274.032475043,
+            "crossings": 4,
+            "deltaMM": 31.859712082,
+            "deltaPct": 13.155778417
+          },
+          "guided": {
+            "minusMM": 133.928133803,
+            "plusMM": 132.970380757,
+            "thicknessMM": 266.89851456,
+            "crossings": 4,
+            "deltaMM": 24.725751599,
+            "deltaPct": 10.209963869
+          },
+          "lights": {
+            "minusMM": 128.268427184,
+            "plusMM": 124.961635148,
+            "thicknessMM": 253.230062332,
+            "crossings": 4,
+            "deltaMM": 11.057299371,
+            "deltaPct": 4.565872411
+          },
+          "fusion": {
+            "minusMM": 127.657663928,
+            "plusMM": 123.609911536,
+            "thicknessMM": 251.267575465,
+            "crossings": 4,
+            "deltaMM": 9.094812504,
+            "deltaPct": 3.755505942
+          },
+          "dense": {
+            "minusMM": 123.583597089,
+            "plusMM": 119.417811744,
+            "thicknessMM": 243.001408833,
+            "crossings": 4,
+            "deltaMM": 0.828645872,
+            "deltaPct": 0.342171375
+          }
+        },
+        "dorsoventral": {
+          "axis": "z",
+          "sourceAtKnownMM": 203.578867867,
+          "source": {
+            "minusMM": 78.285172878,
+            "plusMM": 125.413030685,
+            "thicknessMM": 203.698203563,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 88.632338981,
+            "plusMM": 135.953175645,
+            "thicknessMM": 224.585514626,
+            "crossings": 2,
+            "deltaMM": 20.887311063,
+            "deltaPct": 10.254047752
+          },
+          "guided": {
+            "minusMM": 75.024531851,
+            "plusMM": 130.650298969,
+            "thicknessMM": 205.674830819,
+            "crossings": 2,
+            "deltaMM": 1.976627256,
+            "deltaPct": 0.97037049
+          },
+          "lights": {
+            "minusMM": 82.904269936,
+            "plusMM": 130.399533365,
+            "thicknessMM": 213.303803301,
+            "crossings": 2,
+            "deltaMM": 9.605599738,
+            "deltaPct": 4.715603559
+          },
+          "fusion": {
+            "minusMM": 81.920913509,
+            "plusMM": 129.207327336,
+            "thicknessMM": 211.128240845,
+            "crossings": 2,
+            "deltaMM": 7.430037282,
+            "deltaPct": 3.647571334
+          },
+          "dense": {
+            "minusMM": 77.24249199,
+            "plusMM": 126.016102375,
+            "thicknessMM": 203.258594365,
+            "crossings": 2,
+            "deltaMM": -0.439609197,
+            "deltaPct": -0.215813979
+          }
+        }
+      },
+      {
+        "from": "lumbar",
+        "to": "thorax",
+        "t": 0.2,
+        "centreM": [
+          0.002129739,
+          1.175570388,
+          -0.032091398
+        ],
+        "centreErrorMM": 2.690596824,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 253.33959024,
+          "source": {
+            "minusMM": 129.309366923,
+            "plusMM": 125.04989869,
+            "thicknessMM": 254.359265614,
+            "crossings": 4,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 151.638197891,
+            "plusMM": 147.3541354,
+            "thicknessMM": 298.992333291,
+            "crossings": 4,
+            "deltaMM": 44.633067677,
+            "deltaPct": 17.547254498
+          },
+          "guided": {
+            "minusMM": 151.135064219,
+            "plusMM": 142.737347567,
+            "thicknessMM": 293.872411786,
+            "crossings": 4,
+            "deltaMM": 39.513146173,
+            "deltaPct": 15.534384437
+          },
+          "lights": {
+            "minusMM": 151.645354666,
+            "plusMM": 132.765988289,
+            "thicknessMM": 284.411342955,
+            "crossings": 4,
+            "deltaMM": 30.052077341,
+            "deltaPct": 11.814815265
+          },
+          "fusion": {
+            "minusMM": 151.632184093,
+            "plusMM": 131.244137152,
+            "thicknessMM": 282.876321245,
+            "crossings": 4,
+            "deltaMM": 28.517055632,
+            "deltaPct": 11.211329598
+          },
+          "dense": {
+            "minusMM": 130.234647705,
+            "plusMM": 125.976960688,
+            "thicknessMM": 256.211608393,
+            "crossings": 4,
+            "deltaMM": 1.85234278,
+            "deltaPct": 0.728238767
+          }
+        },
+        "dorsoventral": {
+          "axis": "z",
+          "sourceAtKnownMM": 208.853825638,
+          "source": {
+            "minusMM": 84.449955878,
+            "plusMM": 124.488067665,
+            "thicknessMM": 208.938023543,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 87.778355978,
+            "plusMM": 136.646523118,
+            "thicknessMM": 224.424879096,
+            "crossings": 2,
+            "deltaMM": 15.486855554,
+            "deltaPct": 7.412176726
+          },
+          "guided": {
+            "minusMM": 75.176360994,
+            "plusMM": 130.335748436,
+            "thicknessMM": 205.51210943,
+            "crossings": 2,
+            "deltaMM": -3.425914112,
+            "deltaPct": -1.639679583
+          },
+          "lights": {
+            "minusMM": 87.575844349,
+            "plusMM": 128.731385535,
+            "thicknessMM": 216.307229884,
+            "crossings": 2,
+            "deltaMM": 7.369206341,
+            "deltaPct": 3.526981933
+          },
+          "fusion": {
+            "minusMM": 87.140420313,
+            "plusMM": 127.690820704,
+            "thicknessMM": 214.831241016,
+            "crossings": 2,
+            "deltaMM": 5.893217474,
+            "deltaPct": 2.820557682
+          },
+          "dense": {
+            "minusMM": 84.43282435,
+            "plusMM": 124.82039866,
+            "thicknessMM": 209.25322301,
+            "crossings": 2,
+            "deltaMM": 0.315199467,
+            "deltaPct": 0.150857877
+          }
+        }
+      },
+      {
+        "from": "lumbar",
+        "to": "thorax",
+        "t": 0.4,
+        "centreM": [
+          0.002129739,
+          1.229361553,
+          -0.032945493
+        ],
+        "centreErrorMM": 2.563661046,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 294.014317565,
+          "source": {
+            "minusMM": 149.160773015,
+            "plusMM": 144.90129354,
+            "thicknessMM": 294.062066555,
+            "crossings": 4,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 157.560185516,
+            "plusMM": 153.267912667,
+            "thicknessMM": 310.828098183,
+            "crossings": 6,
+            "deltaMM": 16.766031628,
+            "deltaPct": 5.701528193
+          },
+          "guided": {
+            "minusMM": 155.591992424,
+            "plusMM": 150.311154781,
+            "thicknessMM": 305.903147205,
+            "crossings": 4,
+            "deltaMM": 11.84108065,
+            "deltaPct": 4.026728367
+          },
+          "lights": {
+            "minusMM": 156.490199636,
+            "plusMM": 149.626930341,
+            "thicknessMM": 306.117129977,
+            "crossings": 4,
+            "deltaMM": 12.055063422,
+            "deltaPct": 4.099496261
+          },
+          "fusion": {
+            "minusMM": 156.946085267,
+            "plusMM": 148.804129487,
+            "thicknessMM": 305.750214754,
+            "crossings": 4,
+            "deltaMM": 11.688148199,
+            "deltaPct": 3.974721506
+          },
+          "dense": {
+            "minusMM": 149.42223617,
+            "plusMM": 144.863495575,
+            "thicknessMM": 294.285731745,
+            "crossings": 4,
+            "deltaMM": 0.22366519,
+            "deltaPct": 0.076060538
+          }
+        },
+        "dorsoventral": {
+          "axis": "z",
+          "sourceAtKnownMM": 208.787281673,
+          "source": {
+            "minusMM": 85.226676463,
+            "plusMM": 123.57922117,
+            "thicknessMM": 208.805897634,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 86.924260567,
+            "plusMM": 129.302557176,
+            "thicknessMM": 216.226817742,
+            "crossings": 2,
+            "deltaMM": 7.420920109,
+            "deltaPct": 3.553980128
+          },
+          "guided": {
+            "minusMM": 75.82573911,
+            "plusMM": 123.268310464,
+            "thicknessMM": 199.094049574,
+            "crossings": 2,
+            "deltaMM": -9.71184806,
+            "deltaPct": -4.651136855
+          },
+          "lights": {
+            "minusMM": 86.265669866,
+            "plusMM": 126.899503245,
+            "thicknessMM": 213.165173111,
+            "crossings": 2,
+            "deltaMM": 4.359275478,
+            "deltaPct": 2.087716644
+          },
+          "fusion": {
+            "minusMM": 86.26557986,
+            "plusMM": 126.433640597,
+            "thicknessMM": 212.699220457,
+            "crossings": 2,
+            "deltaMM": 3.893322823,
+            "deltaPct": 1.864565545
+          },
+          "dense": {
+            "minusMM": 84.857469321,
+            "plusMM": 123.954537889,
+            "thicknessMM": 208.81200721,
+            "crossings": 2,
+            "deltaMM": 0.006109577,
+            "deltaPct": 0.00292596
+          }
+        }
+      }
+    ]
+  },
+  "zheng": {
+    "scale": 0.080818944,
+    "center": [
+      0.000027955,
+      1.439828891,
+      -0.063107729
+    ],
+    "files": {
+      "source": "604876d11dfab59979a980f4501bc000f6faa309267402e23c486c769af151fe",
+      "mask": "12f49f71af6b17ce9b53ca1f4eaafcc28152dfa4cc8ea8685e431ca0df5b3f17",
+      "guided": "5092b693c2144acd0d802c116ed23fc5dbb8d21c1e22c12c887e3a9f8c445544",
+      "lights": "638a2620b106fe6aa306bb088e077ef026d2e45c5f05f08106330fa53348529a",
+      "fusion": "5f34de8cc1270e0fce4872713322e100b413bf025425dcffeb4b693150a6b76f",
+      "dense": "5f2b0c005761b5d0e04cf77c0126777ac68c5e08adc7fe11f1fb603c8c24b276"
+    },
+    "landmarks": {
+      "joints": 22,
+      "meanMM": 7.568933628,
+      "maxMM": 11.116000079,
+      "rmsMM": 7.812448736,
+      "trainingRMSPx": 0.322733014,
+      "heldRMSPx": 0.280856175,
+      "labels": {
+        "thorax": {
+          "originalM": [
+            0.035545712,
+            1.856136665,
+            0.020962856
+          ],
+          "estimateM": [
+            0.036666302,
+            1.848168999,
+            0.016449684
+          ],
+          "errorMM": 9.225406961,
+          "trainingRMSPx": 0.232614549,
+          "heldRMSPx": 0.324756614
+        },
+        "hipR": {
+          "originalM": [
+            0.51641282,
+            1.921417354,
+            -1.379503016
+          ],
+          "estimateM": [
+            0.517856471,
+            1.919353871,
+            -1.374053737
+          ],
+          "errorMM": 6.003060276,
+          "trainingRMSPx": 0.294661437,
+          "heldRMSPx": 0.213813559
+        },
+        "hipL": {
+          "originalM": [
+            -0.531084028,
+            1.921811241,
+            -1.347034582
+          ],
+          "estimateM": [
+            -0.527547296,
+            1.916764505,
+            -1.347541803
+          ],
+          "errorMM": 6.183469557,
+          "trainingRMSPx": 0.348103745,
+          "heldRMSPx": 0.255676527
+        },
+        "pelvis": {
+          "originalM": [
+            -0.007335604,
+            1.921614297,
+            -1.363268799
+          ],
+          "estimateM": [
+            -0.010098458,
+            1.916764505,
+            -1.367436558
+          ],
+          "errorMM": 6.965921662,
+          "trainingRMSPx": 0.370079858,
+          "heldRMSPx": 0.203016073
+        },
+        "shoulderR": {
+          "originalM": [
+            0.727769676,
+            1.950489307,
+            1.016922677
+          ],
+          "estimateM": [
+            0.733482789,
+            1.958179231,
+            1.018934384
+          ],
+          "errorMM": 9.788848535,
+          "trainingRMSPx": 0.282573731,
+          "heldRMSPx": 0.30688468
+        },
+        "elbowR": {
+          "originalM": [
+            0.757059324,
+            1.015335161,
+            0.647240596
+          ],
+          "estimateM": [
+            0.753377545,
+            1.012076104,
+            0.643835171
+          ],
+          "errorMM": 5.981126989,
+          "trainingRMSPx": 0.204528782,
+          "heldRMSPx": 0.169905673
+        },
+        "wristR": {
+          "originalM": [
+            0.671,
+            0.368,
+            1.281
+          ],
+          "estimateM": [
+            0.667181344,
+            0.362357044,
+            1.277837838
+          ],
+          "errorMM": 7.51161485,
+          "trainingRMSPx": 0.394437895,
+          "heldRMSPx": 0.225169653
+        },
+        "forePadR": {
+          "originalM": [
+            0.671,
+            0.226,
+            1.321
+          ],
+          "estimateM": [
+            0.667181344,
+            0.2199873,
+            1.317627349
+          ],
+          "errorMM": 7.880956053,
+          "trainingRMSPx": 0.276145438,
+          "heldRMSPx": 0.237236696
+        },
+        "kneeR": {
+          "originalM": [
+            0.655405646,
+            1.019895737,
+            -1.005155893
+          ],
+          "estimateM": [
+            0.660564165,
+            1.012076104,
+            -1.002442148
+          ],
+          "errorMM": 9.753019785,
+          "trainingRMSPx": 0.224807097,
+          "heldRMSPx": 0.413805408
+        },
+        "hockR": {
+          "originalM": [
+            0.604,
+            0.604,
+            -1.771
+          ],
+          "estimateM": [
+            0.610669851,
+            0.595324339,
+            -1.769047706
+          ],
+          "errorMM": 11.116000079,
+          "trainingRMSPx": 0.282704212,
+          "heldRMSPx": 0.469949876
+        },
+        "hindPadR": {
+          "originalM": [
+            0.604,
+            0.226,
+            -1.427
+          ],
+          "estimateM": [
+            0.607540296,
+            0.225166033,
+            -1.423948051
+          ],
+          "errorMM": 4.748008691,
+          "trainingRMSPx": 0.417681347,
+          "heldRMSPx": 0.167573913
+        },
+        "foreToeR": {
+          "originalM": [
+            0.692961555,
+            0.070147,
+            1.47193533
+          ],
+          "estimateM": [
+            0.687076099,
+            0.06338361,
+            1.473612619
+          ],
+          "errorMM": 9.121147199,
+          "trainingRMSPx": 0.400519489,
+          "heldRMSPx": 0.306013865
+        },
+        "hindToeR": {
+          "originalM": [
+            0.623171094,
+            0.077000004,
+            -1.306474956
+          ],
+          "estimateM": [
+            0.620774654,
+            0.08279629,
+            -1.304622737
+          ],
+          "errorMM": 6.539921639,
+          "trainingRMSPx": 0.354739612,
+          "heldRMSPx": 0.256332781
+        },
+        "shoulderL": {
+          "originalM": [
+            -0.593595622,
+            1.950986176,
+            1.057879995
+          ],
+          "estimateM": [
+            -0.590719186,
+            1.958179231,
+            1.06185345
+          ],
+          "errorMM": 8.706449512,
+          "trainingRMSPx": 0.26269607,
+          "heldRMSPx": 0.27192214
+        },
+        "elbowL": {
+          "originalM": [
+            -0.702697136,
+            1.033141613,
+            0.660772682
+          ],
+          "estimateM": [
+            -0.706914946,
+            1.03407815,
+            0.663729927
+          ],
+          "errorMM": 5.235676788,
+          "trainingRMSPx": 0.240736363,
+          "heldRMSPx": 0.183000542
+        },
+        "wristL": {
+          "originalM": [
+            -0.671,
+            0.368,
+            1.281
+          ],
+          "estimateM": [
+            -0.667125435,
+            0.362357044,
+            1.277837838
+          ],
+          "errorMM": 7.540190923,
+          "trainingRMSPx": 0.394437895,
+          "heldRMSPx": 0.287896839
+        },
+        "forePadL": {
+          "originalM": [
+            -0.671,
+            0.226,
+            1.321
+          ],
+          "estimateM": [
+            -0.667125435,
+            0.2199873,
+            1.317627349
+          ],
+          "errorMM": 7.908197634,
+          "trainingRMSPx": 0.276145438,
+          "heldRMSPx": 0.300899843
+        },
+        "kneeL": {
+          "originalM": [
+            -0.660451907,
+            1.00827509,
+            -0.999311051
+          ],
+          "estimateM": [
+            -0.657020631,
+            1.009486737,
+            -1.002442148
+          ],
+          "errorMM": 4.800573718,
+          "trainingRMSPx": 0.219653342,
+          "heldRMSPx": 0.161084386
+        },
+        "hockL": {
+          "originalM": [
+            -0.604,
+            0.604,
+            -1.771
+          ],
+          "estimateM": [
+            -0.610613942,
+            0.595324339,
+            -1.769047706
+          ],
+          "errorMM": 11.082543577,
+          "trainingRMSPx": 0.282704212,
+          "heldRMSPx": 0.376459191
+        },
+        "hindPadL": {
+          "originalM": [
+            -0.604,
+            0.226,
+            -1.427
+          ],
+          "estimateM": [
+            -0.607484387,
+            0.225166033,
+            -1.423948051
+          ],
+          "errorMM": 4.70646815,
+          "trainingRMSPx": 0.417681347,
+          "heldRMSPx": 0.157869052
+        },
+        "foreToeL": {
+          "originalM": [
+            -0.692961555,
+            0.070147,
+            1.47193533
+          ],
+          "estimateM": [
+            -0.68702019,
+            0.06338361,
+            1.473612619
+          ],
+          "errorMM": 9.157322412,
+          "trainingRMSPx": 0.400519489,
+          "heldRMSPx": 0.385520548
+        },
+        "hindToeL": {
+          "originalM": [
+            -0.623171094,
+            0.077000004,
+            -1.306474956
+          ],
+          "estimateM": [
+            -0.620718745,
+            0.08279629,
+            -1.304622737
+          ],
+          "errorMM": 6.560614818,
+          "trainingRMSPx": 0.354739612,
+          "heldRMSPx": 0.214410696
+        }
+      }
+    },
+    "locator": {
+      "meanAbsThicknessMM": 4.227065378,
+      "maxAbsThicknessMM": 8.406632423
+    },
+    "byMethod": {
+      "mask": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 71.814440719,
+          "meanAbsPct": 6.601054567,
+          "biasMM": 71.814440719,
+          "maxAbsMM": 177.966474565,
+          "extraCrossings": 0
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 80.567446604,
+          "meanAbsPct": 7.500283726,
+          "biasMM": 80.567446604,
+          "maxAbsMM": 177.966474565,
+          "extraCrossings": 0
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 63.061434835,
+          "meanAbsPct": 5.701825409,
+          "biasMM": 63.061434835,
+          "maxAbsMM": 73.317228061,
+          "extraCrossings": 0
+        }
+      },
+      "guided": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 23.373115113,
+          "meanAbsPct": 2.167192638,
+          "biasMM": 14.521134358,
+          "maxAbsMM": 65.657896456,
+          "extraCrossings": 0
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 26.906435672,
+          "meanAbsPct": 2.487654659,
+          "biasMM": 9.202474163,
+          "maxAbsMM": 65.657896456,
+          "extraCrossings": 0
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 19.839794554,
+          "meanAbsPct": 1.846730616,
+          "biasMM": 19.839794554,
+          "maxAbsMM": 48.19253603,
+          "extraCrossings": 0
+        }
+      },
+      "lights": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 29.844094664,
+          "meanAbsPct": 2.733496947,
+          "biasMM": 29.844094664,
+          "maxAbsMM": 43.767085754,
+          "extraCrossings": 0
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 36.860878033,
+          "meanAbsPct": 3.353802571,
+          "biasMM": 36.860878033,
+          "maxAbsMM": 43.609271212,
+          "extraCrossings": 0
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 22.827311295,
+          "meanAbsPct": 2.113191323,
+          "biasMM": 22.827311295,
+          "maxAbsMM": 43.767085754,
+          "extraCrossings": 0
+        }
+      },
+      "fusion": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 19.422975567,
+          "meanAbsPct": 1.782787155,
+          "biasMM": 19.422975567,
+          "maxAbsMM": 31.701769494,
+          "extraCrossings": 0
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 25.048414751,
+          "meanAbsPct": 2.277364942,
+          "biasMM": 25.048414751,
+          "maxAbsMM": 28.785700472,
+          "extraCrossings": 0
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 13.797536382,
+          "meanAbsPct": 1.288209367,
+          "biasMM": 13.797536382,
+          "maxAbsMM": 31.701769494,
+          "extraCrossings": 0
+        }
+      },
+      "dense": {
+        "all": {
+          "n": 12,
+          "meanAbsMM": 1.671750393,
+          "meanAbsPct": 0.15121588,
+          "biasMM": -0.319472616,
+          "maxAbsMM": 3.887032931,
+          "extraCrossings": 0
+        },
+        "width": {
+          "n": 6,
+          "meanAbsMM": 2.358415789,
+          "meanAbsPct": 0.214982647,
+          "biasMM": -1.062738145,
+          "maxAbsMM": 3.887032931,
+          "extraCrossings": 0
+        },
+        "dorsoventral": {
+          "n": 6,
+          "meanAbsMM": 0.985084997,
+          "meanAbsPct": 0.087449113,
+          "biasMM": 0.423792914,
+          "maxAbsMM": 1.872503347,
+          "extraCrossings": 0
+        }
+      }
+    },
+    "measurements": [
+      {
+        "from": "pelvis",
+        "to": "thorax",
+        "t": 0.5,
+        "centreM": [
+          0.013283922,
+          1.882466752,
+          -0.675493437
+        ],
+        "centreErrorMM": 7.783682075,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 1017.592950361,
+          "source": {
+            "minusMM": 506.792447351,
+            "plusMM": 507.813859918,
+            "thicknessMM": 1014.606307268,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 597.473827235,
+            "plusMM": 595.098954599,
+            "thicknessMM": 1192.572781834,
+            "crossings": 2,
+            "deltaMM": 177.966474565,
+            "deltaPct": 17.540446308
+          },
+          "guided": {
+            "minusMM": 542.007880738,
+            "plusMM": 538.256322986,
+            "thicknessMM": 1080.264203725,
+            "crossings": 2,
+            "deltaMM": 65.657896456,
+            "deltaPct": 6.471268312
+          },
+          "lights": {
+            "minusMM": 524.175512065,
+            "plusMM": 520.831517285,
+            "thicknessMM": 1045.00702935,
+            "crossings": 2,
+            "deltaMM": 30.400722081,
+            "deltaPct": 2.996307224
+          },
+          "fusion": {
+            "minusMM": 520.450726929,
+            "plusMM": 515.308805026,
+            "thicknessMM": 1035.759531955,
+            "crossings": 2,
+            "deltaMM": 21.153224687,
+            "deltaPct": 2.084870214
+          },
+          "dense": {
+            "minusMM": 508.595193801,
+            "plusMM": 509.898146398,
+            "thicknessMM": 1018.493340199,
+            "crossings": 2,
+            "deltaMM": 3.887032931,
+            "deltaPct": 0.383107507
+          }
+        },
+        "dorsoventral": {
+          "axis": "y",
+          "sourceAtKnownMM": 1025.383141716,
+          "source": {
+            "minusMM": 273.202488596,
+            "plusMM": 752.131832018,
+            "thicknessMM": 1025.334320614,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 306.541450442,
+            "plusMM": 787.29305413,
+            "thicknessMM": 1093.834504572,
+            "crossings": 2,
+            "deltaMM": 68.500183958,
+            "deltaPct": 6.680765735
+          },
+          "guided": {
+            "minusMM": 295.180353055,
+            "plusMM": 778.346503589,
+            "thicknessMM": 1073.526856644,
+            "crossings": 2,
+            "deltaMM": 48.19253603,
+            "deltaPct": 4.700177792
+          },
+          "lights": {
+            "minusMM": 302.099863621,
+            "plusMM": 767.001542746,
+            "thicknessMM": 1069.101406368,
+            "crossings": 2,
+            "deltaMM": 43.767085754,
+            "deltaPct": 4.268567322
+          },
+          "fusion": {
+            "minusMM": 296.571138516,
+            "plusMM": 760.464951592,
+            "thicknessMM": 1057.036090108,
+            "crossings": 2,
+            "deltaMM": 31.701769494,
+            "deltaPct": 3.091847104
+          },
+          "dense": {
+            "minusMM": 272.419852197,
+            "plusMM": 754.10155201,
+            "thicknessMM": 1026.521404207,
+            "crossings": 2,
+            "deltaMM": 1.187083593,
+            "deltaPct": 0.115775271
+          }
+        }
+      },
+      {
+        "from": "pelvis",
+        "to": "thorax",
+        "t": 0.6,
+        "centreM": [
+          0.017960398,
+          1.875607201,
+          -0.537104813
+        ],
+        "centreErrorMM": 8.030773888,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 1050.248564366,
+          "source": {
+            "minusMM": 522.090514564,
+            "plusMM": 521.748078603,
+            "thicknessMM": 1043.838593167,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 553.182153212,
+            "plusMM": 539.0056429,
+            "thicknessMM": 1092.187796112,
+            "crossings": 2,
+            "deltaMM": 48.349202944,
+            "deltaPct": 4.631865813
+          },
+          "guided": {
+            "minusMM": 528.756778687,
+            "plusMM": 528.042007568,
+            "thicknessMM": 1056.798786255,
+            "crossings": 2,
+            "deltaMM": 12.960193088,
+            "deltaPct": 1.24158976
+          },
+          "lights": {
+            "minusMM": 540.413334544,
+            "plusMM": 536.613665846,
+            "thicknessMM": 1077.02700039,
+            "crossings": 2,
+            "deltaMM": 33.188407223,
+            "deltaPct": 3.179457767
+          },
+          "fusion": {
+            "minusMM": 532.179607008,
+            "plusMM": 533.095858474,
+            "thicknessMM": 1065.275465481,
+            "crossings": 2,
+            "deltaMM": 21.436872314,
+            "deltaPct": 2.053657764
+          },
+          "dense": {
+            "minusMM": 521.679794248,
+            "plusMM": 521.416430049,
+            "thicknessMM": 1043.096224296,
+            "crossings": 2,
+            "deltaMM": -0.742368871,
+            "deltaPct": -0.071119125
+          }
+        },
+        "dorsoventral": {
+          "axis": "y",
+          "sourceAtKnownMM": 1041.277720332,
+          "source": {
+            "minusMM": 279.161258506,
+            "plusMM": 761.267664642,
+            "thicknessMM": 1040.428923148,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 296.571762806,
+            "plusMM": 817.174388403,
+            "thicknessMM": 1113.746151209,
+            "crossings": 2,
+            "deltaMM": 73.317228061,
+            "deltaPct": 7.046827172
+          },
+          "guided": {
+            "minusMM": 262.442577466,
+            "plusMM": 801.137178116,
+            "thicknessMM": 1063.579755582,
+            "crossings": 2,
+            "deltaMM": 23.150832434,
+            "deltaPct": 2.225123881
+          },
+          "lights": {
+            "minusMM": 294.172231168,
+            "plusMM": 775.810821256,
+            "thicknessMM": 1069.983052424,
+            "crossings": 2,
+            "deltaMM": 29.554129276,
+            "deltaPct": 2.840571674
+          },
+          "fusion": {
+            "minusMM": 286.321000616,
+            "plusMM": 769.546426416,
+            "thicknessMM": 1055.867427033,
+            "crossings": 2,
+            "deltaMM": 15.438503885,
+            "deltaPct": 1.483859545
+          },
+          "dense": {
+            "minusMM": 278.025960634,
+            "plusMM": 763.090875693,
+            "thicknessMM": 1041.116836326,
+            "crossings": 2,
+            "deltaMM": 0.687913178,
+            "deltaPct": 0.066118229
+          }
+        }
+      },
+      {
+        "from": "pelvis",
+        "to": "thorax",
+        "t": 0.7,
+        "centreM": [
+          0.022636874,
+          1.868747651,
+          -0.398716189
+        ],
+        "centreErrorMM": 8.300565236,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 1087.401519553,
+          "source": {
+            "minusMM": 540.884596198,
+            "plusMM": 538.990509802,
+            "thicknessMM": 1079.875106,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 575.036441269,
+            "plusMM": 561.702041088,
+            "thicknessMM": 1136.738482357,
+            "crossings": 2,
+            "deltaMM": 56.863376356,
+            "deltaPct": 5.265736384
+          },
+          "guided": {
+            "minusMM": 541.261087959,
+            "plusMM": 545.733067209,
+            "thicknessMM": 1086.994155168,
+            "crossings": 2,
+            "deltaMM": 7.119049167,
+            "deltaPct": 0.659247456
+          },
+          "lights": {
+            "minusMM": 565.436009868,
+            "plusMM": 555.179183379,
+            "thicknessMM": 1120.615193248,
+            "crossings": 2,
+            "deltaMM": 40.740087248,
+            "deltaPct": 3.772666582
+          },
+          "fusion": {
+            "minusMM": 555.446464075,
+            "plusMM": 551.607754549,
+            "thicknessMM": 1107.054218624,
+            "crossings": 2,
+            "deltaMM": 27.179112624,
+            "deltaPct": 2.51687556
+          },
+          "dense": {
+            "minusMM": 540.091513363,
+            "plusMM": 538.070467172,
+            "thicknessMM": 1078.161980535,
+            "crossings": 2,
+            "deltaMM": -1.713125465,
+            "deltaPct": -0.158641074
+          }
+        },
+        "dorsoventral": {
+          "axis": "y",
+          "sourceAtKnownMM": 1077.175717034,
+          "source": {
+            "minusMM": 302.082142332,
+            "plusMM": 773.68334733,
+            "thicknessMM": 1075.765489663,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 308.163862127,
+            "plusMM": 823.732582428,
+            "thicknessMM": 1131.896444555,
+            "crossings": 2,
+            "deltaMM": 56.130954892,
+            "deltaPct": 5.21776869
+          },
+          "guided": {
+            "minusMM": 278.667837081,
+            "plusMM": 807.382680223,
+            "thicknessMM": 1086.050517304,
+            "crossings": 2,
+            "deltaMM": 10.285027641,
+            "deltaPct": 0.956065959
+          },
+          "lights": {
+            "minusMM": 307.937082889,
+            "plusMM": 788.527810998,
+            "thicknessMM": 1096.464893888,
+            "crossings": 2,
+            "deltaMM": 20.699404225,
+            "deltaPct": 1.924155815
+          },
+          "fusion": {
+            "minusMM": 306.91304828,
+            "plusMM": 783.039016462,
+            "thicknessMM": 1089.952064742,
+            "crossings": 2,
+            "deltaMM": 14.186575079,
+            "deltaPct": 1.318742348
+          },
+          "dense": {
+            "minusMM": 300.450750244,
+            "plusMM": 775.463253134,
+            "thicknessMM": 1075.914003378,
+            "crossings": 2,
+            "deltaMM": 0.148513715,
+            "deltaPct": 0.013805399
+          }
+        }
+      },
+      {
+        "from": "pelvis",
+        "to": "thorax",
+        "t": 0.8,
+        "centreM": [
+          0.02731335,
+          1.8618881,
+          -0.260327565
+        ],
+        "centreErrorMM": 8.590917799,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 1124.505652034,
+          "source": {
+            "minusMM": 559.952181037,
+            "plusMM": 556.369130468,
+            "thicknessMM": 1116.321311505,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 622.053925179,
+            "plusMM": 596.938403804,
+            "thicknessMM": 1218.992328984,
+            "crossings": 2,
+            "deltaMM": 102.671017479,
+            "deltaPct": 9.197263944
+          },
+          "guided": {
+            "minusMM": 572.301226163,
+            "plusMM": 566.609676136,
+            "thicknessMM": 1138.910902299,
+            "crossings": 2,
+            "deltaMM": 22.589590794,
+            "deltaPct": 2.023574267
+          },
+          "lights": {
+            "minusMM": 585.574820425,
+            "plusMM": 574.355762292,
+            "thicknessMM": 1159.930582717,
+            "crossings": 2,
+            "deltaMM": 43.609271212,
+            "deltaPct": 3.906516051
+          },
+          "fusion": {
+            "minusMM": 575.372339007,
+            "plusMM": 569.73467297,
+            "thicknessMM": 1145.107011977,
+            "crossings": 2,
+            "deltaMM": 28.785700472,
+            "deltaPct": 2.578621422
+          },
+          "dense": {
+            "minusMM": 558.38755804,
+            "plusMM": 555.438885404,
+            "thicknessMM": 1113.826443444,
+            "crossings": 2,
+            "deltaMM": -2.494868061,
+            "deltaPct": -0.22349014
+          }
+        },
+        "dorsoventral": {
+          "axis": "y",
+          "sourceAtKnownMM": 1125.986379696,
+          "source": {
+            "minusMM": 335.764091129,
+            "plusMM": 788.464793614,
+            "thicknessMM": 1124.228884743,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 336.466811126,
+            "plusMM": 853.828503377,
+            "thicknessMM": 1190.295314503,
+            "crossings": 2,
+            "deltaMM": 66.06642976,
+            "deltaPct": 5.876599566
+          },
+          "guided": {
+            "minusMM": 309.030050295,
+            "plusMM": 834.319046883,
+            "thicknessMM": 1143.349097178,
+            "crossings": 2,
+            "deltaMM": 19.120212434,
+            "deltaPct": 1.700740187
+          },
+          "lights": {
+            "minusMM": 336.567133875,
+            "plusMM": 804.400174608,
+            "thicknessMM": 1140.967308483,
+            "crossings": 2,
+            "deltaMM": 16.73842374,
+            "deltaPct": 1.48888042
+          },
+          "fusion": {
+            "minusMM": 336.163301159,
+            "plusMM": 797.847967254,
+            "thicknessMM": 1134.011268413,
+            "crossings": 2,
+            "deltaMM": 9.78238367,
+            "deltaPct": 0.870141641
+          },
+          "dense": {
+            "minusMM": 334.113504306,
+            "plusMM": 791.987883783,
+            "thicknessMM": 1126.10138809,
+            "crossings": 2,
+            "deltaMM": 1.872503347,
+            "deltaPct": 0.166558907
+          }
+        }
+      },
+      {
+        "from": "pelvis",
+        "to": "thorax",
+        "t": 0.9,
+        "centreM": [
+          0.031989826,
+          1.85502855,
+          -0.121938941
+        ],
+        "centreErrorMM": 8.899819403,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 1160.598061731,
+          "source": {
+            "minusMM": 578.78248747,
+            "plusMM": 573.451674822,
+            "thicknessMM": 1152.234162292,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 621.322505194,
+            "plusMM": 586.725474288,
+            "thicknessMM": 1208.047979482,
+            "crossings": 2,
+            "deltaMM": 55.81381719,
+            "deltaPct": 4.843964796
+          },
+          "guided": {
+            "minusMM": 575.472652165,
+            "plusMM": 556.660838993,
+            "thicknessMM": 1132.133491158,
+            "crossings": 2,
+            "deltaMM": -20.100671134,
+            "deltaPct": -1.744495328
+          },
+          "lights": {
+            "minusMM": 603.018738217,
+            "plusMM": 586.051501571,
+            "thicknessMM": 1189.070239788,
+            "crossings": 2,
+            "deltaMM": 36.836077496,
+            "deltaPct": 3.196926345
+          },
+          "fusion": {
+            "minusMM": 595.020184784,
+            "plusMM": 584.006919478,
+            "thicknessMM": 1179.027104262,
+            "crossings": 2,
+            "deltaMM": 26.79294197,
+            "deltaPct": 2.325303558
+          },
+          "dense": {
+            "minusMM": 577.674299852,
+            "plusMM": 572.403136402,
+            "thicknessMM": 1150.077436254,
+            "crossings": 2,
+            "deltaMM": -2.156726039,
+            "deltaPct": -0.187177755
+          }
+        },
+        "dorsoventral": {
+          "axis": "y",
+          "sourceAtKnownMM": 1184.227708081,
+          "source": {
+            "minusMM": 376.381174383,
+            "plusMM": 805.798987291,
+            "thicknessMM": 1182.180161675,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 375.849868864,
+            "plusMM": 860.639584913,
+            "thicknessMM": 1236.489453777,
+            "crossings": 2,
+            "deltaMM": 54.309292102,
+            "deltaPct": 4.593994542
+          },
+          "guided": {
+            "minusMM": 348.080788739,
+            "plusMM": 842.060316684,
+            "thicknessMM": 1190.141105423,
+            "crossings": 2,
+            "deltaMM": 7.960943748,
+            "deltaPct": 0.673412057
+          },
+          "lights": {
+            "minusMM": 375.859640923,
+            "plusMM": 819.91372319,
+            "thicknessMM": 1195.773364113,
+            "crossings": 2,
+            "deltaMM": 13.593202438,
+            "deltaPct": 1.149841867
+          },
+          "fusion": {
+            "minusMM": 375.592796223,
+            "plusMM": 813.402952127,
+            "thicknessMM": 1188.99574835,
+            "crossings": 2,
+            "deltaMM": 6.815586676,
+            "deltaPct": 0.576526903
+          },
+          "dense": {
+            "minusMM": 373.262324211,
+            "plusMM": 809.248457363,
+            "thicknessMM": 1182.510781575,
+            "crossings": 2,
+            "deltaMM": 0.3306199,
+            "deltaPct": 0.027966964
+          }
+        }
+      },
+      {
+        "from": "pelvis",
+        "to": "thorax",
+        "t": 1,
+        "centreM": [
+          0.036666302,
+          1.848168999,
+          0.016449684
+        ],
+        "centreErrorMM": 9.225406961,
+        "width": {
+          "axis": "x",
+          "sourceAtKnownMM": 1193.408152111,
+          "source": {
+            "minusMM": 596.006685279,
+            "plusMM": 588.99483441,
+            "thicknessMM": 1185.001519689,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 620.639744903,
+            "plusMM": 606.102565875,
+            "thicknessMM": 1226.742310778,
+            "crossings": 2,
+            "deltaMM": 41.740791089,
+            "deltaPct": 3.52242511
+          },
+          "guided": {
+            "minusMM": 579.78879192,
+            "plusMM": 572.201514375,
+            "thicknessMM": 1151.990306295,
+            "crossings": 2,
+            "deltaMM": -33.011213394,
+            "deltaPct": -2.785752832
+          },
+          "lights": {
+            "minusMM": 617.19373403,
+            "plusMM": 604.198488597,
+            "thicknessMM": 1221.392222627,
+            "crossings": 2,
+            "deltaMM": 36.390702938,
+            "deltaPct": 3.070941457
+          },
+          "fusion": {
+            "minusMM": 610.367565564,
+            "plusMM": 599.576590564,
+            "thicknessMM": 1209.944156128,
+            "crossings": 2,
+            "deltaMM": 24.942636439,
+            "deltaPct": 2.104861135
+          },
+          "dense": {
+            "minusMM": 594.202800148,
+            "plusMM": 587.642346176,
+            "thicknessMM": 1181.845146324,
+            "crossings": 2,
+            "deltaMM": -3.156373365,
+            "deltaPct": -0.26636028
+          }
+        },
+        "dorsoventral": {
+          "axis": "y",
+          "sourceAtKnownMM": 1254.966759139,
+          "source": {
+            "minusMM": 422.629107027,
+            "plusMM": 829.603654824,
+            "thicknessMM": 1252.232761851,
+            "crossings": 2,
+            "deltaMM": 0,
+            "deltaPct": 0
+          },
+          "mask": {
+            "minusMM": 421.525476341,
+            "plusMM": 890.751805747,
+            "thicknessMM": 1312.277282088,
+            "crossings": 2,
+            "deltaMM": 60.044520237,
+            "deltaPct": 4.79499675
+          },
+          "guided": {
+            "minusMM": 391.103591305,
+            "plusMM": 871.458385579,
+            "thicknessMM": 1262.561976884,
+            "crossings": 2,
+            "deltaMM": 10.329215033,
+            "deltaPct": 0.824863823
+          },
+          "lights": {
+            "minusMM": 421.563001803,
+            "plusMM": 843.281382385,
+            "thicknessMM": 1264.844384189,
+            "crossings": 2,
+            "deltaMM": 12.611622338,
+            "deltaPct": 1.00713084
+          },
+          "fusion": {
+            "minusMM": 421.501112029,
+            "plusMM": 835.592049311,
+            "thicknessMM": 1257.09316134,
+            "crossings": 2,
+            "deltaMM": 4.860399489,
+            "deltaPct": 0.388138662
+          },
+          "dense": {
+            "minusMM": 418.96135971,
+            "plusMM": 831.587525889,
+            "thicknessMM": 1250.548885599,
+            "crossings": 2,
+            "deltaMM": -1.683876252,
+            "deltaPct": -0.134469909
+          }
+        }
+      }
+    ]
+  }
+}

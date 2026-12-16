@@ -1,0 +1,20 @@
+[
+  {
+    "id": "r9-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "researchRole": "research_tech",
+    "version": "第九期",
+    "date": "2026-12-16",
+    "title": "用多视角图像和少量深度点重建形体",
+    "summary": "切换头部、行山者、狰与独立扫描件。浏览器现场求解三维网格，可同步旋转、看法线、检查留出机位误差并导出 GLB。仅验证结构恢复，试玩保持 V10。",
+    "ask": "切换狰的侧面与后侧，比较轮廓重建、联合重建和最右侧的基体。失真的部分在原件中是否已经存在？",
+    "cover": "work/optics3/cover.png",
+    "links": [
+      {"label":"多视图重建实验台","path":"outputs/Shanhai-Research-IX.html"},
+      {"label":"证据、原理和复现","path":"work/optics3/README.md"},
+      {"label":"2025–2026 数据筛选","path":"work/optics3/datasets.md"},
+      {"label":"第八期四组对照","path":"outputs/Shanhai-Research-VIII.html"}
+    ]
+  }
+]

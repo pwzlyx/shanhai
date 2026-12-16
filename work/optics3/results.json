@@ -1,0 +1,5040 @@
+{
+  "cameraAngles": [
+    [
+      0,
+      0
+    ],
+    [
+      45,
+      0
+    ],
+    [
+      90,
+      0
+    ],
+    [
+      135,
+      0
+    ],
+    [
+      180,
+      0
+    ],
+    [
+      -135,
+      0
+    ],
+    [
+      -90,
+      0
+    ],
+    [
+      -45,
+      0
+    ],
+    [
+      0,
+      52
+    ],
+    [
+      90,
+      52
+    ],
+    [
+      180,
+      52
+    ],
+    [
+      -90,
+      52
+    ],
+    [
+      0,
+      -52
+    ],
+    [
+      90,
+      -52
+    ],
+    [
+      180,
+      -52
+    ],
+    [
+      -90,
+      -52
+    ]
+  ],
+  "held": [
+    [
+      31,
+      12
+    ],
+    [
+      -59,
+      -17
+    ],
+    [
+      116,
+      24
+    ],
+    [
+      -157,
+      -28
+    ],
+    [
+      11,
+      38
+    ]
+  ],
+  "standardSeed": 28311,
+  "span": 0.48,
+  "resolution": 256,
+  "conditions": {
+    "mask": {
+      "views": 0,
+      "stride": 0,
+      "method": "hull"
+    },
+    "dense": {
+      "views": 16,
+      "stride": 1,
+      "method": "sample"
+    },
+    "eight": {
+      "views": 8,
+      "stride": 1,
+      "method": "sample"
+    },
+    "four": {
+      "views": 4,
+      "stride": 1,
+      "method": "sample"
+    },
+    "coarse": {
+      "views": 16,
+      "stride": 8,
+      "method": "sample"
+    },
+    "sparse": {
+      "views": 16,
+      "stride": 16,
+      "method": "sample"
+    },
+    "noise": {
+      "views": 16,
+      "stride": 16,
+      "method": "sample",
+      "noise": true
+    },
+    "guided": {
+      "views": 16,
+      "stride": 16,
+      "method": "integrate",
+      "noImages": true,
+      "noise": true
+    },
+    "lights": {
+      "views": 0,
+      "stride": 0,
+      "method": "integrate"
+    },
+    "fusion": {
+      "views": 16,
+      "stride": 16,
+      "method": "integrate",
+      "noise": true
+    },
+    "clean": {
+      "views": 16,
+      "stride": 16,
+      "method": "integrate"
+    },
+    "cast": {
+      "views": 16,
+      "stride": 16,
+      "method": "integrate",
+      "noise": true,
+      "cast": true
+    },
+    "compact": {
+      "views": 4,
+      "stride": 16,
+      "method": "integrate",
+      "noise": true,
+      "lit": 4
+    },
+    "few": {
+      "views": 4,
+      "stride": 16,
+      "method": "integrate",
+      "noise": true
+    }
+  },
+  "targets": {
+    "head": {
+      "id": "head",
+      "scale": 1,
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "diagonal": 0.5491761940411767,
+      "records": {
+        "mask": {
+          "counts": {
+            "total": 262742,
+            "readings": 0,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 113788,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 113788,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9745326838110343,
+              "depthMeanMM": 3.501951710037306,
+              "normalMeanDeg": 13.191851675432076,
+              "depthP95MM": 13.411343097686768
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9688062457633061,
+              "depthMeanMM": 3.365389710535786,
+              "normalMeanDeg": 12.12476450081169,
+              "depthP95MM": 12.496747076511383
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9689659955153841,
+              "depthMeanMM": 3.078910062516835,
+              "normalMeanDeg": 9.657533095123169,
+              "depthP95MM": 13.676568865776062
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9696179409304987,
+              "depthMeanMM": 2.328494205413632,
+              "normalMeanDeg": 9.026481453525346,
+              "depthP95MM": 7.8857652842998505
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9728279396078691,
+              "depthMeanMM": 3.8896201928575516,
+              "normalMeanDeg": 12.325119947754933,
+              "depthP95MM": 12.830816209316254
+            }
+          ],
+          "mean": {
+            "iou": 0.9709501611256185,
+            "depthMeanMM": 3.2328731762722223,
+            "normalMeanDeg": 11.265150134529442,
+            "depthP95MM": 12.060248106718063
+          }
+        },
+        "dense": {
+          "counts": {
+            "total": 262742,
+            "readings": 262742,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 112372,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 112372,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9945037068023891,
+              "depthMeanMM": 0.3273757947576303,
+              "normalMeanDeg": 3.027049924786144,
+              "depthP95MM": 0.9977072477340698
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9945977884696547,
+              "depthMeanMM": 0.45320750528613196,
+              "normalMeanDeg": 3.314268131762689,
+              "depthP95MM": 1.5714727342128754
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9943482615538703,
+              "depthMeanMM": 0.3470476128134858,
+              "normalMeanDeg": 2.425414179120742,
+              "depthP95MM": 1.073202583938837
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.994635850212071,
+              "depthMeanMM": 0.4503679584008153,
+              "normalMeanDeg": 3.5537947199815494,
+              "depthP95MM": 1.3797618448734283
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9923652914403172,
+              "depthMeanMM": 0.3620948514903003,
+              "normalMeanDeg": 2.7856129243839636,
+              "depthP95MM": 0.8903816342353821
+            }
+          ],
+          "mean": {
+            "iou": 0.9940901796956606,
+            "depthMeanMM": 0.3880187445496728,
+            "normalMeanDeg": 3.021227976007018,
+            "depthP95MM": 1.1825052089989185
+          }
+        },
+        "eight": {
+          "counts": {
+            "total": 262742,
+            "readings": 128406,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 112436,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 112436,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9953521339514995,
+              "depthMeanMM": 0.26865559170404635,
+              "normalMeanDeg": 2.945221073719864,
+              "depthP95MM": 0.8479617536067963
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9950078379356083,
+              "depthMeanMM": 0.44920743358443466,
+              "normalMeanDeg": 3.4560314469563838,
+              "depthP95MM": 1.7525851726531982
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9949563599942767,
+              "depthMeanMM": 0.29053555616837284,
+              "normalMeanDeg": 2.4217875355398957,
+              "depthP95MM": 0.9489879012107849
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9951915443761482,
+              "depthMeanMM": 0.45362213082573755,
+              "normalMeanDeg": 3.855702627010971,
+              "depthP95MM": 1.475498080253601
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9931334349765656,
+              "depthMeanMM": 0.2952434471655573,
+              "normalMeanDeg": 2.7526268434139887,
+              "depthP95MM": 0.7459670305252075
+            }
+          ],
+          "mean": {
+            "iou": 0.9947282622468198,
+            "depthMeanMM": 0.3514528318896297,
+            "normalMeanDeg": 3.0862739053282207,
+            "depthP95MM": 1.1541999876499176
+          }
+        },
+        "four": {
+          "counts": {
+            "total": 262742,
+            "readings": 62640,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 112504,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 112504,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9957826006134399,
+              "depthMeanMM": 0.24587325862572815,
+              "normalMeanDeg": 2.960218808925045,
+              "depthP95MM": 0.8036419749259949
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9954420489075387,
+              "depthMeanMM": 0.4306575788858188,
+              "normalMeanDeg": 3.4313291946209694,
+              "depthP95MM": 1.7553437501192093
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9953498354557161,
+              "depthMeanMM": 0.2688999868149515,
+              "normalMeanDeg": 2.4449251099570435,
+              "depthP95MM": 0.9016990661621094
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9955884687790605,
+              "depthMeanMM": 0.44146083134426906,
+              "normalMeanDeg": 3.863635166673291,
+              "depthP95MM": 1.4757364988327026
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9935175669418501,
+              "depthMeanMM": 0.27125608216346603,
+              "normalMeanDeg": 2.758643931509512,
+              "depthP95MM": 0.7093623280525208
+            }
+          ],
+          "mean": {
+            "iou": 0.9951361041395211,
+            "depthMeanMM": 0.33162954756684665,
+            "normalMeanDeg": 3.091750442337172,
+            "depthP95MM": 1.1291567236185074
+          }
+        },
+        "coarse": {
+          "counts": {
+            "total": 262742,
+            "readings": 4060,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 108452,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 108452,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9756443328917707,
+              "depthMeanMM": 2.50213057202138,
+              "normalMeanDeg": 8.409619787019484,
+              "depthP95MM": 7.739081978797913
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9714960933732034,
+              "depthMeanMM": 2.540146766981993,
+              "normalMeanDeg": 7.535809794574501,
+              "depthP95MM": 7.139325141906738
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9716465959222607,
+              "depthMeanMM": 2.283995851754559,
+              "normalMeanDeg": 5.534468147496836,
+              "depthP95MM": 6.922535598278046
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9682237267376587,
+              "depthMeanMM": 2.1713936596222148,
+              "normalMeanDeg": 5.586233576523078,
+              "depthP95MM": 5.3763845935463905
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9575583036873906,
+              "depthMeanMM": 2.80843184260785,
+              "normalMeanDeg": 7.52240466030276,
+              "depthP95MM": 7.628031075000763
+            }
+          ],
+          "mean": {
+            "iou": 0.9689138105224568,
+            "depthMeanMM": 2.4612197385976,
+            "normalMeanDeg": 6.917707193183331,
+            "depthP95MM": 6.96107167750597
+          }
+        },
+        "sparse": {
+          "counts": {
+            "total": 262742,
+            "readings": 1044,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 106040,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 106040,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9293740340928898,
+              "depthMeanMM": 7.353760744864746,
+              "normalMeanDeg": 16.934665819244685,
+              "depthP95MM": 23.062095046043396
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9247981684540306,
+              "depthMeanMM": 7.557493318263833,
+              "normalMeanDeg": 15.493935421530521,
+              "depthP95MM": 25.99991112947464
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9240112522945622,
+              "depthMeanMM": 6.016772564465996,
+              "normalMeanDeg": 10.400203757670356,
+              "depthP95MM": 16.24654233455658
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9002551454328968,
+              "depthMeanMM": 6.230776325782102,
+              "normalMeanDeg": 11.598110712666536,
+              "depthP95MM": 14.418184757232666
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8806324110671937,
+              "depthMeanMM": 7.0518180574436595,
+              "normalMeanDeg": 14.30150718930253,
+              "depthP95MM": 18.064461648464203
+            }
+          ],
+          "mean": {
+            "iou": 0.9118142022683147,
+            "depthMeanMM": 6.842124202164068,
+            "normalMeanDeg": 13.745684580082926,
+            "depthP95MM": 19.558238983154297
+          }
+        },
+        "noise": {
+          "counts": {
+            "total": 262742,
+            "readings": 1044,
+            "spikes": 22,
+            "images": 0
+          },
+          "before": {
+            "triangles": 106752,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 106752,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9267479287465576,
+              "depthMeanMM": 7.367175703823904,
+              "normalMeanDeg": 17.27022999302728,
+              "depthP95MM": 23.05641956627369
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9247614917606245,
+              "depthMeanMM": 7.9327323480679315,
+              "normalMeanDeg": 15.892021555459399,
+              "depthP95MM": 27.171052992343903
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9225709587474084,
+              "depthMeanMM": 6.250598912741336,
+              "normalMeanDeg": 10.846861277782262,
+              "depthP95MM": 16.498155891895294
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.8977888649506747,
+              "depthMeanMM": 6.795812893020687,
+              "normalMeanDeg": 12.308886095944409,
+              "depthP95MM": 15.529036521911621
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8779022495257024,
+              "depthMeanMM": 7.18364418440584,
+              "normalMeanDeg": 14.871244857054016,
+              "depthP95MM": 17.99418032169342
+            }
+          ],
+          "mean": {
+            "iou": 0.9099542987461934,
+            "depthMeanMM": 7.105992808411941,
+            "normalMeanDeg": 14.237848755853474,
+            "depthP95MM": 20.049769058823586
+          }
+        },
+        "guided": {
+          "counts": {
+            "total": 262742,
+            "readings": 1044,
+            "spikes": 22,
+            "images": 0
+          },
+          "before": {
+            "triangles": 110876,
+            "components": 2,
+            "smallFaces": 12,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 110864,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9814339849346088,
+              "depthMeanMM": 2.699541909984929,
+              "normalMeanDeg": 11.616425089886874,
+              "depthP95MM": 9.433828294277191
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9795457801977361,
+              "depthMeanMM": 2.5165908421455296,
+              "normalMeanDeg": 10.433236885713626,
+              "depthP95MM": 7.947515696287155
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9810908231401052,
+              "depthMeanMM": 2.2469032902314785,
+              "normalMeanDeg": 7.709020722667631,
+              "depthP95MM": 8.09046532958746
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9773202364629459,
+              "depthMeanMM": 1.7419480553469435,
+              "normalMeanDeg": 7.158885442603054,
+              "depthP95MM": 4.913607612252235
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9753242822068007,
+              "depthMeanMM": 2.9284463620336743,
+              "normalMeanDeg": 10.680268793473624,
+              "depthP95MM": 8.961498737335205
+            }
+          ],
+          "mean": {
+            "iou": 0.9789430213884394,
+            "depthMeanMM": 2.426686091948511,
+            "normalMeanDeg": 9.51956738686896,
+            "depthP95MM": 7.869383133947849
+          }
+        },
+        "lights": {
+          "counts": {
+            "total": 262742,
+            "readings": 0,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 111944,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 111944,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9912945834249794,
+              "depthMeanMM": 1.391977836618016,
+              "normalMeanDeg": 4.908948400793755,
+              "depthP95MM": 3.9102621376514435
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9876600949776946,
+              "depthMeanMM": 1.3884666142968294,
+              "normalMeanDeg": 4.861670622447244,
+              "depthP95MM": 3.9783641695976257
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9888708280436149,
+              "depthMeanMM": 1.2534264351490174,
+              "normalMeanDeg": 3.759646393016655,
+              "depthP95MM": 4.1957758367061615
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9874727730314761,
+              "depthMeanMM": 1.1009539758580613,
+              "normalMeanDeg": 3.6362086777426383,
+              "depthP95MM": 3.1666457653045654
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9836607554511003,
+              "depthMeanMM": 1.3859174118804678,
+              "normalMeanDeg": 4.539592668981603,
+              "depthP95MM": 3.388449549674988
+            }
+          ],
+          "mean": {
+            "iou": 0.9877918069857732,
+            "depthMeanMM": 1.3041484547604782,
+            "normalMeanDeg": 4.341213352596379,
+            "depthP95MM": 3.727899491786957
+          }
+        },
+        "fusion": {
+          "counts": {
+            "total": 262742,
+            "readings": 1044,
+            "spikes": 22,
+            "images": 128
+          },
+          "before": {
+            "triangles": 111460,
+            "components": 3,
+            "smallFaces": 24,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 111436,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9908784959962864,
+              "depthMeanMM": 1.0974649051262373,
+              "normalMeanDeg": 3.9899326526462464,
+              "depthP95MM": 3.0623525381088257
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9887778298993253,
+              "depthMeanMM": 1.079504363853656,
+              "normalMeanDeg": 3.863905892763178,
+              "depthP95MM": 3.0054450035095215
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9891270728747829,
+              "depthMeanMM": 0.9081582372635436,
+              "normalMeanDeg": 2.833847777792166,
+              "depthP95MM": 3.2363533973693848
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9877595851167426,
+              "depthMeanMM": 0.8659253264128517,
+              "normalMeanDeg": 2.8389680254188594,
+              "depthP95MM": 2.3996829986572266
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9829965722532924,
+              "depthMeanMM": 0.9914668489217108,
+              "normalMeanDeg": 3.543592465463447,
+              "depthP95MM": 2.511918544769287
+            }
+          ],
+          "mean": {
+            "iou": 0.987907911228086,
+            "depthMeanMM": 0.9885039363155999,
+            "normalMeanDeg": 3.4140493628167787,
+            "depthP95MM": 2.843150496482849
+          }
+        },
+        "clean": {
+          "counts": {
+            "total": 262742,
+            "readings": 1044,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 111564,
+            "components": 2,
+            "smallFaces": 12,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 111552,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9912879051530127,
+              "depthMeanMM": 1.0903889747713789,
+              "normalMeanDeg": 3.9276304470341543,
+              "depthP95MM": 3.0132755637168884
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.989010989010989,
+              "depthMeanMM": 1.1029272447089102,
+              "normalMeanDeg": 3.924152923133998,
+              "depthP95MM": 3.044912125915289
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9897971317811021,
+              "depthMeanMM": 0.9387015802987914,
+              "normalMeanDeg": 2.8702535429565326,
+              "depthP95MM": 3.1564049422740936
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9878019801980198,
+              "depthMeanMM": 0.9002453266718724,
+              "normalMeanDeg": 2.9242635475937777,
+              "depthP95MM": 2.3763254284858704
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9829490386999347,
+              "depthMeanMM": 1.001252835104564,
+              "normalMeanDeg": 3.544660729784011,
+              "depthP95MM": 2.522926777601242
+            }
+          ],
+          "mean": {
+            "iou": 0.9881694089686116,
+            "depthMeanMM": 1.0067031923111034,
+            "normalMeanDeg": 3.438192238100495,
+            "depthP95MM": 2.8227689675986767
+          }
+        },
+        "cast": {
+          "counts": {
+            "total": 262742,
+            "readings": 1044,
+            "spikes": 22,
+            "images": 128
+          },
+          "before": {
+            "triangles": 112080,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 112080,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9909640301121667,
+              "depthMeanMM": 1.182787954933125,
+              "normalMeanDeg": 4.462266384564789,
+              "depthP95MM": 3.2968670129776
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9889145385466263,
+              "depthMeanMM": 1.1661890131858414,
+              "normalMeanDeg": 4.401928204554188,
+              "depthP95MM": 3.232903778553009
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9895113626904187,
+              "depthMeanMM": 0.9768670764459609,
+              "normalMeanDeg": 3.03585036220629,
+              "depthP95MM": 3.478115424513817
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9888621005806649,
+              "depthMeanMM": 0.9289105536765683,
+              "normalMeanDeg": 3.1428555417156385,
+              "depthP95MM": 2.4580061435699463
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9848643653289155,
+              "depthMeanMM": 1.1278546687733926,
+              "normalMeanDeg": 4.0191340793655845,
+              "depthP95MM": 2.9526501893997192
+            }
+          ],
+          "mean": {
+            "iou": 0.9886232794517584,
+            "depthMeanMM": 1.0765218534029777,
+            "normalMeanDeg": 3.812406914481298,
+            "depthP95MM": 3.0837085098028183
+          }
+        },
+        "compact": {
+          "counts": {
+            "total": 262742,
+            "readings": 251,
+            "spikes": 6,
+            "images": 32
+          },
+          "before": {
+            "triangles": 114988,
+            "components": 6,
+            "smallFaces": 228,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 114760,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9853277680039555,
+              "depthMeanMM": 2.2316989449892133,
+              "normalMeanDeg": 8.921001836146452,
+              "depthP95MM": 10.665271314792335
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9834963033627474,
+              "depthMeanMM": 2.1537407474147416,
+              "normalMeanDeg": 8.119068772381317,
+              "depthP95MM": 9.221471846103668
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9848347053751757,
+              "depthMeanMM": 1.890597434743968,
+              "normalMeanDeg": 5.969586579367015,
+              "depthP95MM": 9.798595681786537
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9815036533921159,
+              "depthMeanMM": 1.4562434571697422,
+              "normalMeanDeg": 5.387260214348922,
+              "depthP95MM": 5.382457748055458
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9812897467365838,
+              "depthMeanMM": 2.4019668503319225,
+              "normalMeanDeg": 8.157109445506576,
+              "depthP95MM": 9.403035044670105
+            }
+          ],
+          "mean": {
+            "iou": 0.9832904353741156,
+            "depthMeanMM": 2.0268494869299176,
+            "normalMeanDeg": 7.310805369550057,
+            "depthP95MM": 8.89416632708162
+          }
+        },
+        "few": {
+          "counts": {
+            "total": 262742,
+            "readings": 251,
+            "spikes": 6,
+            "images": 128
+          },
+          "before": {
+            "triangles": 111812,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 111812,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9920019473519491,
+              "depthMeanMM": 1.2237379947347284,
+              "normalMeanDeg": 4.353113339158298,
+              "depthP95MM": 3.396846354007721
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9887281292059219,
+              "depthMeanMM": 1.2791678645494529,
+              "normalMeanDeg": 4.46117250966111,
+              "depthP95MM": 3.6405734717845917
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9893288335393098,
+              "depthMeanMM": 1.0508130399263202,
+              "normalMeanDeg": 3.300760481486809,
+              "depthP95MM": 3.5552941262722015
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9896064238859986,
+              "depthMeanMM": 0.9942112064855996,
+              "normalMeanDeg": 3.282502076655339,
+              "depthP95MM": 2.799980342388153
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9854354168309359,
+              "depthMeanMM": 1.2005254787337196,
+              "normalMeanDeg": 3.9943668483538146,
+              "depthP95MM": 2.789851278066635
+            }
+          ],
+          "mean": {
+            "iou": 0.989020150162823,
+            "depthMeanMM": 1.149691116885964,
+            "normalMeanDeg": 3.878383051063074,
+            "depthP95MM": 3.2365091145038605
+          }
+        }
+      },
+      "geometries": {
+        "source": {
+          "vertices": 9279,
+          "triangles": 17684,
+          "hash": "cc066f677164c10924dfd6275eb1f1e4dc2f3caca1402fe4c4faa65d44073374"
+        },
+        "mask": {
+          "vertices": 56896,
+          "triangles": 113788,
+          "hash": "797e6435e36e0f433daa5dcf34ceea60b3ed11dc1cc8c1f95e0e65d36c126acf"
+        },
+        "dense": {
+          "vertices": 56188,
+          "triangles": 112372,
+          "hash": "49449a30d0fca10b9240cc9b1638633d56faac3b40cff5fd878725286d7f9123"
+        },
+        "eight": {
+          "vertices": 56220,
+          "triangles": 112436,
+          "hash": "b05e67145af48de43d11917512a3d38e682572e450a9e2e52d935996b667ec99"
+        },
+        "four": {
+          "vertices": 56254,
+          "triangles": 112504,
+          "hash": "3764710fd571f42410e75ae79f3de97b80756b344b3981bb6c620b38e6a66145"
+        },
+        "coarse": {
+          "vertices": 54228,
+          "triangles": 108452,
+          "hash": "6fd460f3d55ce746ccdff8472c69703b6e80553ece86e2fc4814aa2f39d5b4c0"
+        },
+        "sparse": {
+          "vertices": 53022,
+          "triangles": 106040,
+          "hash": "38e14c73b296899cf07621f34b0e54f2e1d9ab2b4f92710534fd40ab6dc8eb34"
+        },
+        "noise": {
+          "vertices": 53378,
+          "triangles": 106752,
+          "hash": "331ffcbb2b81e2a740382fd9323effe7cd6f5f2bca82e154653384249e0a3a28"
+        },
+        "guided": {
+          "vertices": 55434,
+          "triangles": 110864,
+          "hash": "1fa8d7d41b3414bcffa1c3952303ef4ea443234b84d1e75bb188c31d03e1fcfc"
+        },
+        "lights": {
+          "vertices": 55974,
+          "triangles": 111944,
+          "hash": "9b26c869133c1e8cb10621414c910ba18257531f37881c76ffa561f531e11f80"
+        },
+        "fusion": {
+          "vertices": 55720,
+          "triangles": 111436,
+          "hash": "3f0871719730c99e51a4f2afacccc9c61a229862b8202fe28ad3f9dd3e66e537"
+        },
+        "clean": {
+          "vertices": 55776,
+          "triangles": 111552,
+          "hash": "5782b90919c35d99d5b798cf5f1850f8241137d0136bd943caa44052a8079bd1"
+        },
+        "cast": {
+          "vertices": 56042,
+          "triangles": 112080,
+          "hash": "01553bb60179c80b4254d5cab7318d3fbf577922e2cb49645b72f84e331a72c7"
+        },
+        "compact": {
+          "vertices": 57382,
+          "triangles": 114760,
+          "hash": "4ee39360298bed47a82b1cdd060e70ef36ab935313659b6a3eb69f974271edbd"
+        },
+        "few": {
+          "vertices": 55908,
+          "triangles": 111812,
+          "hash": "f6435d66532dab0289a23287e3846655615c62c132a0a597ffbcc3a29c7e9de5"
+        }
+      },
+      "repeat": {
+        "1199": {
+          "guided": {
+            "iou": 0.9792762470452832,
+            "depthMeanMM": 2.409427827713329,
+            "normalMeanDeg": 9.5205688048635,
+            "depthP95MM": 7.863142713904381,
+            "spikes": 19,
+            "triangles": 110876,
+            "removed": 0
+          },
+          "lights": {
+            "iou": 0.9877982267257639,
+            "depthMeanMM": 1.303495460276464,
+            "normalMeanDeg": 4.3417111091853355,
+            "depthP95MM": 3.72217521071434,
+            "spikes": 0,
+            "triangles": 111976,
+            "removed": 0
+          },
+          "fusion": {
+            "iou": 0.9880090432902714,
+            "depthMeanMM": 1.0007160118366611,
+            "normalMeanDeg": 3.4015917748676747,
+            "depthP95MM": 2.8597602620720863,
+            "spikes": 19,
+            "triangles": 111572,
+            "removed": 0
+          },
+          "few": {
+            "iou": 0.989218609535706,
+            "depthMeanMM": 1.153353242210183,
+            "normalMeanDeg": 3.9024136617255265,
+            "depthP95MM": 3.2599441707134247,
+            "spikes": 8,
+            "triangles": 111892,
+            "removed": 0
+          }
+        },
+        "19879": {
+          "guided": {
+            "iou": 0.9783444288340606,
+            "depthMeanMM": 2.4243952648342493,
+            "normalMeanDeg": 9.576824810146206,
+            "depthP95MM": 7.887192536145449,
+            "spikes": 19,
+            "triangles": 110944,
+            "removed": 12
+          },
+          "lights": {
+            "iou": 0.9877672318871087,
+            "depthMeanMM": 1.3077698588436966,
+            "normalMeanDeg": 4.34627041537817,
+            "depthP95MM": 3.7267185747623444,
+            "spikes": 0,
+            "triangles": 111968,
+            "removed": 0
+          },
+          "fusion": {
+            "iou": 0.9870548858860785,
+            "depthMeanMM": 1.0632418156819656,
+            "normalMeanDeg": 3.5200283542603095,
+            "depthP95MM": 3.001314157154411,
+            "spikes": 19,
+            "triangles": 111436,
+            "removed": 24
+          },
+          "few": {
+            "iou": 0.9884553563835097,
+            "depthMeanMM": 1.1720431776528435,
+            "normalMeanDeg": 3.8903792395789787,
+            "depthP95MM": 3.3288028091192245,
+            "spikes": 4,
+            "triangles": 111812,
+            "removed": 0
+          }
+        },
+        "45317": {
+          "guided": {
+            "iou": 0.9781594585331559,
+            "depthMeanMM": 2.515549634222155,
+            "normalMeanDeg": 9.616857055763656,
+            "depthP95MM": 7.945981435477734,
+            "spikes": 34,
+            "triangles": 110600,
+            "removed": 12
+          },
+          "lights": {
+            "iou": 0.9877876399689196,
+            "depthMeanMM": 1.3043956597139714,
+            "normalMeanDeg": 4.340426382827686,
+            "depthP95MM": 3.728524094913155,
+            "spikes": 0,
+            "triangles": 111968,
+            "removed": 0
+          },
+          "fusion": {
+            "iou": 0.98700448553921,
+            "depthMeanMM": 1.0160682339576261,
+            "normalMeanDeg": 3.405802544846781,
+            "depthP95MM": 2.9030997306108475,
+            "spikes": 34,
+            "triangles": 111388,
+            "removed": 12
+          },
+          "few": {
+            "iou": 0.9890443117174792,
+            "depthMeanMM": 1.1543666936407642,
+            "normalMeanDeg": 3.9638842771661884,
+            "depthP95MM": 3.2877545803785324,
+            "spikes": 12,
+            "triangles": 111880,
+            "removed": 0
+          }
+        }
+      }
+    },
+    "human": {
+      "id": "human",
+      "scale": 0.2504607426893623,
+      "center": [
+        -0.000012472271919250488,
+        0.766164254193427,
+        0.05231291800737381
+      ],
+      "diagonal": 1.7013972695825683,
+      "records": {
+        "mask": {
+          "counts": {
+            "total": 107014,
+            "readings": 0,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 49144,
+            "components": 6,
+            "smallFaces": 140,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 49004,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9681276701552929,
+              "depthMeanMM": 9.838221322774162,
+              "normalMeanDeg": 15.012192553074867,
+              "depthP95MM": 36.79919429345955
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9511824864173858,
+              "depthMeanMM": 13.65644154489308,
+              "normalMeanDeg": 15.586334795762365,
+              "depthP95MM": 73.33643397331086
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9352348895917361,
+              "depthMeanMM": 12.038595017712579,
+              "normalMeanDeg": 12.758290720374335,
+              "depthP95MM": 53.18250365986265
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9506239318240348,
+              "depthMeanMM": 8.141412441068006,
+              "normalMeanDeg": 13.375975592546173,
+              "depthP95MM": 28.461930717376003
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.965201885110177,
+              "depthMeanMM": 9.059852733006915,
+              "normalMeanDeg": 13.740134729816099,
+              "depthP95MM": 41.83783397579868
+            }
+          ],
+          "mean": {
+            "iou": 0.9540741726197253,
+            "depthMeanMM": 10.546904611890948,
+            "normalMeanDeg": 14.094585678314768,
+            "depthP95MM": 46.723579323961545
+          }
+        },
+        "dense": {
+          "counts": {
+            "total": 107014,
+            "readings": 107014,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 45732,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45732,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.981444881065873,
+              "depthMeanMM": 2.382497611293741,
+              "normalMeanDeg": 3.903026925594989,
+              "depthP95MM": 4.9740123119829835
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9805232801136838,
+              "depthMeanMM": 3.642393940795494,
+              "normalMeanDeg": 4.528070546767282,
+              "depthP95MM": 5.911910926620334
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9806314098603731,
+              "depthMeanMM": 2.91181038819263,
+              "normalMeanDeg": 3.7640758056734334,
+              "depthP95MM": 5.5656500862864915
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.980111337273463,
+              "depthMeanMM": 2.332199908933441,
+              "normalMeanDeg": 3.664575323789189,
+              "depthP95MM": 5.2905628816479
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9771289026599795,
+              "depthMeanMM": 2.265339436606402,
+              "normalMeanDeg": 3.6549917257650764,
+              "depthP95MM": 5.4192356869184835
+            }
+          ],
+          "mean": {
+            "iou": 0.9799679621946744,
+            "depthMeanMM": 2.7068482571643413,
+            "normalMeanDeg": 3.902948065517994,
+            "depthP95MM": 5.432274378691239
+          }
+        },
+        "eight": {
+          "counts": {
+            "total": 107014,
+            "readings": 63876,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 45760,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45760,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9833782778501022,
+              "depthMeanMM": 2.049734864853377,
+              "normalMeanDeg": 3.617107074061976,
+              "depthP95MM": 4.451757789377116
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9826692672053496,
+              "depthMeanMM": 3.2285226709362314,
+              "normalMeanDeg": 4.25306158801437,
+              "depthP95MM": 5.049734569714175
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9827634139560745,
+              "depthMeanMM": 2.5859104494233414,
+              "normalMeanDeg": 3.556375991913619,
+              "depthP95MM": 4.864221731459945
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.982294808602467,
+              "depthMeanMM": 2.0536357821260762,
+              "normalMeanDeg": 3.468493726805457,
+              "depthP95MM": 4.951114174922059
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9794948540222642,
+              "depthMeanMM": 1.9820147190815647,
+              "normalMeanDeg": 3.408414641167117,
+              "depthP95MM": 4.981218643523106
+            }
+          ],
+          "mean": {
+            "iou": 0.9821201243272515,
+            "depthMeanMM": 2.379963697284118,
+            "normalMeanDeg": 3.660690604392508,
+            "depthP95MM": 4.85960938179928
+          }
+        },
+        "four": {
+          "counts": {
+            "total": 107014,
+            "readings": 30400,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 45880,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45880,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9853159851301115,
+              "depthMeanMM": 1.8529016597844745,
+              "normalMeanDeg": 3.6682755538785794,
+              "depthP95MM": 4.316391796917565
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9842309085336973,
+              "depthMeanMM": 2.9762125592841673,
+              "normalMeanDeg": 4.490807870915899,
+              "depthP95MM": 5.20035359208992
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9849275720418815,
+              "depthMeanMM": 2.3754359169434522,
+              "normalMeanDeg": 3.711278011577084,
+              "depthP95MM": 4.9397506304501215
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9839073139665899,
+              "depthMeanMM": 1.927653586859519,
+              "normalMeanDeg": 3.6278513798406515,
+              "depthP95MM": 4.963213969984782
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9807949275552179,
+              "depthMeanMM": 1.8236001448236068,
+              "normalMeanDeg": 3.4517644801771654,
+              "depthP95MM": 4.682256282415866
+            }
+          ],
+          "mean": {
+            "iou": 0.9838353414454997,
+            "depthMeanMM": 2.191160773539044,
+            "normalMeanDeg": 3.7899954592778755,
+            "depthP95MM": 4.820393254371651
+          }
+        },
+        "coarse": {
+          "counts": {
+            "total": 107014,
+            "readings": 1663,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 43328,
+            "components": 3,
+            "smallFaces": 468,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 42860,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.884047948363301,
+              "depthMeanMM": 12.810025952631436,
+              "normalMeanDeg": 16.509252212209102,
+              "depthP95MM": 30.518397607437127
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.8936712366708213,
+              "depthMeanMM": 18.83583312550865,
+              "normalMeanDeg": 18.175485782821287,
+              "depthP95MM": 47.962632919851565
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.8976983664838027,
+              "depthMeanMM": 19.832529163856886,
+              "normalMeanDeg": 17.087900103844476,
+              "depthP95MM": 50.94485219259616
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.8854874455079029,
+              "depthMeanMM": 13.662561843744655,
+              "normalMeanDeg": 16.97128863316138,
+              "depthP95MM": 38.61422397747462
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8894764397905759,
+              "depthMeanMM": 13.477374928087636,
+              "normalMeanDeg": 15.781825244164123,
+              "depthP95MM": 35.41933518906588
+            }
+          ],
+          "mean": {
+            "iou": 0.8900762873632807,
+            "depthMeanMM": 15.723665002765852,
+            "normalMeanDeg": 16.905150395240074,
+            "depthP95MM": 40.691888377285075
+          }
+        },
+        "sparse": {
+          "counts": {
+            "total": 107014,
+            "readings": 378,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 44060,
+            "components": 9,
+            "smallFaces": 1336,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 42724,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.8695751536896954,
+              "depthMeanMM": 17.203136577420523,
+              "normalMeanDeg": 19.19788021083791,
+              "depthP95MM": 56.324084930748576
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.844140945096968,
+              "depthMeanMM": 21.11210936354582,
+              "normalMeanDeg": 21.710576971147265,
+              "depthP95MM": 80.22486886945576
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.8218828753150126,
+              "depthMeanMM": 36.516688416165664,
+              "normalMeanDeg": 21.915776513256148,
+              "depthP95MM": 252.3912985101434
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.8662200129673655,
+              "depthMeanMM": 24.098152097992926,
+              "normalMeanDeg": 21.232374419431885,
+              "depthP95MM": 94.2030548586404
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8768348980756263,
+              "depthMeanMM": 13.83179787268126,
+              "normalMeanDeg": 19.08118743158674,
+              "depthP95MM": 45.65694427519988
+            }
+          ],
+          "mean": {
+            "iou": 0.8557307770289336,
+            "depthMeanMM": 22.55237686556124,
+            "normalMeanDeg": 20.627559109251987,
+            "depthP95MM": 105.7600502888376
+          }
+        },
+        "noise": {
+          "counts": {
+            "total": 107014,
+            "readings": 378,
+            "spikes": 9,
+            "images": 0
+          },
+          "before": {
+            "triangles": 44092,
+            "components": 9,
+            "smallFaces": 1332,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 42760,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.869552300203396,
+              "depthMeanMM": 18.11079312464658,
+              "normalMeanDeg": 19.699902982304884,
+              "depthP95MM": 60.304406221252066
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.8430585149975414,
+              "depthMeanMM": 22.301146416634634,
+              "normalMeanDeg": 22.46226986727047,
+              "depthP95MM": 80.7167065747251
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.8196519651965196,
+              "depthMeanMM": 36.86246845614474,
+              "normalMeanDeg": 21.86581549073718,
+              "depthP95MM": 257.36955727755407
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.866631447507444,
+              "depthMeanMM": 24.170189068248636,
+              "normalMeanDeg": 21.51401487519944,
+              "depthP95MM": 94.48113447571806
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8779368290026451,
+              "depthMeanMM": 14.894086797381211,
+              "normalMeanDeg": 19.42661526448344,
+              "depthP95MM": 47.68128386675396
+            }
+          ],
+          "mean": {
+            "iou": 0.8553662113815091,
+            "depthMeanMM": 23.26773677261116,
+            "normalMeanDeg": 20.993723695999083,
+            "depthP95MM": 108.11061768320064
+          }
+        },
+        "guided": {
+          "counts": {
+            "total": 107014,
+            "readings": 378,
+            "spikes": 9,
+            "images": 0
+          },
+          "before": {
+            "triangles": 46192,
+            "components": 4,
+            "smallFaces": 92,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 46100,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9358183277898842,
+              "depthMeanMM": 8.863528668413492,
+              "normalMeanDeg": 13.854655079710382,
+              "depthP95MM": 24.855329111224535
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9447909827095644,
+              "depthMeanMM": 13.327073534764892,
+              "normalMeanDeg": 15.715993490000406,
+              "depthP95MM": 42.73427019859447
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9425328878051717,
+              "depthMeanMM": 11.996827301434228,
+              "normalMeanDeg": 12.301321522360524,
+              "depthP95MM": 32.839163585841284
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9286228234278313,
+              "depthMeanMM": 9.618321068456453,
+              "normalMeanDeg": 13.991718789339684,
+              "depthP95MM": 25.4753264774133
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9369395203336809,
+              "depthMeanMM": 9.148614541123317,
+              "normalMeanDeg": 12.909298031581917,
+              "depthP95MM": 30.020193937463617
+            }
+          ],
+          "mean": {
+            "iou": 0.9377409084132265,
+            "depthMeanMM": 10.590873022838476,
+            "normalMeanDeg": 13.75459738259858,
+            "depthP95MM": 31.184856662107443
+          }
+        },
+        "lights": {
+          "counts": {
+            "total": 107014,
+            "readings": 0,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 45976,
+            "components": 2,
+            "smallFaces": 12,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45964,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9770670862934765,
+              "depthMeanMM": 3.5655420127958357,
+              "normalMeanDeg": 6.139797129277842,
+              "depthP95MM": 7.537224122558205
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.977405207350247,
+              "depthMeanMM": 4.685953818442931,
+              "normalMeanDeg": 6.8046714952419185,
+              "depthP95MM": 10.435407641317312
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9789564361309377,
+              "depthMeanMM": 4.008361833135882,
+              "normalMeanDeg": 5.690568233063422,
+              "depthP95MM": 8.54255943052784
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9724960447852015,
+              "depthMeanMM": 3.2096158796670036,
+              "normalMeanDeg": 5.759152327584399,
+              "depthP95MM": 8.561404470902113
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9700615994988515,
+              "depthMeanMM": 3.2347475055222734,
+              "normalMeanDeg": 5.9267891357755325,
+              "depthP95MM": 9.226305686254198
+            }
+          ],
+          "mean": {
+            "iou": 0.9751972748117428,
+            "depthMeanMM": 3.7408442099127854,
+            "normalMeanDeg": 6.064195664188622,
+            "depthP95MM": 8.860580270311933
+          }
+        },
+        "fusion": {
+          "counts": {
+            "total": 107014,
+            "readings": 378,
+            "spikes": 9,
+            "images": 128
+          },
+          "before": {
+            "triangles": 45936,
+            "components": 3,
+            "smallFaces": 44,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45892,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9725138473661035,
+              "depthMeanMM": 3.5982611671032148,
+              "normalMeanDeg": 6.106932103270717,
+              "depthP95MM": 9.278263411027226
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9764453961456103,
+              "depthMeanMM": 4.594647173571339,
+              "normalMeanDeg": 6.344627076195272,
+              "depthP95MM": 10.090113551113104
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9767649687220733,
+              "depthMeanMM": 4.3671064630146885,
+              "normalMeanDeg": 5.900462334234409,
+              "depthP95MM": 10.67057649163903
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9682702399258012,
+              "depthMeanMM": 3.036982775288563,
+              "normalMeanDeg": 5.417403679155626,
+              "depthP95MM": 8.324435896914027
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9654838540848903,
+              "depthMeanMM": 3.200477794510971,
+              "normalMeanDeg": 5.854690028530882,
+              "depthP95MM": 9.582695593442784
+            }
+          ],
+          "mean": {
+            "iou": 0.9718956612488958,
+            "depthMeanMM": 3.7594950746977553,
+            "normalMeanDeg": 5.924823044277381,
+            "depthP95MM": 9.589216988827236
+          }
+        },
+        "clean": {
+          "counts": {
+            "total": 107014,
+            "readings": 378,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 45968,
+            "components": 3,
+            "smallFaces": 44,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45924,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9746679954573898,
+              "depthMeanMM": 3.5217960549288145,
+              "normalMeanDeg": 6.086400977668073,
+              "depthP95MM": 9.376054594295377
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9760627206761378,
+              "depthMeanMM": 4.352049135580434,
+              "normalMeanDeg": 6.277456546131363,
+              "depthP95MM": 9.156562675745151
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9775408977479282,
+              "depthMeanMM": 4.242471533227561,
+              "normalMeanDeg": 5.8448232224120105,
+              "depthP95MM": 10.381639037565936
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9712012495728999,
+              "depthMeanMM": 2.8578648265765185,
+              "normalMeanDeg": 5.354738309769567,
+              "depthP95MM": 7.9165828171169315
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9674305446554701,
+              "depthMeanMM": 3.183393314125638,
+              "normalMeanDeg": 5.857169722511114,
+              "depthP95MM": 9.780471838002134
+            }
+          ],
+          "mean": {
+            "iou": 0.9733806816219651,
+            "depthMeanMM": 3.6315149728877927,
+            "normalMeanDeg": 5.8841177556984245,
+            "depthP95MM": 9.322262192545107
+          }
+        },
+        "cast": {
+          "counts": {
+            "total": 107014,
+            "readings": 378,
+            "spikes": 9,
+            "images": 128
+          },
+          "before": {
+            "triangles": 46312,
+            "components": 9,
+            "smallFaces": 244,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 46068,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9729323655864269,
+              "depthMeanMM": 3.585947810158486,
+              "normalMeanDeg": 6.483467761239113,
+              "depthP95MM": 10.008248434917371
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9783261087029009,
+              "depthMeanMM": 5.035628866111737,
+              "normalMeanDeg": 6.793367498313093,
+              "depthP95MM": 10.683211741676873
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9784476123033344,
+              "depthMeanMM": 4.371584763269102,
+              "normalMeanDeg": 5.91406242256914,
+              "depthP95MM": 10.469929613463078
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.967379679144385,
+              "depthMeanMM": 3.1640317481955185,
+              "normalMeanDeg": 5.601958380596044,
+              "depthP95MM": 9.155744619533166
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9668250156608895,
+              "depthMeanMM": 3.3395581544865376,
+              "normalMeanDeg": 6.2312998631323095,
+              "depthP95MM": 10.21436885283897
+            }
+          ],
+          "mean": {
+            "iou": 0.9727821562795874,
+            "depthMeanMM": 3.899350268444276,
+            "normalMeanDeg": 6.20483118516994,
+            "depthP95MM": 10.10630065248589
+          }
+        },
+        "compact": {
+          "counts": {
+            "total": 107014,
+            "readings": 102,
+            "spikes": 2,
+            "images": 32
+          },
+          "before": {
+            "triangles": 47840,
+            "components": 4,
+            "smallFaces": 304,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 47536,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9668293356659454,
+              "depthMeanMM": 6.298374342306569,
+              "normalMeanDeg": 10.609984196613002,
+              "depthP95MM": 26.30058158406375
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9683457197908065,
+              "depthMeanMM": 8.977981543713122,
+              "normalMeanDeg": 10.845614907066107,
+              "depthP95MM": 36.68057707233106
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9642759500592363,
+              "depthMeanMM": 7.372014376965419,
+              "normalMeanDeg": 8.462504386796907,
+              "depthP95MM": 20.14414338640302
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9606502729600463,
+              "depthMeanMM": 5.111924586599763,
+              "normalMeanDeg": 9.144027930505535,
+              "depthP95MM": 19.946010171860255
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.965023681882059,
+              "depthMeanMM": 6.294744214507482,
+              "normalMeanDeg": 10.221273701183568,
+              "depthP95MM": 29.88072279019483
+            }
+          ],
+          "mean": {
+            "iou": 0.9650249920716186,
+            "depthMeanMM": 6.811007812818471,
+            "normalMeanDeg": 9.856681024433025,
+            "depthP95MM": 26.590407000970583
+          }
+        },
+        "few": {
+          "counts": {
+            "total": 107014,
+            "readings": 102,
+            "spikes": 2,
+            "images": 128
+          },
+          "before": {
+            "triangles": 45976,
+            "components": 2,
+            "smallFaces": 12,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 45964,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9755521600222253,
+              "depthMeanMM": 3.4761056314406904,
+              "normalMeanDeg": 5.9753666960800995,
+              "depthP95MM": 7.853651983791323
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9772556860784803,
+              "depthMeanMM": 4.370928165941924,
+              "normalMeanDeg": 6.542637262133903,
+              "depthP95MM": 10.035259163662184
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.979121758945618,
+              "depthMeanMM": 4.163044531224746,
+              "normalMeanDeg": 5.679603649123101,
+              "depthP95MM": 9.172046248775631
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9709749683451836,
+              "depthMeanMM": 3.1125400743772906,
+              "normalMeanDeg": 5.5906653148111545,
+              "depthP95MM": 8.305910642149893
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9685395018536891,
+              "depthMeanMM": 3.125195999163162,
+              "normalMeanDeg": 5.699691391867401,
+              "depthP95MM": 8.839201486742905
+            }
+          ],
+          "mean": {
+            "iou": 0.9742888150490392,
+            "depthMeanMM": 3.6495628804295626,
+            "normalMeanDeg": 5.8975928628031316,
+            "depthP95MM": 8.841213905024386
+          }
+        }
+      },
+      "geometries": {
+        "source": {
+          "vertices": 36916,
+          "triangles": 73828,
+          "hash": "cce0bc7bf43853e88c8ebcbca6f2b3a6a7c71c5daf2191b1615e84b5688c3ffa"
+        },
+        "mask": {
+          "vertices": 24504,
+          "triangles": 49004,
+          "hash": "2ce1bc3c3d5ff15221e8e2a42215ff0e68fa0e7f09ba0e5d29939b7e433e78a3"
+        },
+        "dense": {
+          "vertices": 22868,
+          "triangles": 45732,
+          "hash": "21b461614fd6a866f1a370ed6bf1f65ad4605124dee3e674698e6fb5cf9bcd69"
+        },
+        "eight": {
+          "vertices": 22882,
+          "triangles": 45760,
+          "hash": "b863b6586082dd81c8f45240d6599a595bc65a8e88d0aaebf7b98122cd6ed424"
+        },
+        "four": {
+          "vertices": 22942,
+          "triangles": 45880,
+          "hash": "124e29de440b3fea95c57ee3f10775774404ca006b6a636720c2df5316b3a496"
+        },
+        "coarse": {
+          "vertices": 21432,
+          "triangles": 42860,
+          "hash": "020380991f0f36ce735033e87b789011c3125729e4bb1c6b1d0465b886d50d40"
+        },
+        "sparse": {
+          "vertices": 21364,
+          "triangles": 42724,
+          "hash": "cacfa9b228296991de722f6cfd1c3ba6295694ad49691dbb10a0929db4c428f3"
+        },
+        "noise": {
+          "vertices": 21380,
+          "triangles": 42760,
+          "hash": "eef90c5ae4e01ae6b7942ca14718d6a35806581c4ba9a6c760275bd10f50f345"
+        },
+        "guided": {
+          "vertices": 23048,
+          "triangles": 46100,
+          "hash": "477001871c08abbcc853a0b5e640c15553985c14134451ade28c13c202bcc97d"
+        },
+        "lights": {
+          "vertices": 22984,
+          "triangles": 45964,
+          "hash": "e8a88a4a3f2cd02af4eaa7b1b8fb1ac256d3406f3dfac96367685fc72f3b90bb"
+        },
+        "fusion": {
+          "vertices": 22948,
+          "triangles": 45892,
+          "hash": "a1426f4b820188f2d7aeb854c989eaf9fea209de812f48f7c1b554fb00a4cd0e"
+        },
+        "clean": {
+          "vertices": 22964,
+          "triangles": 45924,
+          "hash": "559ce8640f444f4e081b34fb598098a9f7d52ac00a9327accf76764b0e96793d"
+        },
+        "cast": {
+          "vertices": 23036,
+          "triangles": 46068,
+          "hash": "9e2dd08cca00480fb84053e8278ac8509d766f8017b7ee96ac18c85912966abf"
+        },
+        "compact": {
+          "vertices": 23768,
+          "triangles": 47536,
+          "hash": "862ed7b12482f67aad74f862dfbfe7efc7892a8a38e511aebe9ffdece5a3e8dd"
+        },
+        "few": {
+          "vertices": 22984,
+          "triangles": 45964,
+          "hash": "d529e70fcf7d983d099a3862280217d4b3a868b2ae81eb5cdc511766f0500881"
+        }
+      },
+      "repeat": {
+        "1199": {
+          "guided": {
+            "iou": 0.9341974476564461,
+            "depthMeanMM": 10.583056394362632,
+            "normalMeanDeg": 13.772189989572933,
+            "depthP95MM": 33.54078153449105,
+            "spikes": 6,
+            "triangles": 45656,
+            "removed": 660
+          },
+          "lights": {
+            "iou": 0.9752477344599221,
+            "depthMeanMM": 3.7424259950933134,
+            "normalMeanDeg": 6.063093339176393,
+            "depthP95MM": 8.813349423069248,
+            "spikes": 0,
+            "triangles": 45988,
+            "removed": 12
+          },
+          "fusion": {
+            "iou": 0.972692703154147,
+            "depthMeanMM": 3.6673918943432993,
+            "normalMeanDeg": 5.907472089655437,
+            "depthP95MM": 9.292261096501756,
+            "spikes": 6,
+            "triangles": 46004,
+            "removed": 12
+          },
+          "few": {
+            "iou": 0.9744735210472211,
+            "depthMeanMM": 3.6581128715929134,
+            "normalMeanDeg": 5.901873431312504,
+            "depthP95MM": 8.820130365379137,
+            "spikes": 2,
+            "triangles": 45948,
+            "removed": 12
+          }
+        },
+        "19879": {
+          "guided": {
+            "iou": 0.9268965744172238,
+            "depthMeanMM": 11.196968205213013,
+            "normalMeanDeg": 14.142650452867585,
+            "depthP95MM": 35.09066102633935,
+            "spikes": 9,
+            "triangles": 45428,
+            "removed": 604
+          },
+          "lights": {
+            "iou": 0.975284412518054,
+            "depthMeanMM": 3.7462146168147776,
+            "normalMeanDeg": 6.056034881018016,
+            "depthP95MM": 8.846598945961645,
+            "spikes": 0,
+            "triangles": 45984,
+            "removed": 12
+          },
+          "fusion": {
+            "iou": 0.9661271988365266,
+            "depthMeanMM": 4.15880062139138,
+            "normalMeanDeg": 6.251563359889087,
+            "depthP95MM": 10.703874633099481,
+            "spikes": 9,
+            "triangles": 45812,
+            "removed": 12
+          },
+          "few": {
+            "iou": 0.9739145379867538,
+            "depthMeanMM": 3.7127423027616304,
+            "normalMeanDeg": 5.9363149418328565,
+            "depthP95MM": 8.988894060458573,
+            "spikes": 2,
+            "triangles": 45964,
+            "removed": 12
+          }
+        },
+        "45317": {
+          "guided": {
+            "iou": 0.933217266501417,
+            "depthMeanMM": 10.631540606197888,
+            "normalMeanDeg": 13.823262027144704,
+            "depthP95MM": 33.02255542744408,
+            "spikes": 10,
+            "triangles": 45452,
+            "removed": 604
+          },
+          "lights": {
+            "iou": 0.9752194108346337,
+            "depthMeanMM": 3.7490679422409414,
+            "normalMeanDeg": 6.063512530939875,
+            "depthP95MM": 8.878193020555969,
+            "spikes": 0,
+            "triangles": 45988,
+            "removed": 12
+          },
+          "fusion": {
+            "iou": 0.9692438719405926,
+            "depthMeanMM": 3.841224719657455,
+            "normalMeanDeg": 6.008130831575626,
+            "depthP95MM": 9.759078924371263,
+            "spikes": 10,
+            "triangles": 45700,
+            "removed": 12
+          },
+          "few": {
+            "iou": 0.9727471391776742,
+            "depthMeanMM": 3.8095712029506537,
+            "normalMeanDeg": 6.028038284614256,
+            "depthP95MM": 9.114364175659238,
+            "spikes": 4,
+            "triangles": 45888,
+            "removed": 12
+          }
+        }
+      }
+    },
+    "zheng": {
+      "id": "zheng",
+      "scale": 0.08081894441730188,
+      "center": [
+        0.000027954578399658203,
+        1.4398288913071156,
+        -0.06310772895812988
+      ],
+      "diagonal": 5.74711186223863,
+      "records": {
+        "mask": {
+          "counts": {
+            "total": 214622,
+            "readings": 0,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 107764,
+            "components": 3,
+            "smallFaces": 24,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 107740,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9507818980613844,
+              "depthMeanMM": 55.35105703997417,
+              "normalMeanDeg": 12.818519722318651,
+              "depthP95MM": 283.85451098215594
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9800870432055241,
+              "depthMeanMM": 54.28537165639601,
+              "normalMeanDeg": 14.717313837195917,
+              "depthP95MM": 242.82922726624733
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9766426247355594,
+              "depthMeanMM": 37.385648869031876,
+              "normalMeanDeg": 11.819335909505117,
+              "depthP95MM": 123.7431118098063
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9539308436235655,
+              "depthMeanMM": 84.70578944226565,
+              "normalMeanDeg": 15.539882464348446,
+              "depthP95MM": 456.6242553836526
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.963766877456845,
+              "depthMeanMM": 59.81715723075444,
+              "normalMeanDeg": 12.390870384059058,
+              "depthP95MM": 175.54975324464976
+            }
+          ],
+          "mean": {
+            "iou": 0.9650418574165757,
+            "depthMeanMM": 58.309004847684434,
+            "normalMeanDeg": 13.457184463485438,
+            "depthP95MM": 256.52017173730235
+          }
+        },
+        "dense": {
+          "counts": {
+            "total": 214622,
+            "readings": 214622,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 102996,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 102996,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9909488391603879,
+              "depthMeanMM": 7.169255232483911,
+              "normalMeanDeg": 2.970258328020404,
+              "depthP95MM": 19.715349258340726
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9916130870529354,
+              "depthMeanMM": 6.704288170627059,
+              "normalMeanDeg": 3.028142832623918,
+              "depthP95MM": 14.048657906158603
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9915379653170417,
+              "depthMeanMM": 6.15201961043254,
+              "normalMeanDeg": 2.460028896167874,
+              "depthP95MM": 14.279083165190126
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.990838829510932,
+              "depthMeanMM": 9.818304816777697,
+              "normalMeanDeg": 2.607702942109702,
+              "depthP95MM": 17.21482726355335
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9913373909123112,
+              "depthMeanMM": 7.3750419086314745,
+              "normalMeanDeg": 2.6136958446161405,
+              "depthP95MM": 16.432699678987056
+            }
+          ],
+          "mean": {
+            "iou": 0.9912552223907216,
+            "depthMeanMM": 7.443781947790536,
+            "normalMeanDeg": 2.7359657687076075,
+            "depthP95MM": 16.338123454445974
+          }
+        },
+        "eight": {
+          "counts": {
+            "total": 214622,
+            "readings": 101456,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 102444,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 102444,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9925352680370818,
+              "depthMeanMM": 7.1524365135803425,
+              "normalMeanDeg": 3.004415561734376,
+              "depthP95MM": 19.71129296252261
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9935981574580847,
+              "depthMeanMM": 8.111922957909417,
+              "normalMeanDeg": 3.4557508124549,
+              "depthP95MM": 23.445389828724597
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9931458343871719,
+              "depthMeanMM": 5.931830301696996,
+              "normalMeanDeg": 2.5538641720193196,
+              "depthP95MM": 15.86223698529349
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9927138248485325,
+              "depthMeanMM": 11.340465650307895,
+              "normalMeanDeg": 3.437339620894343,
+              "depthP95MM": 26.604414574166974
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9928515077844504,
+              "depthMeanMM": 7.561797559694578,
+              "normalMeanDeg": 3.0858337911228313,
+              "depthP95MM": 20.475432257963664
+            }
+          ],
+          "mean": {
+            "iou": 0.9929689185030643,
+            "depthMeanMM": 8.019690596637846,
+            "normalMeanDeg": 3.1074407916451543,
+            "depthP95MM": 21.219753321734267
+          }
+        },
+        "four": {
+          "counts": {
+            "total": 214622,
+            "readings": 42796,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 102580,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 102580,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.98497908884845,
+              "depthMeanMM": 8.136657086081268,
+              "normalMeanDeg": 3.5783076308140394,
+              "depthP95MM": 24.101311300222612
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9925176871504241,
+              "depthMeanMM": 11.793574380476953,
+              "normalMeanDeg": 4.690966985214456,
+              "depthP95MM": 28.47155519580929
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9928848070445456,
+              "depthMeanMM": 9.76939693774856,
+              "normalMeanDeg": 3.2968912641319292,
+              "depthP95MM": 18.879475754184366
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9861953859832473,
+              "depthMeanMM": 19.410946416703013,
+              "normalMeanDeg": 5.823366685902295,
+              "depthP95MM": 57.43106434082996
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9913968829751376,
+              "depthMeanMM": 7.278828576870739,
+              "normalMeanDeg": 3.3131620701004567,
+              "depthP95MM": 21.498091270403783
+            }
+          ],
+          "mean": {
+            "iou": 0.9895947704003609,
+            "depthMeanMM": 11.277880679576105,
+            "normalMeanDeg": 4.140538927232635,
+            "depthP95MM": 30.076299572290008
+          }
+        },
+        "coarse": {
+          "counts": {
+            "total": 214622,
+            "readings": 3426,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 100476,
+            "components": 3,
+            "smallFaces": 32,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 100444,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9426610297545371,
+              "depthMeanMM": 44.94264699684459,
+              "normalMeanDeg": 11.515885625404458,
+              "depthP95MM": 115.07362071901768
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9500612631344447,
+              "depthMeanMM": 39.3128911624329,
+              "normalMeanDeg": 11.64367638479105,
+              "depthP95MM": 94.6023801587922
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9470078988941548,
+              "depthMeanMM": 39.59476979830588,
+              "normalMeanDeg": 9.7325785852896,
+              "depthP95MM": 81.53753819936655
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9403851889058061,
+              "depthMeanMM": 65.08603126559883,
+              "normalMeanDeg": 13.041960680033702,
+              "depthP95MM": 118.95437803089351
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9574782888388549,
+              "depthMeanMM": 52.699908729132545,
+              "normalMeanDeg": 11.157347506150188,
+              "depthP95MM": 127.42157289132113
+            }
+          ],
+          "mean": {
+            "iou": 0.9475187339055596,
+            "depthMeanMM": 48.32724959046295,
+            "normalMeanDeg": 11.4182897563338,
+            "depthP95MM": 107.51789799987822
+          }
+        },
+        "sparse": {
+          "counts": {
+            "total": 214622,
+            "readings": 845,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 97716,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 97716,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9172757156991032,
+              "depthMeanMM": 111.21532109370749,
+              "normalMeanDeg": 17.77424006210027,
+              "depthP95MM": 270.4608065678115
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9225358196245881,
+              "depthMeanMM": 77.18699880493156,
+              "normalMeanDeg": 17.299795143358757,
+              "depthP95MM": 197.12325474185403
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9154886990702245,
+              "depthMeanMM": 84.7440876505025,
+              "normalMeanDeg": 15.302771147440499,
+              "depthP95MM": 179.44568709514056
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9138285607453339,
+              "depthMeanMM": 91.67081564993916,
+              "normalMeanDeg": 17.62364464511117,
+              "depthP95MM": 195.25607090683295
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9376367440152036,
+              "depthMeanMM": 126.52673497499444,
+              "normalMeanDeg": 18.356926172483274,
+              "depthP95MM": 424.75437127448345
+            }
+          ],
+          "mean": {
+            "iou": 0.9213531078308907,
+            "depthMeanMM": 98.26879163481502,
+            "normalMeanDeg": 17.271475434098793,
+            "depthP95MM": 253.40803811722452
+          }
+        },
+        "noise": {
+          "counts": {
+            "total": 214622,
+            "readings": 845,
+            "spikes": 14,
+            "images": 0
+          },
+          "before": {
+            "triangles": 97560,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 97560,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9158715976897795,
+              "depthMeanMM": 115.1148731224757,
+              "normalMeanDeg": 18.407859190694833,
+              "depthP95MM": 270.78494147909566
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9198143484915815,
+              "depthMeanMM": 79.3925229415744,
+              "normalMeanDeg": 17.631104332411507,
+              "depthP95MM": 201.7476163515917
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9120923433640808,
+              "depthMeanMM": 85.35077914597964,
+              "normalMeanDeg": 15.195586360661816,
+              "depthP95MM": 179.0928354532349
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9123085790842953,
+              "depthMeanMM": 90.94530460649075,
+              "normalMeanDeg": 17.732046622232094,
+              "depthP95MM": 196.56025932000745
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9372894077066799,
+              "depthMeanMM": 129.6850043767229,
+              "normalMeanDeg": 18.99800288764917,
+              "depthP95MM": 434.72336356729875
+            }
+          ],
+          "mean": {
+            "iou": 0.9194752552672835,
+            "depthMeanMM": 100.09769683864867,
+            "normalMeanDeg": 17.592919878729884,
+            "depthP95MM": 256.5818032342457
+          }
+        },
+        "guided": {
+          "counts": {
+            "total": 214622,
+            "readings": 845,
+            "spikes": 14,
+            "images": 0
+          },
+          "before": {
+            "triangles": 104240,
+            "components": 7,
+            "smallFaces": 80,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 104160,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9620178981547478,
+              "depthMeanMM": 42.93680883272649,
+              "normalMeanDeg": 11.22628207457961,
+              "depthP95MM": 163.45613773428292
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9723509688871358,
+              "depthMeanMM": 42.22110268309048,
+              "normalMeanDeg": 13.449925718667258,
+              "depthP95MM": 157.4675239958083
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9698425474118416,
+              "depthMeanMM": 35.25183962843911,
+              "normalMeanDeg": 10.629362360898982,
+              "depthP95MM": 82.3534989785976
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9672133688844794,
+              "depthMeanMM": 68.02972955349986,
+              "normalMeanDeg": 13.98637810175856,
+              "depthP95MM": 282.5109206102425
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9741430095371535,
+              "depthMeanMM": 46.44177451482053,
+              "normalMeanDeg": 10.601483692600572,
+              "depthP95MM": 97.70837632673167
+            }
+          ],
+          "mean": {
+            "iou": 0.9691135585750716,
+            "depthMeanMM": 46.9762510425153,
+            "normalMeanDeg": 11.978686389700997,
+            "depthP95MM": 156.6992915291326
+          }
+        },
+        "lights": {
+          "counts": {
+            "total": 214622,
+            "readings": 0,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 107492,
+            "components": 10,
+            "smallFaces": 1336,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 106156,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9773767885532592,
+              "depthMeanMM": 17.669798097392384,
+              "normalMeanDeg": 5.6682923603640525,
+              "depthP95MM": 52.16875802515185
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9898020914354853,
+              "depthMeanMM": 23.371270058910977,
+              "normalMeanDeg": 7.111010625761346,
+              "depthP95MM": 56.14252205165278
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9891278329994835,
+              "depthMeanMM": 13.374978821876216,
+              "normalMeanDeg": 4.580242651405934,
+              "depthP95MM": 27.175199927755166
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9804416207293906,
+              "depthMeanMM": 41.62435938856356,
+              "normalMeanDeg": 8.08264474461991,
+              "depthP95MM": 153.1235077402274
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9854396924555502,
+              "depthMeanMM": 14.247181771367766,
+              "normalMeanDeg": 4.991085284728322,
+              "depthP95MM": 33.625228839108416
+            }
+          ],
+          "mean": {
+            "iou": 0.9844376052346338,
+            "depthMeanMM": 22.057517627622182,
+            "normalMeanDeg": 6.086655133375913,
+            "depthP95MM": 64.44704331677913
+          }
+        },
+        "fusion": {
+          "counts": {
+            "total": 214622,
+            "readings": 845,
+            "spikes": 14,
+            "images": 128
+          },
+          "before": {
+            "triangles": 107812,
+            "components": 11,
+            "smallFaces": 368,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 107444,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9747568170945623,
+              "depthMeanMM": 14.366347404845339,
+              "normalMeanDeg": 5.042727727405849,
+              "depthP95MM": 39.18722857905303
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9896821763927206,
+              "depthMeanMM": 21.722776723724188,
+              "normalMeanDeg": 6.451683528075304,
+              "depthP95MM": 46.2622958005618
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.989342223232438,
+              "depthMeanMM": 10.62770164392859,
+              "normalMeanDeg": 3.6087077536116374,
+              "depthP95MM": 18.670668708092585
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9804179179179179,
+              "depthMeanMM": 42.418186452664486,
+              "normalMeanDeg": 7.617410925002048,
+              "depthP95MM": 129.93394111366825
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9853144381246184,
+              "depthMeanMM": 11.688884858156035,
+              "normalMeanDeg": 4.334587487663403,
+              "depthP95MM": 33.029494961525266
+            }
+          ],
+          "mean": {
+            "iou": 0.9839027145524515,
+            "depthMeanMM": 20.164779416663727,
+            "normalMeanDeg": 5.411023484351649,
+            "depthP95MM": 53.416725832580184
+          }
+        },
+        "clean": {
+          "counts": {
+            "total": 214622,
+            "readings": 845,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 107780,
+            "components": 5,
+            "smallFaces": 1052,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 106728,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.975394422310757,
+              "depthMeanMM": 14.392482248145898,
+              "normalMeanDeg": 5.04726836209473,
+              "depthP95MM": 40.30261774049428
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9901030519713483,
+              "depthMeanMM": 22.01640988439518,
+              "normalMeanDeg": 6.513466064642419,
+              "depthP95MM": 46.87082083825322
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.98968473416411,
+              "depthMeanMM": 10.560605387304063,
+              "normalMeanDeg": 3.709148136241506,
+              "depthP95MM": 18.880674205221535
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9812406203101551,
+              "depthMeanMM": 40.635307052316875,
+              "normalMeanDeg": 7.345283955871906,
+              "depthP95MM": 129.50720035589393
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9858711707661679,
+              "depthMeanMM": 11.6639352457354,
+              "normalMeanDeg": 4.288509243978522,
+              "depthP95MM": 33.071486842096924
+            }
+          ],
+          "mean": {
+            "iou": 0.9844587999045077,
+            "depthMeanMM": 19.853747963579483,
+            "normalMeanDeg": 5.3807351525658165,
+            "depthP95MM": 53.72655999639197
+          }
+        },
+        "cast": {
+          "counts": {
+            "total": 214622,
+            "readings": 845,
+            "spikes": 14,
+            "images": 128
+          },
+          "before": {
+            "triangles": 105368,
+            "components": 4,
+            "smallFaces": 60,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 105308,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9682366346975596,
+              "depthMeanMM": 17.01917341038985,
+              "normalMeanDeg": 5.933097200280252,
+              "depthP95MM": 45.419450537968046
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9899918452072058,
+              "depthMeanMM": 26.6037484268293,
+              "normalMeanDeg": 7.4211902179910565,
+              "depthP95MM": 97.57998073580701
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9894091837506619,
+              "depthMeanMM": 13.593811870448038,
+              "normalMeanDeg": 3.928718824902154,
+              "depthP95MM": 18.979776887141476
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9737209518786262,
+              "depthMeanMM": 54.348715612898424,
+              "normalMeanDeg": 9.824337258833143,
+              "depthP95MM": 294.785098902354
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9806426883025618,
+              "depthMeanMM": 11.953361138803182,
+              "normalMeanDeg": 4.7722682508940935,
+              "depthP95MM": 35.233815173048676
+            }
+          ],
+          "mean": {
+            "iou": 0.9804002607673231,
+            "depthMeanMM": 24.703762091873763,
+            "normalMeanDeg": 6.37592235058014,
+            "depthP95MM": 98.39962444726385
+          }
+        },
+        "compact": {
+          "counts": {
+            "total": 214622,
+            "readings": 168,
+            "spikes": 3,
+            "images": 32
+          },
+          "before": {
+            "triangles": 106540,
+            "components": 3,
+            "smallFaces": 40,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 106500,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9658901306469384,
+              "depthMeanMM": 42.11567449423283,
+              "normalMeanDeg": 9.836166513018274,
+              "depthP95MM": 248.87808621647514
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9826022852930335,
+              "depthMeanMM": 44.900000366834526,
+              "normalMeanDeg": 12.032059673361582,
+              "depthP95MM": 224.9133522402194
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9803057430106046,
+              "depthMeanMM": 29.78233232497587,
+              "normalMeanDeg": 8.991394488287527,
+              "depthP95MM": 113.71991265469431
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9690006002862904,
+              "depthMeanMM": 76.71721255420097,
+              "normalMeanDeg": 13.337665486109794,
+              "depthP95MM": 412.7168409679427
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9722975957594497,
+              "depthMeanMM": 44.378201622882436,
+              "normalMeanDeg": 9.565395014581608,
+              "depthP95MM": 112.27649361609805
+            }
+          ],
+          "mean": {
+            "iou": 0.9740192709992634,
+            "depthMeanMM": 47.578684272625324,
+            "normalMeanDeg": 10.752536235071755,
+            "depthP95MM": 222.50093713908595
+          }
+        },
+        "few": {
+          "counts": {
+            "total": 214622,
+            "readings": 168,
+            "spikes": 3,
+            "images": 128
+          },
+          "before": {
+            "triangles": 107472,
+            "components": 11,
+            "smallFaces": 1324,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 106148,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9779002006177754,
+              "depthMeanMM": 16.009360542613503,
+              "normalMeanDeg": 5.299596195450292,
+              "depthP95MM": 45.94529397766231
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9902035874882641,
+              "depthMeanMM": 22.219929304011526,
+              "normalMeanDeg": 6.789939813016644,
+              "depthP95MM": 48.63418020950357
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9895753236439727,
+              "depthMeanMM": 12.221372566906394,
+              "normalMeanDeg": 4.130321268620062,
+              "depthP95MM": 22.098008203049368
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9812553606237817,
+              "depthMeanMM": 40.62692589274797,
+              "normalMeanDeg": 7.761865865668112,
+              "depthP95MM": 154.5755694545725
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9860080457743657,
+              "depthMeanMM": 12.898245554087179,
+              "normalMeanDeg": 4.721309508514566,
+              "depthP95MM": 33.40027727471782
+            }
+          ],
+          "mean": {
+            "iou": 0.984988503629632,
+            "depthMeanMM": 20.795166772073316,
+            "normalMeanDeg": 5.740606530253935,
+            "depthP95MM": 60.93066582390112
+          }
+        }
+      },
+      "geometries": {
+        "source": {
+          "vertices": 131636,
+          "triangles": 263268,
+          "hash": "604876d11dfab59979a980f4501bc000f6faa309267402e23c486c769af151fe"
+        },
+        "mask": {
+          "vertices": 53872,
+          "triangles": 107740,
+          "hash": "12f49f71af6b17ce9b53ca1f4eaafcc28152dfa4cc8ea8685e431ca0df5b3f17"
+        },
+        "dense": {
+          "vertices": 51500,
+          "triangles": 102996,
+          "hash": "5f2b0c005761b5d0e04cf77c0126777ac68c5e08adc7fe11f1fb603c8c24b276"
+        },
+        "eight": {
+          "vertices": 51224,
+          "triangles": 102444,
+          "hash": "893e2e553484c722cf16914a9cf3136a854ab2561a507e68dd16177711cb4be8"
+        },
+        "four": {
+          "vertices": 51292,
+          "triangles": 102580,
+          "hash": "3f69adb60e017870155f2b94fa71305afbd208393d17c84fe1f244a806523a38"
+        },
+        "coarse": {
+          "vertices": 50224,
+          "triangles": 100444,
+          "hash": "49161b2d2678697dfb10f99f936e0282f79dc40edf009b694391a780fb3944ca"
+        },
+        "sparse": {
+          "vertices": 48860,
+          "triangles": 97716,
+          "hash": "a84070337a09a5d180eceac1676ef867497b8cf79ad9ec8f16f70622791b37e7"
+        },
+        "noise": {
+          "vertices": 48782,
+          "triangles": 97560,
+          "hash": "fc9d7df07d68a804d8968ecca218a04f889f73af0e8b28fc42a62851ba1797c2"
+        },
+        "guided": {
+          "vertices": 52068,
+          "triangles": 104160,
+          "hash": "5092b693c2144acd0d802c116ed23fc5dbb8d21c1e22c12c887e3a9f8c445544"
+        },
+        "lights": {
+          "vertices": 53072,
+          "triangles": 106156,
+          "hash": "638a2620b106fe6aa306bb088e077ef026d2e45c5f05f08106330fa53348529a"
+        },
+        "fusion": {
+          "vertices": 53706,
+          "triangles": 107444,
+          "hash": "5f34de8cc1270e0fce4872713322e100b413bf025425dcffeb4b693150a6b76f"
+        },
+        "clean": {
+          "vertices": 53356,
+          "triangles": 106728,
+          "hash": "7e4dcebe443ded18d20ae9f8ce97ea0fa8c7e8f404a61bea029c3ae5a505765b"
+        },
+        "cast": {
+          "vertices": 52654,
+          "triangles": 105308,
+          "hash": "345d17c13a1303eb29c4da1f7650328ef2529cbe56371feb000c3e86df2ea5f9"
+        },
+        "compact": {
+          "vertices": 53248,
+          "triangles": 106500,
+          "hash": "430758f2336b5a9f2c9657d504146ccdc959e46bc52b1801290d91c2efd98797"
+        },
+        "few": {
+          "vertices": 53068,
+          "triangles": 106148,
+          "hash": "ac194e2a6335d0905e62cdf6928311707f54e453f5b54e9536648829d3bd1709"
+        }
+      },
+      "repeat": {
+        "1199": {
+          "guided": {
+            "iou": 0.9687577882455528,
+            "depthMeanMM": 47.496823160188924,
+            "normalMeanDeg": 12.072339680260214,
+            "depthP95MM": 159.57541960253715,
+            "spikes": 14,
+            "triangles": 104184,
+            "removed": 68
+          },
+          "lights": {
+            "iou": 0.9846756255635276,
+            "depthMeanMM": 22.4341063974733,
+            "normalMeanDeg": 6.171513429450802,
+            "depthP95MM": 63.855033856265344,
+            "spikes": 0,
+            "triangles": 106916,
+            "removed": 604
+          },
+          "fusion": {
+            "iou": 0.9840588641338689,
+            "depthMeanMM": 20.227189064287778,
+            "normalMeanDeg": 5.40151295740069,
+            "depthP95MM": 54.48001694460747,
+            "spikes": 14,
+            "triangles": 107144,
+            "removed": 1068
+          },
+          "few": {
+            "iou": 0.9857556618812475,
+            "depthMeanMM": 21.044655065639738,
+            "normalMeanDeg": 5.810238385251784,
+            "depthP95MM": 60.432898404466115,
+            "spikes": 4,
+            "triangles": 106932,
+            "removed": 596
+          }
+        },
+        "19879": {
+          "guided": {
+            "iou": 0.9688642583593271,
+            "depthMeanMM": 47.4862283207964,
+            "normalMeanDeg": 12.07705520402629,
+            "depthP95MM": 159.74974122003434,
+            "spikes": 16,
+            "triangles": 104016,
+            "removed": 68
+          },
+          "lights": {
+            "iou": 0.984551175585889,
+            "depthMeanMM": 22.28353517557151,
+            "normalMeanDeg": 6.157384845632706,
+            "depthP95MM": 64.23225553906914,
+            "spikes": 0,
+            "triangles": 106696,
+            "removed": 800
+          },
+          "fusion": {
+            "iou": 0.9838014544156157,
+            "depthMeanMM": 20.126869664361102,
+            "normalMeanDeg": 5.428137139885893,
+            "depthP95MM": 53.38982291150923,
+            "spikes": 16,
+            "triangles": 108000,
+            "removed": 196
+          },
+          "few": {
+            "iou": 0.9851631738522381,
+            "depthMeanMM": 21.200847465053023,
+            "normalMeanDeg": 5.805603963190026,
+            "depthP95MM": 62.54165136462925,
+            "spikes": 2,
+            "triangles": 106648,
+            "removed": 792
+          }
+        },
+        "45317": {
+          "guided": {
+            "iou": 0.9654816347048089,
+            "depthMeanMM": 48.066759746927616,
+            "normalMeanDeg": 12.25428409468488,
+            "depthP95MM": 158.332317045377,
+            "spikes": 29,
+            "triangles": 103676,
+            "removed": 68
+          },
+          "lights": {
+            "iou": 0.9843858075984905,
+            "depthMeanMM": 22.54794554315702,
+            "normalMeanDeg": 6.171199811569918,
+            "depthP95MM": 64.9696762905219,
+            "spikes": 0,
+            "triangles": 107156,
+            "removed": 524
+          },
+          "fusion": {
+            "iou": 0.9807938900497705,
+            "depthMeanMM": 21.30186290827225,
+            "normalMeanDeg": 5.691094188276955,
+            "depthP95MM": 57.317345165683605,
+            "spikes": 29,
+            "triangles": 107372,
+            "removed": 208
+          },
+          "few": {
+            "iou": 0.9842500663133797,
+            "depthMeanMM": 21.855262069478925,
+            "normalMeanDeg": 6.008704555220404,
+            "depthP95MM": 63.20295203751334,
+            "spikes": 9,
+            "triangles": 107028,
+            "removed": 524
+          }
+        }
+      }
+    },
+    "rock": {
+      "id": "rock",
+      "scale": 0.1950164939067304,
+      "center": [
+        -0.11209189891815186,
+        0.4282721281051636,
+        -0.0332733690738678
+      ],
+      "diagonal": 2.444611939722973,
+      "records": {
+        "mask": {
+          "counts": {
+            "total": 223286,
+            "readings": 0,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 103104,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 103104,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9476581048996331,
+              "depthMeanMM": 77.81823413254976,
+              "normalMeanDeg": 32.38810088993978,
+              "depthP95MM": 273.0123980329565
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9650470354707862,
+              "depthMeanMM": 40.83055173969808,
+              "normalMeanDeg": 19.680470857019394,
+              "depthP95MM": 136.27351939419256
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9674736842105263,
+              "depthMeanMM": 63.80553664585704,
+              "normalMeanDeg": 35.215797778938374,
+              "depthP95MM": 204.308606370093
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9598226792570986,
+              "depthMeanMM": 52.03410581899421,
+              "normalMeanDeg": 18.70802808729172,
+              "depthP95MM": 175.87188284662918
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9659279910028353,
+              "depthMeanMM": 83.46898291770127,
+              "normalMeanDeg": 31.831115482477216,
+              "depthP95MM": 365.0406282795284
+            }
+          ],
+          "mean": {
+            "iou": 0.9611858989681759,
+            "depthMeanMM": 63.59148225096008,
+            "normalMeanDeg": 27.5647026191333,
+            "depthP95MM": 230.90140698467994
+          }
+        },
+        "dense": {
+          "counts": {
+            "total": 223286,
+            "readings": 223286,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 107864,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 107864,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9822443720154628,
+              "depthMeanMM": 8.28446020448788,
+              "normalMeanDeg": 12.766477289112178,
+              "depthP95MM": 18.29669625472457
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9835867113529494,
+              "depthMeanMM": 3.0611460060143623,
+              "normalMeanDeg": 5.912449564030874,
+              "depthP95MM": 8.804618875094098
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.982189154316447,
+              "depthMeanMM": 4.702907486433614,
+              "normalMeanDeg": 12.773501411413474,
+              "depthP95MM": 11.66484587694848
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9801774945175439,
+              "depthMeanMM": 4.601090703893571,
+              "normalMeanDeg": 6.905162453845014,
+              "depthP95MM": 10.331782307451128
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9792406222905659,
+              "depthMeanMM": 8.60634555550683,
+              "normalMeanDeg": 13.0956808134554,
+              "depthP95MM": 18.960486839756644
+            }
+          ],
+          "mean": {
+            "iou": 0.9814876708985938,
+            "depthMeanMM": 5.851189991267252,
+            "normalMeanDeg": 10.290654306371389,
+            "depthP95MM": 13.611686030794985
+          }
+        },
+        "eight": {
+          "counts": {
+            "total": 223286,
+            "readings": 95684,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 107784,
+            "components": 2,
+            "smallFaces": 20,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 107764,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.985203125886961,
+              "depthMeanMM": 7.9359371464483015,
+              "normalMeanDeg": 13.161516550327478,
+              "depthP95MM": 20.556361738180623
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9871109073309898,
+              "depthMeanMM": 3.1085256937258277,
+              "normalMeanDeg": 6.042992437887703,
+              "depthP95MM": 10.22821844498742
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9851590191208738,
+              "depthMeanMM": 5.06011859412598,
+              "normalMeanDeg": 13.49341144629977,
+              "depthP95MM": 15.714371507065893
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9837773019271948,
+              "depthMeanMM": 4.430734716859267,
+              "normalMeanDeg": 7.267749528382298,
+              "depthP95MM": 12.074618223608265
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9824145264191069,
+              "depthMeanMM": 8.847535657740817,
+              "normalMeanDeg": 14.445412685378741,
+              "depthP95MM": 28.887660428062922
+            }
+          ],
+          "mean": {
+            "iou": 0.9847329761370253,
+            "depthMeanMM": 5.876570361780038,
+            "normalMeanDeg": 10.8822165296552,
+            "depthP95MM": 17.492246068381025
+          }
+        },
+        "four": {
+          "counts": {
+            "total": 223286,
+            "readings": 47214,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 107704,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 107704,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9854113912090404,
+              "depthMeanMM": 8.175004054511373,
+              "normalMeanDeg": 13.489090424932252,
+              "depthP95MM": 26.417381024917923
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9887826430181184,
+              "depthMeanMM": 3.1158903863403062,
+              "normalMeanDeg": 6.05116753966699,
+              "depthP95MM": 10.652497898683963
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9872595342558218,
+              "depthMeanMM": 5.814807403497021,
+              "normalMeanDeg": 14.18048008767903,
+              "depthP95MM": 19.832856934931897
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9854782087507492,
+              "depthMeanMM": 4.332479724734667,
+              "normalMeanDeg": 7.285496696215585,
+              "depthP95MM": 12.321556621249096
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9843468873695574,
+              "depthMeanMM": 9.493840329280156,
+              "normalMeanDeg": 15.122981584879122,
+              "depthP95MM": 35.81909910169513
+            }
+          ],
+          "mean": {
+            "iou": 0.9862557329206574,
+            "depthMeanMM": 6.186404379672704,
+            "normalMeanDeg": 11.225843266674595,
+            "depthP95MM": 21.0086783162956
+          }
+        },
+        "coarse": {
+          "counts": {
+            "total": 223286,
+            "readings": 3474,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 92204,
+            "components": 2,
+            "smallFaces": 12,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 92192,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9201576384546885,
+              "depthMeanMM": 38.85962696910278,
+              "normalMeanDeg": 31.288271277586812,
+              "depthP95MM": 135.82338001634028
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.927025993883792,
+              "depthMeanMM": 15.464571656310108,
+              "normalMeanDeg": 14.504345807291946,
+              "depthP95MM": 52.20300625173573
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9228533876743877,
+              "depthMeanMM": 23.411458214508997,
+              "normalMeanDeg": 29.964249912084483,
+              "depthP95MM": 65.79577513912062
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9002364309210527,
+              "depthMeanMM": 21.280720767896465,
+              "normalMeanDeg": 15.83314588465498,
+              "depthP95MM": 67.83393831376954
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9044300484229812,
+              "depthMeanMM": 37.847817313831705,
+              "normalMeanDeg": 29.77055403521934,
+              "depthP95MM": 127.80711752437554
+            }
+          ],
+          "mean": {
+            "iou": 0.9149406998713804,
+            "depthMeanMM": 27.372838984330013,
+            "normalMeanDeg": 24.272113383367515,
+            "depthP95MM": 89.89264344906834
+          }
+        },
+        "sparse": {
+          "counts": {
+            "total": 223286,
+            "readings": 889,
+            "spikes": 0,
+            "images": 0
+          },
+          "before": {
+            "triangles": 87592,
+            "components": 2,
+            "smallFaces": 84,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 87508,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.8733189377580786,
+              "depthMeanMM": 68.71250854505446,
+              "normalMeanDeg": 37.66682938779265,
+              "depthP95MM": 198.94787035846284
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9029884940433764,
+              "depthMeanMM": 33.59472864320124,
+              "normalMeanDeg": 20.69403171373991,
+              "depthP95MM": 89.91402504563828
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.8997060807555171,
+              "depthMeanMM": 42.26203286892518,
+              "normalMeanDeg": 35.70539327862691,
+              "depthP95MM": 116.70030278363707
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.8412396566788303,
+              "depthMeanMM": 41.22870406482383,
+              "normalMeanDeg": 20.651770031639035,
+              "depthP95MM": 120.88160776964257
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8394542688413028,
+              "depthMeanMM": 67.5697100983644,
+              "normalMeanDeg": 36.691432934547336,
+              "depthP95MM": 193.68763226814994
+            }
+          ],
+          "mean": {
+            "iou": 0.8713414876154211,
+            "depthMeanMM": 50.67353684407382,
+            "normalMeanDeg": 30.28189146926917,
+            "depthP95MM": 144.02628764510615
+          }
+        },
+        "noise": {
+          "counts": {
+            "total": 223286,
+            "readings": 889,
+            "spikes": 16,
+            "images": 0
+          },
+          "before": {
+            "triangles": 87832,
+            "components": 3,
+            "smallFaces": 96,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 87736,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.8754877817768517,
+              "depthMeanMM": 68.45414493877693,
+              "normalMeanDeg": 37.614008861122414,
+              "depthP95MM": 198.9055393579612
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9051879948069139,
+              "depthMeanMM": 34.24307984292562,
+              "normalMeanDeg": 20.889671616153482,
+              "depthP95MM": 90.65847567111174
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9013539884838702,
+              "depthMeanMM": 42.78796486371079,
+              "normalMeanDeg": 35.8527414764937,
+              "depthP95MM": 116.93157598899501
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.8480409792533964,
+              "depthMeanMM": 42.89467182920622,
+              "normalMeanDeg": 21.086280523520323,
+              "depthP95MM": 119.58159977355702
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.8482905283821365,
+              "depthMeanMM": 67.71395348234458,
+              "normalMeanDeg": 36.62496654749023,
+              "depthP95MM": 193.0416857471267
+            }
+          ],
+          "mean": {
+            "iou": 0.8756722545406337,
+            "depthMeanMM": 51.21876299139283,
+            "normalMeanDeg": 30.413533804956028,
+            "depthP95MM": 143.82377530775034
+          }
+        },
+        "guided": {
+          "counts": {
+            "total": 223286,
+            "readings": 889,
+            "spikes": 16,
+            "images": 0
+          },
+          "before": {
+            "triangles": 95508,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 95508,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9457263751763046,
+              "depthMeanMM": 54.355959731616615,
+              "normalMeanDeg": 32.676675916641834,
+              "depthP95MM": 203.37727899076918
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9585813052396991,
+              "depthMeanMM": 25.153330092322708,
+              "normalMeanDeg": 18.497055955409987,
+              "depthP95MM": 80.49488077066269
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9606226446796764,
+              "depthMeanMM": 42.29615476346831,
+              "normalMeanDeg": 34.94081385017632,
+              "depthP95MM": 142.73937914522725
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9372175980975029,
+              "depthMeanMM": 32.10382040129198,
+              "normalMeanDeg": 18.216119393490487,
+              "depthP95MM": 94.64483909312509
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9386263369528057,
+              "depthMeanMM": 56.390330197048506,
+              "normalMeanDeg": 32.25492310194718,
+              "depthP95MM": 263.76993697386075
+            }
+          ],
+          "mean": {
+            "iou": 0.9481548520291978,
+            "depthMeanMM": 42.059919037149626,
+            "normalMeanDeg": 27.317117643533162,
+            "depthP95MM": 157.00526299472898
+          }
+        },
+        "lights": {
+          "counts": {
+            "total": 223286,
+            "readings": 0,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 104520,
+            "components": 10,
+            "smallFaces": 156,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 104364,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9780064720048164,
+              "depthMeanMM": 48.63750946670374,
+              "normalMeanDeg": 25.224972179558854,
+              "depthP95MM": 212.81158224344586
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9834605759581306,
+              "depthMeanMM": 19.0184951163805,
+              "normalMeanDeg": 11.229613218126223,
+              "depthP95MM": 60.53054176151928
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9837306410271838,
+              "depthMeanMM": 40.85719648015389,
+              "normalMeanDeg": 27.170465136470224,
+              "depthP95MM": 151.55619492637743
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9689349612743937,
+              "depthMeanMM": 23.851267227688897,
+              "normalMeanDeg": 11.868854574429474,
+              "depthP95MM": 85.56587101712648
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9729177146380645,
+              "depthMeanMM": 51.136623572526965,
+              "normalMeanDeg": 24.84643464850603,
+              "depthP95MM": 294.0001692094624
+            }
+          ],
+          "mean": {
+            "iou": 0.9774100729805179,
+            "depthMeanMM": 36.7002183726908,
+            "normalMeanDeg": 20.068067951418165,
+            "depthP95MM": 160.8928718315863
+          }
+        },
+        "fusion": {
+          "counts": {
+            "total": 223286,
+            "readings": 889,
+            "spikes": 16,
+            "images": 128
+          },
+          "before": {
+            "triangles": 106160,
+            "components": 25,
+            "smallFaces": 368,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 105792,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9748390981971471,
+              "depthMeanMM": 44.115108675244706,
+              "normalMeanDeg": 24.76720557196554,
+              "depthP95MM": 195.51074975771442
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.980428585971699,
+              "depthMeanMM": 12.695908651954051,
+              "normalMeanDeg": 9.67465491301978,
+              "depthP95MM": 37.72861213842511
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9789601724615514,
+              "depthMeanMM": 36.36427579939607,
+              "normalMeanDeg": 26.33184049921188,
+              "depthP95MM": 144.55127395302517
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9690300027151778,
+              "depthMeanMM": 15.580603765015162,
+              "normalMeanDeg": 10.415532191867204,
+              "depthP95MM": 47.425047389610825
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.971957749458848,
+              "depthMeanMM": 46.353839437157426,
+              "normalMeanDeg": 24.24907862102415,
+              "depthP95MM": 272.63895971546714
+            }
+          ],
+          "mean": {
+            "iou": 0.9750431217608847,
+            "depthMeanMM": 31.021947265753482,
+            "normalMeanDeg": 19.087662359417713,
+            "depthP95MM": 139.57092859084852
+          }
+        },
+        "clean": {
+          "counts": {
+            "total": 223286,
+            "readings": 889,
+            "spikes": 0,
+            "images": 128
+          },
+          "before": {
+            "triangles": 106256,
+            "components": 23,
+            "smallFaces": 392,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 105864,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9743821409076364,
+              "depthMeanMM": 44.116041694237424,
+              "normalMeanDeg": 24.856872683368845,
+              "depthP95MM": 195.00635945864167
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9796829677878989,
+              "depthMeanMM": 12.763010007540663,
+              "normalMeanDeg": 9.661029360519883,
+              "depthP95MM": 37.5883238407338
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9783823493990413,
+              "depthMeanMM": 36.327261012299,
+              "normalMeanDeg": 26.38537204558322,
+              "depthP95MM": 144.26280805114112
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.968867764386352,
+              "depthMeanMM": 15.70179660956873,
+              "normalMeanDeg": 10.430289737211668,
+              "depthP95MM": 48.18056787735446
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9719731124167901,
+              "depthMeanMM": 46.31433357051168,
+              "normalMeanDeg": 24.284708556575726,
+              "depthP95MM": 272.2638069542526
+            }
+          ],
+          "mean": {
+            "iou": 0.9746576669795436,
+            "depthMeanMM": 31.044488578831498,
+            "normalMeanDeg": 19.12365447665187,
+            "depthP95MM": 139.46037323642472
+          }
+        },
+        "cast": {
+          "counts": {
+            "total": 223286,
+            "readings": 889,
+            "spikes": 16,
+            "images": 128
+          },
+          "before": {
+            "triangles": 112332,
+            "components": 25,
+            "smallFaces": 416,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 111916,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9723368114535307,
+              "depthMeanMM": 58.39230040577963,
+              "normalMeanDeg": 28.992041700613925,
+              "depthP95MM": 236.89036412721467
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9846841583906937,
+              "depthMeanMM": 14.57584973318242,
+              "normalMeanDeg": 10.528323936072928,
+              "depthP95MM": 47.16616161149787
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9835882402412505,
+              "depthMeanMM": 47.4193049933453,
+              "normalMeanDeg": 31.28544597544813,
+              "depthP95MM": 180.9585514183013
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9642017596883605,
+              "depthMeanMM": 17.160741141347987,
+              "normalMeanDeg": 10.717507033632415,
+              "depthP95MM": 51.65516745959394
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9679735931084453,
+              "depthMeanMM": 60.726123472840975,
+              "normalMeanDeg": 28.004407303603926,
+              "depthP95MM": 333.49771955037045
+            }
+          ],
+          "mean": {
+            "iou": 0.9745569125764563,
+            "depthMeanMM": 39.65486394929926,
+            "normalMeanDeg": 21.905545189874267,
+            "depthP95MM": 170.03359283339563
+          }
+        },
+        "compact": {
+          "counts": {
+            "total": 223286,
+            "readings": 189,
+            "spikes": 4,
+            "images": 32
+          },
+          "before": {
+            "triangles": 101780,
+            "components": 7,
+            "smallFaces": 140,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 101640,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9583885209713024,
+              "depthMeanMM": 68.9707092739325,
+              "normalMeanDeg": 31.27501560827493,
+              "depthP95MM": 261.52502812302544
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9655607307418553,
+              "depthMeanMM": 33.16093676302566,
+              "normalMeanDeg": 17.689928215996595,
+              "depthP95MM": 126.15469105496892
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9687107551595858,
+              "depthMeanMM": 57.117410917065584,
+              "normalMeanDeg": 34.23877305466878,
+              "depthP95MM": 194.47130019688598
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9618715762317189,
+              "depthMeanMM": 42.49938482772021,
+              "normalMeanDeg": 16.30434679447364,
+              "depthP95MM": 170.84321882505776
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9653182906642238,
+              "depthMeanMM": 72.87986107073365,
+              "normalMeanDeg": 30.388586604359094,
+              "depthP95MM": 348.2071834784026
+            }
+          ],
+          "mean": {
+            "iou": 0.9639699747537372,
+            "depthMeanMM": 54.925660570495516,
+            "normalMeanDeg": 25.979330055554612,
+            "depthP95MM": 220.24028433566815
+          }
+        },
+        "few": {
+          "counts": {
+            "total": 223286,
+            "readings": 189,
+            "spikes": 4,
+            "images": 128
+          },
+          "before": {
+            "triangles": 105460,
+            "components": 18,
+            "smallFaces": 324,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "topo": {
+            "triangles": 105136,
+            "components": 1,
+            "smallFaces": 0,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateFaces": 0
+          },
+          "views": [
+            {
+              "yaw": 31,
+              "pitch": 12,
+              "iou": 0.9768391345249294,
+              "depthMeanMM": 48.34959169748791,
+              "normalMeanDeg": 25.444916044819287,
+              "depthP95MM": 208.82061155239666
+            },
+            {
+              "yaw": -59,
+              "pitch": -17,
+              "iou": 0.9827472304095944,
+              "depthMeanMM": 18.035455088449968,
+              "normalMeanDeg": 11.194787311838644,
+              "depthP95MM": 61.60581794303402
+            },
+            {
+              "yaw": 116,
+              "pitch": 24,
+              "iou": 0.9829345785394502,
+              "depthMeanMM": 40.304028060292396,
+              "normalMeanDeg": 27.269178271232565,
+              "depthP95MM": 152.44072372273467
+            },
+            {
+              "yaw": -157,
+              "pitch": -28,
+              "iou": 0.9692562934872776,
+              "depthMeanMM": 22.699808345308856,
+              "normalMeanDeg": 11.690798685071103,
+              "depthP95MM": 85.16863583868273
+            },
+            {
+              "yaw": 11,
+              "pitch": 38,
+              "iou": 0.9722014864821006,
+              "depthMeanMM": 50.61965760393375,
+              "normalMeanDeg": 24.745625088425115,
+              "depthP95MM": 293.7361305489554
+            }
+          ],
+          "mean": {
+            "iou": 0.9767957446886705,
+            "depthMeanMM": 36.001708159094576,
+            "normalMeanDeg": 20.069061080277343,
+            "depthP95MM": 160.35438392116072
+          }
+        }
+      },
+      "geometries": {
+        "source": {
+          "vertices": 67042,
+          "triangles": 66122,
+          "hash": "00de2d6cb7646b9e18812c9fb74428663707950386bc9830bbd0acda3cd98376"
+        },
+        "mask": {
+          "vertices": 51554,
+          "triangles": 103104,
+          "hash": "af9a461d33a1cded902b017dc3e1215273cbf025ff01d29b25858f012ea54bae"
+        },
+        "dense": {
+          "vertices": 53934,
+          "triangles": 107864,
+          "hash": "40e62a7c7a359e15607732dbf1c82ddaff21337688d2f366c2e0502cf4f32300"
+        },
+        "eight": {
+          "vertices": 53884,
+          "triangles": 107764,
+          "hash": "d64715fb7c845585613e5ea836ec0c31abfa109b8b78d8f4a3958993e6a52ee2"
+        },
+        "four": {
+          "vertices": 53854,
+          "triangles": 107704,
+          "hash": "4821aa71b773cfef7c0221b468c22bc213f6b7323203a0320e91515d1ff61293"
+        },
+        "coarse": {
+          "vertices": 46098,
+          "triangles": 92192,
+          "hash": "cb8a2f251f012fa6e547b40202c92629b8cc5fecfe1dc6a37c9f2e6c27e6ec8f"
+        },
+        "sparse": {
+          "vertices": 43756,
+          "triangles": 87508,
+          "hash": "7bf3e0fdf47549d7c122f72af0c3c238fbb95075e46253a733178aedcb70860f"
+        },
+        "noise": {
+          "vertices": 43870,
+          "triangles": 87736,
+          "hash": "c4f1bb6d9414590c0aa0c00c78d9965a706c12e805ba646cbd47b6a2696b0740"
+        },
+        "guided": {
+          "vertices": 47750,
+          "triangles": 95508,
+          "hash": "7856eb6c0fdddef3290cfb489a8d0c565284fc9dbd17aac93d78140da98aa3ca"
+        },
+        "lights": {
+          "vertices": 52180,
+          "triangles": 104364,
+          "hash": "9ff14c46d9861ae54e5288f4b2c8830f71fb35f78799289ba41189fea62b9381"
+        },
+        "fusion": {
+          "vertices": 52882,
+          "triangles": 105792,
+          "hash": "49a4295ce9ce1358a95cce1de7219e3d951af00107dee5bc28c5c579b69403fe"
+        },
+        "clean": {
+          "vertices": 52918,
+          "triangles": 105864,
+          "hash": "f3fbf7467e9e5ca7d86c851d7696cdc974d85099d328813f056a90c777e12a4d"
+        },
+        "cast": {
+          "vertices": 55922,
+          "triangles": 111916,
+          "hash": "90a496cf6689e4f9400324c0c4b28d78f4dacf34f69534c477ec9a8a26137e11"
+        },
+        "compact": {
+          "vertices": 50816,
+          "triangles": 101640,
+          "hash": "4b6e395108f1ae885a6d76e5ffe246b1fd1d61e9fd278fd6bd06da0e9597eb01"
+        },
+        "few": {
+          "vertices": 52568,
+          "triangles": 105136,
+          "hash": "2bb613774bb0d73d1d58f2368e795afe55607dfbdbded56263123efc79af61cf"
+        }
+      },
+      "repeat": {
+        "1199": {
+          "guided": {
+            "iou": 0.9483951586933775,
+            "depthMeanMM": 41.92866408662367,
+            "normalMeanDeg": 27.277208284657128,
+            "depthP95MM": 155.87059876911022,
+            "spikes": 14,
+            "triangles": 95844,
+            "removed": 0
+          },
+          "lights": {
+            "iou": 0.9775628912400451,
+            "depthMeanMM": 36.71411332994639,
+            "normalMeanDeg": 20.0903034826107,
+            "depthP95MM": 160.29615682766834,
+            "spikes": 0,
+            "triangles": 104188,
+            "removed": 120
+          },
+          "fusion": {
+            "iou": 0.9751387967200504,
+            "depthMeanMM": 30.919011172110874,
+            "normalMeanDeg": 19.11908845423524,
+            "depthP95MM": 138.2779143551375,
+            "spikes": 14,
+            "triangles": 105904,
+            "removed": 428
+          },
+          "few": {
+            "iou": 0.9769778045339711,
+            "depthMeanMM": 35.99392099067063,
+            "normalMeanDeg": 20.087451086816806,
+            "depthP95MM": 160.1322913470487,
+            "spikes": 4,
+            "triangles": 105136,
+            "removed": 260
+          }
+        },
+        "19879": {
+          "guided": {
+            "iou": 0.948118812048549,
+            "depthMeanMM": 42.133119881088206,
+            "normalMeanDeg": 27.33941913033409,
+            "depthP95MM": 156.74886005587155,
+            "spikes": 18,
+            "triangles": 95576,
+            "removed": 12
+          },
+          "lights": {
+            "iou": 0.9774142754567103,
+            "depthMeanMM": 36.64312685569944,
+            "normalMeanDeg": 20.05361319175815,
+            "depthP95MM": 160.16172056156714,
+            "spikes": 0,
+            "triangles": 104244,
+            "removed": 128
+          },
+          "fusion": {
+            "iou": 0.9741800422550083,
+            "depthMeanMM": 31.073138148206603,
+            "normalMeanDeg": 19.175964957504803,
+            "depthP95MM": 140.04398563998998,
+            "spikes": 18,
+            "triangles": 105988,
+            "removed": 280
+          },
+          "few": {
+            "iou": 0.9768233682574458,
+            "depthMeanMM": 35.93077119616049,
+            "normalMeanDeg": 20.052045646666194,
+            "depthP95MM": 159.7939604434907,
+            "spikes": 3,
+            "triangles": 104976,
+            "removed": 320
+          }
+        },
+        "45317": {
+          "guided": {
+            "iou": 0.9473228863373688,
+            "depthMeanMM": 42.334174995081916,
+            "normalMeanDeg": 27.364299249408894,
+            "depthP95MM": 157.31375254868925,
+            "spikes": 28,
+            "triangles": 95532,
+            "removed": 24
+          },
+          "lights": {
+            "iou": 0.977403489053817,
+            "depthMeanMM": 36.68415246323585,
+            "normalMeanDeg": 20.075899861496143,
+            "depthP95MM": 160.1107184873278,
+            "spikes": 0,
+            "triangles": 104160,
+            "removed": 148
+          },
+          "fusion": {
+            "iou": 0.97366059376277,
+            "depthMeanMM": 31.130959837572153,
+            "normalMeanDeg": 19.172093039285723,
+            "depthP95MM": 139.82082595598834,
+            "spikes": 28,
+            "triangles": 106084,
+            "removed": 364
+          },
+          "few": {
+            "iou": 0.9767976549727097,
+            "depthMeanMM": 36.104217580038764,
+            "normalMeanDeg": 20.11628872269967,
+            "depthP95MM": 160.4613079023014,
+            "spikes": 9,
+            "triangles": 105060,
+            "removed": 292
+          }
+        }
+      }
+    }
+  },
+  "hashes": {
+    "solve": "cd8dadab90abed0a6a4a03a3e0d1c33e5859580e7f98f8a9058290205240da97",
+    "isolated": "8dee2d7e502392f7a78e97f7db5d597ae0474c97aedddaed7d6ff8ca00618d5c",
+    "shadows": "4437eba272602efcc6e3c74cdb5581234764f2fd362aebf41db9d707fdb2f6f8",
+    "consensus": "c56b4e87564c4e41f8f906713f341f5b5fa2f36a4cd8d78741d4d25ece8a480b",
+    "photometric": "bdfdfd4e12b5da1b12471c6233e6f818908d787544b4fd21af96003538775c81",
+    "acquire": "5f27b7f867b127c765cdef34f521008c82cae5e3317e9def6183cc77c61e9fec",
+    "protocol": "c9f7e042dd26c06d2d50771c312114c7b7be1086ae7173ba21629a45623079d6",
+    "subjects": "21dfbf0b0d7eea0c795328b8e0cfccae8ee3c2b309c9ed63f35e1d6f9f2ef683",
+    "run": "5ec1b3a037dc26f9d793fea10556538e164454f58d96bbd101e234b65006f413",
+    "quality": "1b027f6541097c8fcbf10d74c54a686a6a3caa3d8e3ddf78b1e6fa39fff367de"
+  }
+}

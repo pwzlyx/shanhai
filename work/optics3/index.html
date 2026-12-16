@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 多视图重建｜技术研究 09</title>
+<style>
+:root{color-scheme:dark;--bg:#111615;--text:#f1ede1;--muted:#b2bdb4;--rule:#39423d;--accent:#e5bd78;--jade:#a2deca;--num:ui-monospace,"SFMono-Regular",monospace;--serif:"Songti SC","Noto Serif SC",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,"PingFang SC",sans-serif}
+main{width:min(94%,1540px);margin:0 auto 36px}header,.row,.tools,.group,.legend,.status,.readout,.head,.card,.card span,.bottom{display:flex;align-items:center}header,.row,.tools,.legend,.status,.readout,.head,.card,.bottom{justify-content:space-between}
+header{min-height:59px;border-bottom:1px solid var(--rule);gap:10px}header b{font:600 21px var(--serif);letter-spacing:.18em}header span{color:var(--accent);letter-spacing:.18em;font-size:12px;margin-left:15px}
+button,select{color:var(--muted);font:inherit;background:none;border:0;cursor:pointer;padding:6px 11px;border-radius:4px;white-space:nowrap}
+button:hover,select:hover{color:#fff;background:#303b36}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{color:#152820;background:var(--jade);font-weight:600}button:disabled{opacity:.45;cursor:default}
+.group{gap:3px}.pill{background:#232b28;border-radius:6px;padding:3px}.pill button{min-width:65px;font-size:13px}
+.row{gap:16px;margin:17px 0 14px}h1{font:600 clamp(25px,2.4vw,38px)/1.2 var(--serif);letter-spacing:.07em;margin:0}
+.row p,.hint{color:var(--muted);font-size:13px;margin:.55em 0 0}.setup{display:flex;gap:8px;align-items:center}select{border:1px solid #57645b;color:var(--text);background:#212a26;max-width:100%;padding:8px}
+#save{color:var(--accent);border:1px solid #826b46;padding:8px 14px}#save:enabled:hover{background:var(--accent);color:#162019}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px}
+.stage{background:#303734;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.head{padding:10px 15px;background:#1d2522;gap:6px}.head span{color:var(--muted);font:12px var(--num)}.head b{font-weight:550}
+.head i{font:13px var(--num);color:var(--accent);margin-right:10px}.head:nth-child(2) b{color:var(--jade)}
+#viewport{width:100%;height:clamp(290px,min(31vw,48vh),510px);position:relative;background:#232a29}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#veil{position:absolute;top:0;bottom:0;left:33.33%;right:33.33%;display:grid;place-items:center;background:#1e2525e8;color:var(--jade);text-align:center;padding:12px;pointer-events:none}
+[hidden]{display:none!important}
+.card{background:#1a211e;padding:10px 15px;color:var(--muted);font-size:12px;gap:8px}.card span{gap:8px}
+.card strong{color:var(--text);font:500 17px var(--num)}
+.card:nth-child(2) strong{color:var(--jade)}
+.tools{gap:8px;font-size:13px;border-bottom:1px solid var(--rule);padding:8px 0;flex-wrap:wrap}
+.tools .group{gap:3px}.tools button{padding:5px 9px}.tools button[aria-pressed=true]{color:var(--jade);background:#32453d}
+#angle{font:12px var(--num);color:var(--muted)}
+.status{gap:20px;padding:10px 0 2px;color:var(--muted);font-size:13px}#status{color:var(--jade)}#status[data-error=true]{color:#ffa2a2}
+#status:before{content:"";width:6px;height:6px;display:inline-block;margin-right:7px;background:currentColor;border-radius:50%;vertical-align:middle}
+#explain{font-size:14px;margin:8px 0 14px;color:var(--text);line-height:1.8}
+#explain b{color:var(--accent);font-weight:550}details{border-top:1px solid var(--rule);padding:14px 0}
+summary{font-size:15px;cursor:pointer}summary::marker{color:var(--accent)}.table{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;margin:12px 0 5px;white-space:nowrap;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--rule);font-weight:400}
+th{color:var(--muted)}th:first-child,td:first-child{text-align:left}td button{color:inherit;padding:0}td button:hover{color:var(--accent)}
+tbody tr:hover{background:#222b27}tr.active{color:var(--jade);background:#202c27}
+footer{border-top:1px solid var(--rule);color:var(--muted);padding-top:13px;font-size:12px}
+p{margin:9px 0;color:var(--muted);line-height:1.8}a{color:var(--jade);text-underline-offset:3px}
+@media(max-height:760px) and (min-width:981px){header{min-height:48px}.row{margin:12px 0}.row p{margin-top:4px}.head,.card{padding:8px 14px}.tools{padding:6px 0}#viewport{height:clamp(254px,47vh,360px)}}
+@media(max-width:1080px){.card{flex-wrap:wrap}.card span{gap:4px}.card strong{font-size:15px}.card,.head{padding:8px 9px}.head span{font-size:10px}.tools .hint{display:none}}
+@media(max-width:850px){.row{align-items:flex-start;flex-direction:column;gap:10px}.head,.card,.card span{display:block}.head span{display:block;margin:4px 0 0 0}.card strong{margin-right:6px;font-size:14px}.card span{display:flex;justify-content:space-between}.tools button{padding:5px}.status{display:block}.status>span{display:block;margin-top:3px}.tools{justify-content:center}.head i{margin-right:4px}#viewport{height:37vw}}
+@media(max-width:600px){main{width:94%}header{align-items:stretch;flex-direction:column;padding:12px 0 0;border:0}.pill{width:100%}.pill button{flex:1;min-width:0;padding:6px 4px}.row p{font-size:12px}.setup{width:100%;font-size:12px}.setup select{flex:1;max-width:62%}#save{padding:8px}.head,.card{font-size:11px;padding:6px}.head b{font-size:12px}.head i{display:none}.card span{display:block}.card strong{display:block;margin:3px 0 1px;font-size:14px}.tools{font-size:12px}#angle{display:none}.hint,.status{font-size:12px}#explain{font-size:13px}#viewport{height:43vw}.row{margin-top:12px}#veil{font-size:12px}.head span{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><b>山海行</b><span>技术研究　卷九</span></div>
+<div class="group pill" id="subjects" aria-label="选择对象"><button data-id="head">头部扫描</button><button data-id="human">行山者</button><button data-id="zheng">狰</button><button data-id="rock">风化岩</button></div></header>
+<div class="row"><div><h1>多视图形体重建</h1><p>左侧只用轮廓，中间按所选输入重新求解，右侧为已知目标。拖动可同步旋转，滚轮缩放。</p></div>
+<div class="setup"><select id="method" aria-label="重建条件"></select><button id="save" disabled>导出 GLB ↓</button></div></div>
+<div class="stage">
+<div class="grid">
+<div class="head"><b><i>A</i>仅用轮廓</b><span id="count0">—</span></div>
+<div class="head"><b><i>B</i><label id="methodLabel">联合重建</label></b><span id="count1">—</span></div>
+<div class="head"><b><i>C</i>原始网格</b><span id="count2">—</span></div>
+</div>
+<div id="viewport"><canvas id="canvas" aria-label="三幅同步三维网格"></canvas><div id="veil">载入测量数据</div></div>
+<div class="grid">
+<div class="card" id="metric0"></div><div class="card" id="metric1"></div><div class="card" id="metric2"></div>
+</div></div>
+<div class="tools">
+<div class="group" id="angles" aria-label="五个留出机位"><button data-i="0">斜前</button><button data-i="1">侧面</button><button data-i="2">后侧</button><button data-i="3">仰视</button><button data-i="4">俯视</button><span id="angle"></span></div>
+<div class="group" id="material" aria-label="表面显示"><button data-m="clay">灰模</button><button data-m="normal">法线</button><button data-m="wire">线框</button></div>
+<div class="group"><button id="anatomy" aria-pressed="false" hidden>骨点与截面</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">复位</button></div>
+</div>
+<div class="status"><span id="status" role="status">载入本地求解器</span><span id="input"></span></div>
+<div class="hint" id="boneNote" hidden></div><div id="explain"></div>
+<details id="scores"><summary>14 组输入条件与误差明细</summary>
+<p>表内为固定随机种子的五个留出机位等权均值，点选方案名可重建。前景交并比越大越好，沿视线的深度差与法线夹角越小越好。P95 为各机位第 95 百分位深度差的均值。</p>
+<div class="table"><table><thead><tr><th>重建方法</th><th>深度点</th><th>灰度图</th><th>轮廓交并比</th><th>深度差 mm</th><th>P95 mm</th><th>法线夹角</th><th>剔除面数</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<details><summary>输入来源与实验边界</summary>
+<p>四个原件分别是头部扫描、Form II 的两具中性基体和独立测试用的风化岩扫描。先从原件合成标定观测，再用同一组 16 张轮廓和选定输入求解。求解器只能读取相机、掩码、选用的灰度图和被允许的深度点。原件用于模拟采集与最后计分。没有外部请求。</p>
+<p>每个光度机位含 8 张不同光向的线性灰度图。标准组模拟漫反射与像素噪声，遮挡组额外计算物体投影。带噪深度组包含连续误差和约 2% 的异常点。所有组先记录多余分量，再保留三角面数量最多的独立壳体。这个假设不适用于包含独立衣物、毛发和挂件的成品角色。</p>
+<p>五视角统计固定为各 512 × 512 像素的正交投影，手动旋转只改变预览。深度与法线仅在双方均可见的位置计分。骨点由已知对应的理想二维标注三角化得到，隐藏骨点也有标记，未执行自动识别。毫米数以各原始模型约定的尺度还原，跨对象不直接比毫米。这里验证已有三维形体能否被恢复，尚不能从单张原画恢复确定的深度，未测试实际游戏画面和运动。</p>
+<p>导出的 GLB 含静态顶点、法线、索引与来源信息，恢复到原件的坐标和尺度。不含骨骼、UV 与材质。</p></details>
+<footer><a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith">Infinite 头部扫描</a> · Lee Perry-Smith 制作，Morgan McGuire 与 Guedis Cardenas 转换，Keijiro Takahashi 调整。<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>　／　<a href="https://polyhaven.com/a/boulder_01">Boulder 01</a> · Rico Cilliers，Poly Haven CC0。均经缩放、投影与重建。其余为项目自有基体。</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script id="worker" type="text/plain">__WORKER__</script>
+<script>__APP__</script>
+<!--
+__LICENSE__
+-->
+</body></html>
