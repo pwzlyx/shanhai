@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>山海行　·　章莪山记</title>
+<style>
+:root{color-scheme:dark;--paper:#fff5de;--gold:#eed1a1;--ink:#10211e;--serif:"Songti SC","STSong","Noto Serif SC",serif}
+*{box-sizing:border-box}body{margin:0;background:#101a17;color:var(--paper);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
+canvas,#cover,#fallback{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}
+#fallback{object-fit:contain}
+[hidden]{display:none!important}
+#cover{z-index:4;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 64%,#2e433d,#0d1816 76%);color:var(--gold)}
+#cover strong{font:normal 42px var(--serif);letter-spacing:.32em;margin-right:-.32em}#progress{letter-spacing:.18em;color:#c4cec2;font-size:13px;margin-top:24px;max-width:74vw;line-height:1.9;overflow-wrap:anywhere}
+#border{background:linear-gradient(180deg,#07110fd4 0%,#10181252 8%,transparent 20%,transparent 69%,#05100c50 82%,#05100bdd 100%);position:fixed;inset:0;pointer-events:none}
+body.clean #border,body.clean header,body.clean footer{display:none}
+header,footer{position:fixed;display:flex;align-items:center;justify-content:space-between;left:3.4%;right:3.4%;text-shadow:0 1px 9px #000b;pointer-events:none}
+header{top:25px}footer{bottom:30px;align-items:flex-end}
+nav,button,label,aside,summary,a,input{pointer-events:auto}
+.id,.tools,.caption,.shots,nav{display:flex;align-items:center}.id{gap:14px;white-space:nowrap}.id b{font:600 22px var(--serif);letter-spacing:.12em}
+.id small{font:14px var(--serif);letter-spacing:.23em;opacity:.9;border-left:1px solid #fff6;padding-left:18px}
+.seal{width:32px;height:36px;display:grid;place-items:center;background:#9e4029;color:#fff2d9;border:1px solid #d38963;border-radius:4px;box-shadow:0 0 0 2px #943522}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
+button{appearance:none;cursor:pointer;background:none;color:inherit;font:inherit;letter-spacing:.07em;border:0;text-shadow:inherit;line-height:1.5;white-space:nowrap;padding:7px 9px;border-radius:2px}
+button:hover,button:focus-visible{background:#171e1b77;color:white;outline:1px solid #ffffff80}nav button{font:600 17px var(--serif);letter-spacing:.2em;color:#fffbf1c9;position:relative}
+nav button[aria-pressed=true]{color:var(--gold)}
+nav button[aria-pressed=true]:after{content:"";display:block;position:absolute;bottom:-6px;height:1px;background:var(--gold);box-shadow:0 1px 3px #0007;left:7%;right:9%}
+.tools{gap:8px;font-size:13px}#show{position:fixed;right:18px;top:20px;background:#1119;color:white;opacity:0}#show:hover,#show:focus-visible{opacity:1}@media(hover:none){#show{opacity:.45}}
+.caption{gap:17px;margin-bottom:17px}.caption small{font:16px Georgia,serif;font-style:italic;color:var(--gold);letter-spacing:.12em}
+.caption h1{font:500 clamp(26px,2.8vw,43px) var(--serif);margin:0;letter-spacing:.16em}
+.shots{gap:10px;flex-wrap:wrap}.shots button{border:1px solid #f1e5c05e;border-radius:3px;padding:7px 16px;background:#0e151359;backdrop-filter:blur(8px);font-size:13px}
+.shots button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#19251f;text-shadow:none;font-weight:600}
+.right{text-align:right}.right p{font-size:12px;letter-spacing:.1em;margin:0;color:#e4e4d8}.right label{font-size:13px;display:inline-flex;align-items:center;gap:10px}.right div{margin-bottom:11px}input{width:94px;accent-color:#f7d7a0;cursor:pointer}output{width:40px;text-align:left;font-variant-numeric:tabular-nums}
+dialog{width:min(500px,91vw);border:1px solid #bbaa8180;border-radius:6px;background:#12221ef2;color:var(--paper);padding:24px 29px;box-shadow:0 14px 40px #0007}
+dialog::backdrop{background:#07110e85;backdrop-filter:blur(5px)}dialog p{line-height:1.8;color:#dde0d5}dialog h2{font:24px var(--serif);margin:6px 0 14px}dialog button{float:right;border:1px solid #dec69766}a{color:var(--gold)}
+@media(max-width:850px){.id small,.right p,.tools #reset{display:none}nav{gap:12px}.tools{gap:1px}.right div{display:grid;gap:3px}.id{gap:9px}.shots button{padding:6px 10px}}
+@media(max-width:620px){.id b{font-size:18px}.seal{transform:scale(.82)}nav{top:46px;width:100%;justify-content:center}footer{bottom:19px}.right label{display:none}.right div{display:flex;gap:6px;background:#10221a70;border-radius:4px}header{top:12px}.tools{font-size:12px}.shots{gap:5px}.right{position:absolute;bottom:86px;right:0}.shots button{padding:6px 8px}.caption{margin-bottom:12px}.caption h1{font-size:25px}.shots button{font-size:12px}#border{background:linear-gradient(180deg,#081310cb,transparent 24%,transparent 73%,#081310bc)}}
+</style></head>
+<body>
+<canvas aria-label="章莪山三维实景，拖动环看，滚轮推拉，右键平移"></canvas><img id="fallback" alt="已保存的实机画面" hidden>
+<div id="border"></div>
+<header>
+<div class="id"><span class="seal"><svg width="26" height="28" viewBox="0 0 30 32" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5"><path d="M4 5L4 26L26 26L26 5M8 6L8 20L22 20L22 6M15 3V24M2 13L6 13M24 13L28 13M9 29L21 29"/></svg></span><b>山海行</b><small>章莪山记</small></div>
+<nav aria-label="观景对象"><button data-topic="forest">山涧</button><button data-topic="hunter">行山者</button><button data-topic="zheng">狰</button></nav>
+<div class="tools"><button id="reset" title="恢复此机位（0）">复位</button><button id="clean" title="隐藏界面（H）">净屏</button><button id="help">说明</button></div>
+</header>
+<footer><div><div class="caption"><small id="number">01</small><h1 id="title">涧水穿林</h1></div><div class="shots" aria-label="预设机位"></div></div>
+<div class="right"><div><button id="sun" aria-pressed="true" title="切换低角度晨光与林间日光">晨光</button><label>曝光<input id="ev" type="range" min="-1.5" max="1.5" value="0" step=".1"><output>0.0</output></label><button id="iris" aria-pressed="true">景深 开</button></div>
+<p>拖动环看　·　滚轮推拉　·　右键平移</p></div></footer>
+<button id="show" hidden>显示界面</button>
+<dialog><button id="close">关闭</button><h2>山海行　·　章莪山记</h2>
+<p id="mode">在同一片溪谷里分别观察自然环境、人物和异兽。三者共享天光与水面，近景另有面部补光。当前为单帧画质实验，人物和异兽分别静置展示。</p>
+<p id="controls">点按右下角「晨光」或「林荫」切换光照。左键拖动旋转，右键拖动平移，滚轮拉近或拉远。可用 W、A、S、D 平移镜头，Q、E 升降。双指捏合缩放。按 1、2、3 切换主体，0 回到预设机位，H 隐藏或显示界面，P 把当前画面保存为无界面的 PNG。</p>
+<p>山海行原创设计与开发。头部据 Lee Perry-Smith（Infinite-Realities / Triplegangers）的 <a target="_blank" rel="noopener" href="https://github.com/keijiro/InfiniteScan">Infinite Scan</a> 改作，Morgan McGuire、Guedis Cardenas 及 Keijiro Takahashi 转制，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。地表、岩木、林草与环境光来自 <a target="_blank" rel="noopener" href="https://polyhaven.com/license">Poly Haven</a>。页面可完全离线使用。</p>
+</dialog>
+<div id="cover"><strong>章莪山记</strong><div id="progress" role="status">正在载入山涧</div></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

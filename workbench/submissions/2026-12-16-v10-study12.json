@@ -1,0 +1,155 @@
+[
+  {
+    "id": "s12-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "单帧画质 · 临涧背影",
+    "summary": "从背后看行山者、拱桥和溪谷。拖动旋转或切换晨光与林荫，按 H 净屏。人物静置，镜头可以自由靠近。",
+    "ask": "第一眼看到了什么？背光下人物的发髻、衣服轮廓和落脚点是否清楚？",
+    "cover": "work/visual1/frames/back.jpg",
+    "links": [
+      {
+        "label": "临涧背影",
+        "path": "outputs/Shanhai-Visions-I.html#back"
+      },
+      {
+        "label": "溪谷",
+        "path": "outputs/Shanhai-Visions-I.html#forest"
+      },
+      {
+        "label": "临水",
+        "path": "outputs/Shanhai-Visions-I.html#creek"
+      },
+      {
+        "label": "新旧画面",
+        "path": "outputs/Shanhai-Visions-I-Compare.html"
+      }
+    ]
+  },
+  {
+    "id": "s12-environment",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "单帧画质 · 涧水穿林",
+    "summary": "三个机位分别看溪谷空间、低视角倒影和林下树根。桥、树冠、岩石和远山都能从侧面观察。",
+    "ask": "请从临水或树下挑一处最影响真实感的细节，写下机位和位置。",
+    "cover": "work/visual1/frames/forest.jpg",
+    "links": [
+      {
+        "label": "溪谷",
+        "path": "outputs/Shanhai-Visions-I.html#forest"
+      },
+      {
+        "label": "临水",
+        "path": "outputs/Shanhai-Visions-I.html#creek"
+      },
+      {
+        "label": "树下",
+        "path": "outputs/Shanhai-Visions-I.html#wood"
+      },
+      {
+        "label": "林木说明",
+        "path": "work/visual1/forest/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s12-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "单帧画质 · 行山者的面容与衣装",
+    "summary": "重新塑造扫描头部的五官，制作发束、胡茬、交领、肩带与玉环。近看眼神仍偏僵硬。",
+    "ask": "面容、衣襟、全身里，哪里最需要重做？换到林荫后，肤色和织物是否自然？",
+    "cover": "work/visual1/frames/hunter.jpg",
+    "links": [
+      {
+        "label": "面容",
+        "path": "outputs/Shanhai-Visions-I.html#hunter"
+      },
+      {
+        "label": "衣襟",
+        "path": "outputs/Shanhai-Visions-I.html#cloth"
+      },
+      {
+        "label": "全身",
+        "path": "outputs/Shanhai-Visions-I.html#body"
+      },
+      {
+        "label": "临涧背影",
+        "path": "outputs/Shanhai-Visions-I.html#back"
+      },
+      {
+        "label": "人物说明",
+        "path": "work/visual1/hunter/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s12-zheng",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "单帧画质 · 狰的眼鼻、角和五尾",
+    "summary": "头颈、眼鼻和侧面全身分别观察眼眶到吻部的毛流、角根、掌底和五个白色尾梢。",
+    "ask": "哪个部位还有拼接感？从侧面看是否仍能认出独角五尾的豹形？",
+    "cover": "work/visual1/frames/zheng.jpg",
+    "links": [
+      {
+        "label": "头颈",
+        "path": "outputs/Shanhai-Visions-I.html#zheng"
+      },
+      {
+        "label": "眼鼻",
+        "path": "outputs/Shanhai-Visions-I.html#eye"
+      },
+      {
+        "label": "五尾全身",
+        "path": "outputs/Shanhai-Visions-I.html#tails"
+      },
+      {
+        "label": "狰的说明",
+        "path": "work/visual1/zheng/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s12-qa",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "单帧画质 · 四组旧版与本轮实拍",
+    "summary": "并排查看两版溪岸背影、林地、人物和狰。两版构图、光照与分辨率有变化，仅供评价整体观感。稳定试玩仍用 V10。",
+    "ask": "山涧、人物、狰分别是否达到了你要求的写实观感？请指出最影响判断的机位和细节。",
+    "cover": "work/visual1/frames/creek.jpg",
+    "links": [
+      {
+        "label": "并排对照",
+        "path": "outputs/Shanhai-Visions-I-Compare.html"
+      },
+      {
+        "label": "进入实景",
+        "path": "outputs/Shanhai-Visions-I.html#back"
+      },
+      {
+        "label": "验收说明",
+        "path": "work/visual1/README.md"
+      },
+      {
+        "label": "人物原图",
+        "path": "work/visual1/frames/hunter.jpg"
+      },
+      {
+        "label": "狰的原图",
+        "path": "work/visual1/frames/eye.jpg"
+      }
+    ]
+  }
+]

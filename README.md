@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 第一阶段 · 章莪山记
+
+[从人物背后看山涧](outputs/Shanhai-Visions-I.html#back) · [行山者](outputs/Shanhai-Visions-I.html#hunter) · [狰](outputs/Shanhai-Visions-I.html#zheng) · [临水](outputs/Shanhai-Visions-I.html#creek) · [新旧画面对照](outputs/Shanhai-Visions-I-Compare.html) · [十张实机原图与说明](work/visual1/README.md)
+
+![山海行 · 临涧背影实机画面](work/visual1/frames/back.jpg)
+
+下载单文件 HTML 后在本地浏览器打开。三组静态实景可自由环看，切换晨光、林荫与景深。按 H 隐藏界面，按 P 保存当前画面。稳定试玩继续使用 V10。
+
 ## 渲染 05.1 · 近看五官，拉远看轮廓
 
 [推拉人物镜头](outputs/Shanhai-Render-V-Detail.html#portrait) · [沿河跟拍](outputs/Shanhai-Render-V-Detail.html#run) · [静帧与实机验收](work/engine5/check/detail.md)

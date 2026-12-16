@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 单帧画质对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0e1817;color:#f0ebe0;font:15px/1.65 system-ui,sans-serif;width:min(96%,2460px);padding:3vw 1vw 50px}
+h1,h2{font-family:"Songti SC","Noto Serif SC",serif;letter-spacing:.1em;font-weight:500;line-height:1.25}h1{font-size:clamp(28px,3vw,52px);margin:8px 0}h2{font-size:clamp(21px,1.9vw,34px);margin:0}
+small,b{color:#e4bd82;letter-spacing:.17em;font-weight:500}p{color:#c2c9bb;margin:.55em 0 1em}section{margin-top:2em;border-top:1px solid #b2b39a40;padding-top:1.8em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.1vw}figure{margin:0}figcaption{font-size:14px;padding:0 0 .55em;color:#c2c9bb}figure+figure figcaption{color:#ebc689}
+img{width:100%;display:block}button{font:inherit;padding:0;display:block;background:none;color:inherit;border:0;width:100%;cursor:zoom-in}
+dialog{padding:0;border:0;max-width:98vw;width:fit-content;max-height:98vh;background:transparent}dialog::backdrop{background:#040808f5}dialog button{cursor:zoom-out}dialog img{width:auto;max-width:98vw;max-height:97vh}
+@media(max-width:760px){body{padding-top:24px;width:92%}.pair{grid-template-columns:1fr;gap:15px}}
+</style>
+<header><small>山海行　／　第一阶段</small><h1>章莪山记 · 实机画面对照</h1>
+<p>点击画面放大，再点一次收起。旧版为 1280 × 720，本轮为 1920 × 1080。场景、光照与构图均有变化，适合比较总体观感。</p></header>
+<!--PAIRS-->
+<dialog><button aria-label="收起大图"><img alt="实机画面放大"></button></dialog>
+<script>
+const large=document.querySelector('dialog')
+for(const b of document.querySelectorAll('figure button'))b.onclick=()=>{
+ const src=b.firstElementChild,img=large.querySelector('img')
+ img.src=src.src;img.alt=src.alt;large.showModal()
+}
+large.onclick=()=>large.close()
+</script>
+<footer><p>本轮行山者头部基于 Lee Perry-Smith 的 Infinite Scan 改作，依照 <a style="color:inherit" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> 使用，原件见 <a style="color:inherit" href="https://github.com/keijiro/InfiniteScan">InfiniteScan</a>。环境素材来自 Poly Haven。各项来源与处理方法见项目的单帧画质说明。</p></footer>
+</html>
