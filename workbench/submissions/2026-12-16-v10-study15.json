@@ -1,0 +1,85 @@
+[
+  {
+    "id": "s15-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "行山者 · 三种实测体型",
+    "summary": "同一套网格拟合三名身高接近的成年样本。在行山者视角选择人形，比较灰模和衣物，松开滑块后重算。",
+    "ask": "切换体型和屈膝姿态后，肩袖、肘腕、袍摆与膝盖哪一处最不自然？",
+    "cover": "work/form3/frames/human.png",
+    "links": [
+      {
+        "label": "行山者",
+        "path": "outputs/Shanhai-Form-III.html#human"
+      },
+      {
+        "label": "人体灰模",
+        "path": "work/form3/frames/human-clay.png"
+      },
+      {
+        "label": "样本与测量",
+        "path": "work/form3/reference/builds.md"
+      }
+    ]
+  },
+  {
+    "id": "s15-zheng",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "溪畔遇狰 · 解剖约束形变",
+    "summary": "实测豹的胸围和肢段比例参与体型拟合。让狰前伸一掌，核对肩胛、腰腹、跗关节和脚掌。全身视角可见五尾。",
+    "ask": "正常视距下，哪些形体还像拼接件？低头和前伸时的重量感是否可信？",
+    "cover": "work/form3/frames/encounter.png",
+    "links": [
+      {
+        "label": "相逢",
+        "path": "outputs/Shanhai-Form-III.html#encounter"
+      },
+      {
+        "label": "狰 · 全身",
+        "path": "outputs/Shanhai-Form-III.html#beast"
+      },
+      {
+        "label": "狰 · 近观",
+        "path": "outputs/Shanhai-Form-III.html#watch"
+      },
+      {
+        "label": "4K 原图",
+        "path": "work/form3/frames/encounter-4k.png"
+      }
+    ]
+  },
+  {
+    "id": "s15-qa",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "基体与实景 · 同机位复核",
+    "summary": "人体、狰共 16 组基体回归。保留中性、受力和灰模原图，单独检查四掌在凹凸河床上的落点。",
+    "ask": "对比中性和受力画面，重点看胸腹与四肢的间隙、肩胛和后掌。",
+    "cover": "work/form3/frames/beast-clay.png",
+    "links": [
+      {
+        "label": "中性",
+        "path": "work/form3/frames/beast-rest.png"
+      },
+      {
+        "label": "受力",
+        "path": "work/form3/frames/beast.png"
+      },
+      {
+        "label": "灰模",
+        "path": "work/form3/frames/beast-clay.png"
+      },
+      {
+        "label": "数据与局限",
+        "path": "work/form3/README.md"
+      }
+    ]
+  }
+]

@@ -1,0 +1,3034 @@
+{
+  "units": {
+    "length": "m",
+    "volume": "m³",
+    "change": "%",
+    "ratios": "unitless"
+  },
+  "method": {
+    "audit": "Same shape and bulk at pose 0. Signed volume. flippedFaces counts turns beyond 90 degrees from neutral.",
+    "fromSource": "Relative to the original unwarped geometry, including changes in build.",
+    "sections": "Torso loop only. Width along X, depth along Z for humans or Y for Zheng. Girth by convex hull. Delta = actual minus reference.",
+    "reference": "Only neutral poses comparable. Human external chest width is not compressed rib width. No measured leopard waist or chest depth.",
+    "limbs": "YZ distances, distal / proximal. Solver = forward kinematics. Surface = profile joints transported through the complete field.",
+    "muscles": "Selected cross-joint solver bands. Length and width changes relative to same build at rest. Not measured flesh deformation.",
+    "separation": "Y stations through the transported human axis or fixed lower beast leg. Gaps between projected closed loop bounds. Only local to the sampled plane."
+  },
+  "human": {
+    "reference": {
+      "chest": {
+        "depth": 0.25,
+        "girth": 1.062
+      },
+      "waist": {
+        "width": 0.322,
+        "depth": 0.233,
+        "girth": 0.929
+      }
+    },
+    "fit": {
+      "chest": [
+        1.1383024,
+        1.1748285
+      ],
+      "waist": [
+        1.1709374,
+        1.087803
+      ],
+      "chestLift": 0,
+      "waistLift": 0
+    },
+    "source": {
+      "vertices": 36916,
+      "triangles": 73828,
+      "volume": 0.0628463,
+      "nonFinite": 0,
+      "zeroNormals": 0,
+      "degenerateFaces": 0,
+      "reversedNormals": 0
+    },
+    "cases": {
+      "original": {
+        "shape": 0,
+        "pose": 0,
+        "bulk": 0,
+        "neutral": "original",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0628463,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0628463,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 3,
+            "width": 0.3455678,
+            "depth": 0.2133371,
+            "girth": 0.9153176,
+            "surfaceGirth": 0.9241316,
+            "delta": {
+              "depth": -0.0366629,
+              "girth": -0.1466824
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.2749933,
+            "depth": 0.2141932,
+            "girth": 0.798482,
+            "surfaceGirth": 0.8073383,
+            "delta": {
+              "width": -0.0470067,
+              "depth": -0.0188068,
+              "girth": -0.130518
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3282271,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "bicepsR": {
+            "length": 0.3373989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsL": {
+            "length": 0.3236186,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 0.330929,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.264": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0197393,
+              "right": 0.0192228
+            },
+            "widths": {
+              "torso": 0.3455678,
+              "elbowL": 0.0879823,
+              "elbowR": 0.089038
+            },
+            "separated": true
+          },
+          "1.054": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0828754,
+              "right": 0.0827936
+            },
+            "widths": {
+              "torso": 0.2749933,
+              "elbowL": 0.086678,
+              "elbowR": 0.0866345
+            },
+            "separated": true
+          },
+          "0.49": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.1661256
+            },
+            "widths": {
+              "kneeL": 0.0956283,
+              "kneeR": 0.0954445
+            },
+            "separated": true
+          }
+        }
+      },
+      "fit": {
+        "shape": 1,
+        "pose": 0,
+        "bulk": 0,
+        "neutral": "fit",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0710974,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0710974,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 13.1289992,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.9610853,
+            "p01": 0.9826815,
+            "p05": 0.9979987,
+            "p50": 1.0008546,
+            "p95": 1.1868492,
+            "p99": 1.3164909,
+            "max": 1.606238
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 3,
+            "width": 0.4023193,
+            "depth": 0.2499785,
+            "girth": 1.0619561,
+            "surfaceGirth": 1.0747345,
+            "delta": {
+              "depth": -0.0000215,
+              "girth": -0.0000439
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.3219861,
+            "depth": 0.2330053,
+            "girth": 0.9072989,
+            "surfaceGirth": 0.9164866,
+            "delta": {
+              "width": -0.0000139,
+              "depth": 0.0000053,
+              "girth": -0.0217011
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.509416,
+              "elbowRatio": 0.951236,
+              "kneeRatio": 0.9219175
+            },
+            "R": {
+              "shoulderHip": 0.5080619,
+              "elbowRatio": 0.9204796,
+              "kneeRatio": 0.9322048
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3282271,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "bicepsR": {
+            "length": 0.3373989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsL": {
+            "length": 0.3236186,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 0.330929,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.264": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0284078,
+              "right": 0.0276749
+            },
+            "widths": {
+              "torso": 0.4023193,
+              "elbowL": 0.098035,
+              "elbowR": 0.0993036
+            },
+            "separated": true
+          },
+          "1.054": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1106979,
+              "right": 0.1106008
+            },
+            "widths": {
+              "torso": 0.3219861,
+              "elbowL": 0.0878926,
+              "elbowR": 0.0878644
+            },
+            "separated": true
+          },
+          "0.49": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.1661256
+            },
+            "widths": {
+              "kneeL": 0.0956283,
+              "kneeR": 0.0954445
+            },
+            "separated": true
+          }
+        }
+      },
+      "half": {
+        "shape": 1,
+        "pose": 0.5,
+        "bulk": 0,
+        "neutral": "fit",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0710974,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0709048,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.2708695,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.873115,
+            "p01": 0.9282823,
+            "p05": 0.9594478,
+            "p50": 0.9999722,
+            "p95": 1.0376231,
+            "p99": 1.0659523,
+            "max": 1.1271622
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 12.8225673,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.8701803,
+            "p01": 0.9379122,
+            "p05": 0.9591775,
+            "p50": 1.0159213,
+            "p95": 1.1952163,
+            "p99": 1.3176032,
+            "max": 1.613763
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 3,
+            "width": 0.4163849,
+            "depth": 0.2566357,
+            "girth": 1.0898257,
+            "surfaceGirth": 1.1040706,
+            "delta": {
+              "depth": 0.0066357,
+              "girth": 0.0278257
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.3291827,
+            "depth": 0.2344203,
+            "girth": 0.9145859,
+            "surfaceGirth": 0.9350653,
+            "delta": {
+              "width": 0.0071827,
+              "depth": 0.0014203,
+              "girth": -0.0144141
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5094064,
+              "elbowRatio": 0.9201932,
+              "kneeRatio": 0.8698943
+            },
+            "R": {
+              "shoulderHip": 0.5107883,
+              "elbowRatio": 0.917999,
+              "kneeRatio": 0.9369657
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3208745,
+            "lengthPct": -2.2400857,
+            "widthPct": 1.1392186
+          },
+          "bicepsR": {
+            "length": 0.3344156,
+            "lengthPct": -0.8842019,
+            "widthPct": 0.4450545
+          },
+          "tricepsL": {
+            "length": 0.3289166,
+            "lengthPct": 1.6371094,
+            "widthPct": -0.8086394
+          },
+          "tricepsR": {
+            "length": 0.3359089,
+            "lengthPct": 1.5048359,
+            "widthPct": -0.744031
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.245272936883486": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0303782,
+              "right": 0.0357411
+            },
+            "widths": {
+              "torso": 0.3953238,
+              "elbowL": 0.1001438,
+              "elbowR": 0.0992941
+            },
+            "separated": true
+          },
+          "1.0356912373380294": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1117528,
+              "right": 0.1116579
+            },
+            "widths": {
+              "torso": 0.3226249,
+              "elbowL": 0.0878088,
+              "elbowR": 0.0875038
+            },
+            "separated": true
+          },
+          "0.47810018910281066": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.2382792
+            },
+            "widths": {
+              "kneeL": 0.095633,
+              "kneeR": 0.0954444
+            },
+            "separated": true
+          }
+        }
+      },
+      "full": {
+        "shape": 1,
+        "pose": 1,
+        "bulk": 0,
+        "neutral": "fit",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0710974,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0708939,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.2862728,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.7498224,
+            "p01": 0.8478176,
+            "p05": 0.9221323,
+            "p50": 0.9999998,
+            "p95": 1.09484,
+            "p99": 1.1812028,
+            "max": 1.3444687
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 12.8051417,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.7473021,
+            "p01": 0.8574126,
+            "p05": 0.9223758,
+            "p50": 1.0303718,
+            "p95": 1.2228097,
+            "p99": 1.3231512,
+            "max": 1.6184924
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 2,
+            "width": 0.5327955,
+            "depth": 0.2626819,
+            "girth": 1.3194042,
+            "surfaceGirth": 1.4624826,
+            "delta": {
+              "depth": 0.0126819,
+              "girth": 0.2574042
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.334485,
+            "depth": 0.2397086,
+            "girth": 0.9235838,
+            "surfaceGirth": 0.9546066,
+            "delta": {
+              "width": 0.012485,
+              "depth": 0.0067086,
+              "girth": -0.0054162
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5115876,
+              "elbowRatio": 0.8719041,
+              "kneeRatio": 0.7977074
+            },
+            "R": {
+              "shoulderHip": 0.515979,
+              "elbowRatio": 0.9244666,
+              "kneeRatio": 0.9548881
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3127067,
+            "lengthPct": -4.7285368,
+            "widthPct": 2.4515616
+          },
+          "bicepsR": {
+            "length": 0.330541,
+            "lengthPct": -2.0325576,
+            "widthPct": 1.0320383
+          },
+          "tricepsL": {
+            "length": 0.3331795,
+            "lengthPct": 2.9543858,
+            "widthPct": -1.445247
+          },
+          "tricepsR": {
+            "length": 0.3407201,
+            "lengthPct": 2.9586767,
+            "widthPct": -1.4473007
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.227855393974752": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0306034,
+              "right": 0.0448521
+            },
+            "widths": {
+              "torso": 0.387693,
+              "elbowL": 0.1039104,
+              "elbowR": 0.0994946
+            },
+            "separated": true
+          },
+          "1.018990536728387": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1115908,
+              "right": 0.1131574
+            },
+            "widths": {
+              "torso": 0.3232266,
+              "elbowL": 0.0868227,
+              "elbowR": 0.0871975
+            },
+            "separated": true
+          },
+          "0.4662003782056213": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.3104328
+            },
+            "widths": {
+              "kneeL": 0.0956377,
+              "kneeR": 0.0954444
+            },
+            "separated": true
+          }
+        }
+      },
+      "slimRest": {
+        "shape": 1,
+        "pose": 0,
+        "bulk": -0.04,
+        "neutral": "slimRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.068849,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.068849,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 9.5513136,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.9564583,
+            "p01": 0.9721425,
+            "p05": 0.9892184,
+            "p50": 1,
+            "p95": 1.1557978,
+            "p99": 1.3064286,
+            "max": 1.564805
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 3,
+            "width": 0.3896915,
+            "depth": 0.2414544,
+            "girth": 1.0266229,
+            "surfaceGirth": 1.0392136,
+            "delta": {
+              "depth": -0.0085456,
+              "girth": -0.0353771
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.3109881,
+            "depth": 0.22444,
+            "girth": 0.8753729,
+            "surfaceGirth": 0.8842076,
+            "delta": {
+              "width": -0.0110119,
+              "depth": -0.00856,
+              "girth": -0.0536271
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5093928,
+              "elbowRatio": 0.9512199,
+              "kneeRatio": 0.9218139
+            },
+            "R": {
+              "shoulderHip": 0.5080622,
+              "elbowRatio": 0.9206367,
+              "kneeRatio": 0.9321708
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3282271,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "bicepsR": {
+            "length": 0.3373989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsL": {
+            "length": 0.3236186,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 0.330929,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.264": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.02853,
+              "right": 0.027793
+            },
+            "widths": {
+              "torso": 0.3896915,
+              "elbowL": 0.0959642,
+              "elbowR": 0.0972183
+            },
+            "separated": true
+          },
+          "1.054": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1093459,
+              "right": 0.1092477
+            },
+            "widths": {
+              "torso": 0.3109881,
+              "elbowL": 0.0880392,
+              "elbowR": 0.0880121
+            },
+            "separated": true
+          },
+          "0.49": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.1661256
+            },
+            "widths": {
+              "kneeL": 0.0956283,
+              "kneeR": 0.0954445
+            },
+            "separated": true
+          }
+        }
+      },
+      "slim": {
+        "shape": 1,
+        "pose": 1,
+        "bulk": -0.04,
+        "neutral": "slimRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.068849,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0686236,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.3273819,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.7474632,
+            "p01": 0.8471375,
+            "p05": 0.922194,
+            "p50": 1.0000001,
+            "p95": 1.0947553,
+            "p99": 1.1812028,
+            "max": 1.3444687
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 9.1926624,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.7391041,
+            "p01": 0.8524456,
+            "p05": 0.9222138,
+            "p50": 1.0222978,
+            "p95": 1.1929484,
+            "p99": 1.3137819,
+            "max": 1.5798809
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 2,
+            "width": 0.5194888,
+            "depth": 0.2543817,
+            "girth": 1.2855338,
+            "surfaceGirth": 1.4226633,
+            "delta": {
+              "depth": 0.0043817,
+              "girth": 0.2235338
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.3229906,
+            "depth": 0.2309595,
+            "girth": 0.8910881,
+            "surfaceGirth": 0.9207321,
+            "delta": {
+              "width": 0.0009906,
+              "depth": -0.0020405,
+              "girth": -0.0379119
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5116135,
+              "elbowRatio": 0.8726511,
+              "kneeRatio": 0.7974506
+            },
+            "R": {
+              "shoulderHip": 0.5159496,
+              "elbowRatio": 0.9234349,
+              "kneeRatio": 0.9549193
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3127067,
+            "lengthPct": -4.7285368,
+            "widthPct": 2.4515616
+          },
+          "bicepsR": {
+            "length": 0.330541,
+            "lengthPct": -2.0325576,
+            "widthPct": 1.0320383
+          },
+          "tricepsL": {
+            "length": 0.3331795,
+            "lengthPct": 2.9543858,
+            "widthPct": -1.445247
+          },
+          "tricepsR": {
+            "length": 0.3407201,
+            "lengthPct": 2.9586767,
+            "widthPct": -1.4473007
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.2279297160227705": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0307948,
+              "right": 0.044427
+            },
+            "widths": {
+              "torso": 0.3755564,
+              "elbowL": 0.1018762,
+              "elbowR": 0.0974732
+            },
+            "separated": true
+          },
+          "1.0190370024403348": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1106939,
+              "right": 0.1119188
+            },
+            "widths": {
+              "torso": 0.3121389,
+              "elbowL": 0.0867421,
+              "elbowR": 0.0873393
+            },
+            "separated": true
+          },
+          "0.4662003782056213": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.3104328
+            },
+            "widths": {
+              "kneeL": 0.0956377,
+              "kneeR": 0.0954444
+            },
+            "separated": true
+          }
+        }
+      },
+      "broadRest": {
+        "shape": 1,
+        "pose": 0,
+        "bulk": 0.04,
+        "neutral": "broadRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0734123,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0734123,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 16.8124064,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.9529419,
+            "p01": 0.978917,
+            "p05": 0.9995876,
+            "p50": 1.0041269,
+            "p95": 1.2214882,
+            "p99": 1.3281984,
+            "max": 1.6474076
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 3,
+            "width": 0.4148819,
+            "depth": 0.2585026,
+            "girth": 1.0972535,
+            "surfaceGirth": 1.1102131,
+            "delta": {
+              "depth": 0.0085026,
+              "girth": 0.0352535
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.332984,
+            "depth": 0.2415706,
+            "girth": 0.9392255,
+            "surfaceGirth": 0.9487664,
+            "delta": {
+              "width": 0.010984,
+              "depth": 0.0085706,
+              "girth": 0.0102255
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5094393,
+              "elbowRatio": 0.951252,
+              "kneeRatio": 0.9220208
+            },
+            "R": {
+              "shoulderHip": 0.5080616,
+              "elbowRatio": 0.9203223,
+              "kneeRatio": 0.9322386
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3282271,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "bicepsR": {
+            "length": 0.3373989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsL": {
+            "length": 0.3236186,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 0.330929,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.264": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.028281,
+              "right": 0.0275519
+            },
+            "widths": {
+              "torso": 0.4148819,
+              "elbowL": 0.1001429,
+              "elbowR": 0.1014265
+            },
+            "separated": true
+          },
+          "1.054": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1120498,
+              "right": 0.1119539
+            },
+            "widths": {
+              "torso": 0.332984,
+              "elbowL": 0.0877462,
+              "elbowR": 0.0877168
+            },
+            "separated": true
+          },
+          "0.49": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.1661256
+            },
+            "widths": {
+              "kneeL": 0.0956283,
+              "kneeR": 0.0954445
+            },
+            "separated": true
+          }
+        }
+      },
+      "broad": {
+        "shape": 1,
+        "pose": 1,
+        "bulk": 0.04,
+        "neutral": "broadRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0734123,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 36916,
+            "triangles": 73828,
+            "volume": 0.0732312,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.2466935,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.7523176,
+            "p01": 0.8474599,
+            "p05": 0.9220606,
+            "p50": 0.9999996,
+            "p95": 1.094946,
+            "p99": 1.1811569,
+            "max": 1.3444687
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 16.5242378,
+          "areaRatio": {
+            "count": 73828,
+            "min": 0.7549714,
+            "p01": 0.861042,
+            "p05": 0.9225249,
+            "p50": 1.0382691,
+            "p95": 1.2530057,
+            "p99": 1.3350911,
+            "max": 1.6591469
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "y",
+            "level": 1.264,
+            "loops": 2,
+            "width": 0.5460742,
+            "depth": 0.2709666,
+            "girth": 1.3532726,
+            "surfaceGirth": 1.5023925,
+            "delta": {
+              "depth": 0.0209666,
+              "girth": 0.2912726
+            }
+          },
+          "waist": {
+            "axis": "y",
+            "level": 1.054,
+            "loops": 3,
+            "width": 0.3459829,
+            "depth": 0.2484566,
+            "girth": 0.9560841,
+            "surfaceGirth": 0.9885048,
+            "delta": {
+              "width": 0.0239829,
+              "depth": 0.0154566,
+              "girth": 0.0270841
+            }
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 0.5093457,
+              "elbowRatio": 0.9510079,
+              "kneeRatio": 0.9216895
+            },
+            "R": {
+              "shoulderHip": 0.508063,
+              "elbowRatio": 0.9207991,
+              "kneeRatio": 0.9321299
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 0.5115616,
+              "elbowRatio": 0.871157,
+              "kneeRatio": 0.7979642
+            },
+            "R": {
+              "shoulderHip": 0.5160085,
+              "elbowRatio": 0.9254992,
+              "kneeRatio": 0.9548568
+            }
+          }
+        },
+        "muscles": {
+          "bicepsL": {
+            "length": 0.3127067,
+            "lengthPct": -4.7285368,
+            "widthPct": 2.4515616
+          },
+          "bicepsR": {
+            "length": 0.330541,
+            "lengthPct": -2.0325576,
+            "widthPct": 1.0320383
+          },
+          "tricepsL": {
+            "length": 0.3331795,
+            "lengthPct": 2.9543858,
+            "widthPct": -1.445247
+          },
+          "tricepsR": {
+            "length": 0.3407201,
+            "lengthPct": 2.9586767,
+            "widthPct": -1.4473007
+          },
+          "quadricepsL": {
+            "length": 0.4915415,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 0.4855203,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsL": {
+            "length": 0.4884527,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringsR": {
+            "length": 0.484001,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "1.2277810719267337": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.0304028,
+              "right": 0.0452654
+            },
+            "widths": {
+              "torso": 0.3997767,
+              "elbowL": 0.1059806,
+              "elbowR": 0.1015577
+            },
+            "separated": true
+          },
+          "1.0189440710164392": {
+            "loops": 3,
+            "gaps": {
+              "left": 0.1124845,
+              "right": 0.114394
+            },
+            "widths": {
+              "torso": 0.3343175,
+              "elbowL": 0.0869038,
+              "elbowR": 0.0870553
+            },
+            "separated": true
+          },
+          "0.4662003782056213": {
+            "loops": 2,
+            "gaps": {
+              "legs": 0.3104328
+            },
+            "widths": {
+              "kneeL": 0.0956377,
+              "kneeR": 0.0954444
+            },
+            "separated": true
+          }
+        }
+      }
+    }
+  },
+  "zheng": {
+    "reference": {
+      "designLength": 5.94,
+      "chest": {
+        "girth": 3.069
+      },
+      "waist": {},
+      "elbowRatio": 1.0930233,
+      "kneeRatio": 1.1968254
+    },
+    "fit": {
+      "chest": [
+        0.7433197,
+        0.8453924
+      ],
+      "length": 5.94
+    },
+    "source": {
+      "vertices": 131636,
+      "triangles": 263268,
+      "volume": 8.1925393,
+      "nonFinite": 0,
+      "zeroNormals": 0,
+      "degenerateFaces": 0,
+      "reversedNormals": 0
+    },
+    "cases": {
+      "original": {
+        "shape": 0,
+        "pose": 0,
+        "bulk": 0,
+        "neutral": "original",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 8.1925393,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 8.1925393,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 1.2883214,
+            "depth": 1.3019469,
+            "girth": 4.1109379,
+            "surfaceGirth": 4.1756714,
+            "delta": {
+              "girth": 1.0419379
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.67,
+            "loops": 1,
+            "width": 1.1073572,
+            "depth": 1.0878341,
+            "girth": 3.7139345,
+            "surfaceGirth": 3.8014274,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 0.9093874,
+              "kneeRatio": 0.891247
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 0.9009003,
+              "kneeRatio": 0.8927741
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 0.9093874,
+              "kneeRatio": 0.891247
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 0.9009003,
+              "kneeRatio": 0.8927741
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.3598029,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 1.3598029,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisL": {
+            "length": 0.9500763,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisR": {
+            "length": 0.9500763,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 1.3183911,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 1.3183911,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringL": {
+            "length": 1.4936,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringR": {
+            "length": 1.4936,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.042886,
+              "hind": 0.9305425,
+              "between": 2.145888
+            },
+            "widths": {
+              "elbowL": 0.3809835,
+              "elbowR": 0.3805691,
+              "kneeL": 0.3051462,
+              "kneeR": 0.3048637
+            },
+            "separated": true
+          }
+        }
+      },
+      "fit": {
+        "shape": 1,
+        "pose": 0,
+        "bulk": 0,
+        "neutral": "fit",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.2496277,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.2496277,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -11.5093933,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.4473178,
+            "p01": 0.6504052,
+            "p05": 0.7580396,
+            "p50": 0.9406157,
+            "p95": 1.2762081,
+            "p99": 1.4009545,
+            "max": 1.6960003
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 0.9510674,
+            "depth": 1.0836664,
+            "girth": 3.2453334,
+            "surfaceGirth": 3.3015211,
+            "delta": {
+              "girth": 0.1763334
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.7720309,
+            "depth": 0.8609915,
+            "girth": 2.7605611,
+            "surfaceGirth": 2.8277096,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 3.0158588,
+              "elbowRatio": 1.0012588,
+              "kneeRatio": 1.1663168
+            },
+            "R": {
+              "shoulderHip": 3.0073937,
+              "elbowRatio": 1.0042495,
+              "kneeRatio": 1.1651994
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.292353,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 1.2879989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisL": {
+            "length": 0.9099092,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisR": {
+            "length": 0.9070531,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 1.2169763,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 1.220262,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringL": {
+            "length": 1.4318674,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringR": {
+            "length": 1.4301278,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.0324821,
+              "hind": 0.9303646,
+              "between": 2.6031477
+            },
+            "widths": {
+              "elbowL": 0.3716446,
+              "elbowR": 0.3703383,
+              "kneeL": 0.2864493,
+              "kneeR": 0.285816
+            },
+            "separated": true
+          }
+        }
+      },
+      "half": {
+        "shape": 1,
+        "pose": 0.5,
+        "bulk": 0,
+        "neutral": "fit",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.2496277,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.2364956,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.181141,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.6990808,
+            "p01": 0.8533182,
+            "p05": 0.9030933,
+            "p50": 1,
+            "p95": 1.088182,
+            "p99": 1.1561393,
+            "max": 1.3766144
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -11.6696861,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.4079651,
+            "p01": 0.6386568,
+            "p05": 0.7573641,
+            "p50": 0.9321604,
+            "p95": 1.2908348,
+            "p99": 1.4409735,
+            "max": 1.7249171
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 0.9510674,
+            "depth": 1.0836668,
+            "girth": 3.2453334,
+            "surfaceGirth": 3.3015214,
+            "delta": {
+              "girth": 0.1763334
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.7720309,
+            "depth": 0.8663957,
+            "girth": 2.7627061,
+            "surfaceGirth": 2.8299361,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 2.9760312,
+              "elbowRatio": 0.986434,
+              "kneeRatio": 1.1554224
+            },
+            "R": {
+              "shoulderHip": 3.0461334,
+              "elbowRatio": 1.0414057,
+              "kneeRatio": 1.1757445
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.2949991,
+            "lengthPct": 0.2047539,
+            "widthPct": -0.10222
+          },
+          "tricepsR": {
+            "length": 1.2775492,
+            "lengthPct": -0.8113133,
+            "widthPct": 0.4081418
+          },
+          "brachialisL": {
+            "length": 0.9105782,
+            "lengthPct": 0.0735213,
+            "widthPct": -0.0367404
+          },
+          "brachialisR": {
+            "length": 0.9037152,
+            "lengthPct": -0.3679953,
+            "widthPct": 0.184507
+          },
+          "quadricepsL": {
+            "length": 1.2226248,
+            "lengthPct": 0.464141,
+            "widthPct": -0.2312658
+          },
+          "quadricepsR": {
+            "length": 1.2109872,
+            "lengthPct": -0.760062,
+            "widthPct": 0.3822112
+          },
+          "hamstringL": {
+            "length": 1.4553628,
+            "lengthPct": 1.6408951,
+            "widthPct": -0.8104867
+          },
+          "hamstringR": {
+            "length": 1.4008422,
+            "lengthPct": -2.0477637,
+            "widthPct": 1.0398801
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.0297026,
+              "hind": 0.9306725,
+              "between": 2.4346063
+            },
+            "widths": {
+              "elbowL": 0.3690286,
+              "elbowR": 0.3817569,
+              "kneeL": 0.2904423,
+              "kneeR": 0.280196
+            },
+            "separated": true
+          }
+        }
+      },
+      "full": {
+        "shape": 1,
+        "pose": 1,
+        "bulk": 0,
+        "neutral": "fit",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.2496277,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.1967137,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.7298859,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.5083801,
+            "p01": 0.7401477,
+            "p05": 0.8142106,
+            "p50": 1,
+            "p95": 1.176248,
+            "p99": 1.3314549,
+            "max": 1.8090916
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -12.1552738,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.3587504,
+            "p01": 0.5892301,
+            "p05": 0.7112543,
+            "p50": 0.9307711,
+            "p95": 1.3185562,
+            "p99": 1.5613607,
+            "max": 1.8293588
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 0.9510674,
+            "depth": 1.0836673,
+            "girth": 3.2453334,
+            "surfaceGirth": 3.3015217,
+            "delta": {
+              "girth": 0.1763334
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.7720309,
+            "depth": 0.8744293,
+            "girth": 2.7635779,
+            "surfaceGirth": 2.8303909,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 2.9362086,
+              "elbowRatio": 0.9756539,
+              "kneeRatio": 1.1432686
+            },
+            "R": {
+              "shoulderHip": 3.0863656,
+              "elbowRatio": 1.1047352,
+              "kneeRatio": 1.1828603
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.2948039,
+            "lengthPct": 0.1896443,
+            "widthPct": -0.0946875
+          },
+          "tricepsR": {
+            "length": 1.2579997,
+            "lengthPct": -2.3291289,
+            "widthPct": 1.1853107
+          },
+          "brachialisL": {
+            "length": 0.9105311,
+            "lengthPct": 0.0683382,
+            "widthPct": -0.0341516
+          },
+          "brachialisR": {
+            "length": 0.8955827,
+            "lengthPct": -1.2645811,
+            "widthPct": 0.6383513
+          },
+          "quadricepsL": {
+            "length": 1.2259894,
+            "lengthPct": 0.7406129,
+            "widthPct": -0.3682622
+          },
+          "quadricepsR": {
+            "length": 1.1975681,
+            "lengthPct": -1.8597494,
+            "widthPct": 0.943049
+          },
+          "hamstringL": {
+            "length": 1.4738399,
+            "lengthPct": 2.9313157,
+            "widthPct": -1.434203
+          },
+          "hamstringR": {
+            "length": 1.3643902,
+            "lengthPct": -4.5966245,
+            "widthPct": 2.3807082
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.0274682,
+              "hind": 0.9317976,
+              "between": 2.2454215
+            },
+            "widths": {
+              "elbowL": 0.3666185,
+              "elbowR": 0.3883248,
+              "kneeL": 0.2934692,
+              "kneeR": 0.2796343
+            },
+            "separated": true
+          }
+        }
+      },
+      "slimRest": {
+        "shape": 1,
+        "pose": 0,
+        "bulk": -0.04,
+        "neutral": "slimRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 6.6810912,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 6.6810912,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -18.4490788,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.3806731,
+            "p01": 0.5824829,
+            "p05": 0.7144724,
+            "p50": 0.9080144,
+            "p95": 1.2452871,
+            "p99": 1.3774071,
+            "max": 1.7667021
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 0.8995348,
+            "depth": 1.0315892,
+            "girth": 3.0810309,
+            "surfaceGirth": 3.1346531,
+            "delta": {
+              "girth": 0.0120309
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.7277363,
+            "depth": 0.81836,
+            "girth": 2.6161431,
+            "surfaceGirth": 2.6791875,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 3.0158298,
+              "elbowRatio": 1.0513807,
+              "kneeRatio": 1.2139857
+            },
+            "R": {
+              "shoulderHip": 3.0073645,
+              "elbowRatio": 1.0525549,
+              "kneeRatio": 1.213848
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.292353,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 1.2879989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisL": {
+            "length": 0.9099092,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisR": {
+            "length": 0.9070531,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 1.2169763,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 1.220262,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringL": {
+            "length": 1.4318674,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringR": {
+            "length": 1.4301278,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.041564,
+              "hind": 0.9336204,
+              "between": 2.6580818
+            },
+            "widths": {
+              "elbowL": 0.3513074,
+              "elbowR": 0.3500743,
+              "kneeL": 0.2734391,
+              "kneeR": 0.2730601
+            },
+            "separated": true
+          }
+        }
+      },
+      "slim": {
+        "shape": 1,
+        "pose": 1,
+        "bulk": -0.04,
+        "neutral": "slimRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 6.6810912,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 6.6311525,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.7474644,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.5124094,
+            "p01": 0.7429196,
+            "p05": 0.8123529,
+            "p50": 1,
+            "p95": 1.1785778,
+            "p99": 1.3223765,
+            "max": 1.8151059
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -19.0586429,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.3054377,
+            "p01": 0.5422683,
+            "p05": 0.6701973,
+            "p50": 0.8961811,
+            "p95": 1.2951018,
+            "p99": 1.5636482,
+            "max": 1.8322407
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 0.8995348,
+            "depth": 1.0315901,
+            "girth": 3.081031,
+            "surfaceGirth": 3.1346538,
+            "delta": {
+              "girth": 0.012031
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.7277363,
+            "depth": 0.8307495,
+            "girth": 2.6189919,
+            "surfaceGirth": 2.6817644,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 2.9361827,
+              "elbowRatio": 1.0279807,
+              "kneeRatio": 1.1885679
+            },
+            "R": {
+              "shoulderHip": 3.0863878,
+              "elbowRatio": 1.1604167,
+              "kneeRatio": 1.2336866
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.2948039,
+            "lengthPct": 0.1896443,
+            "widthPct": -0.0946875
+          },
+          "tricepsR": {
+            "length": 1.2579997,
+            "lengthPct": -2.3291289,
+            "widthPct": 1.1853107
+          },
+          "brachialisL": {
+            "length": 0.9105311,
+            "lengthPct": 0.0683382,
+            "widthPct": -0.0341516
+          },
+          "brachialisR": {
+            "length": 0.8955827,
+            "lengthPct": -1.2645811,
+            "widthPct": 0.6383513
+          },
+          "quadricepsL": {
+            "length": 1.2259894,
+            "lengthPct": 0.7406129,
+            "widthPct": -0.3682622
+          },
+          "quadricepsR": {
+            "length": 1.1975681,
+            "lengthPct": -1.8597494,
+            "widthPct": 0.943049
+          },
+          "hamstringL": {
+            "length": 1.4738399,
+            "lengthPct": 2.9313157,
+            "widthPct": -1.434203
+          },
+          "hamstringR": {
+            "length": 1.3643902,
+            "lengthPct": -4.5966245,
+            "widthPct": 2.3807082
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.0356718,
+              "hind": 0.9346402,
+              "between": 2.2662711
+            },
+            "widths": {
+              "elbowL": 0.3477588,
+              "elbowR": 0.3638826,
+              "kneeL": 0.280306,
+              "kneeR": 0.262339
+            },
+            "separated": true
+          }
+        }
+      },
+      "broadRest": {
+        "shape": 1,
+        "pose": 0,
+        "bulk": 0.04,
+        "neutral": "broadRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.8401501,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.8401501,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": 0,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 1,
+            "p01": 1,
+            "p05": 1,
+            "p50": 1,
+            "p95": 1,
+            "p99": 1,
+            "max": 1
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -4.3013421,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.5192425,
+            "p01": 0.7178486,
+            "p05": 0.7952478,
+            "p50": 0.9769579,
+            "p95": 1.3221328,
+            "p99": 1.4402306,
+            "max": 1.6259686
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 1.0026001,
+            "depth": 1.1357435,
+            "girth": 3.4096484,
+            "surfaceGirth": 3.4684042,
+            "delta": {
+              "girth": 0.3406484
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.8163255,
+            "depth": 0.903623,
+            "girth": 2.9050958,
+            "surfaceGirth": 2.9763862,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 3.0158882,
+              "elbowRatio": 0.9538929,
+              "kneeRatio": 1.1214509
+            },
+            "R": {
+              "shoulderHip": 3.0074235,
+              "elbowRatio": 0.9585816,
+              "kneeRatio": 1.1193926
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.292353,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "tricepsR": {
+            "length": 1.2879989,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisL": {
+            "length": 0.9099092,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "brachialisR": {
+            "length": 0.9070531,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsL": {
+            "length": 1.2169763,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "quadricepsR": {
+            "length": 1.220262,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringL": {
+            "length": 1.4318674,
+            "lengthPct": 0,
+            "widthPct": 0
+          },
+          "hamstringR": {
+            "length": 1.4301278,
+            "lengthPct": 0,
+            "widthPct": 0
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.0241497,
+              "hind": 0.9283626,
+              "between": 2.5409459
+            },
+            "widths": {
+              "elbowL": 0.3935262,
+              "elbowR": 0.3922686,
+              "kneeL": 0.2993951,
+              "kneeR": 0.298546
+            },
+            "separated": true
+          }
+        }
+      },
+      "broad": {
+        "shape": 1,
+        "pose": 1,
+        "bulk": 0.04,
+        "neutral": "broadRest",
+        "audit": {
+          "sameIndex": true,
+          "sameUV": true,
+          "base": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.8401501,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "posed": {
+            "vertices": 131636,
+            "triangles": 263268,
+            "volume": 7.7843582,
+            "nonFinite": 0,
+            "zeroNormals": 0,
+            "degenerateFaces": 0,
+            "reversedNormals": 0
+          },
+          "volumeChangePct": -0.7116178,
+          "flippedFaces": 0,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.5043221,
+            "p01": 0.7368812,
+            "p05": 0.8170678,
+            "p50": 1,
+            "p95": 1.1736845,
+            "p99": 1.3386154,
+            "max": 1.8031235
+          }
+        },
+        "fromSource": {
+          "sameIndex": true,
+          "sameUV": true,
+          "volumeChangePct": -4.9823508,
+          "areaRatio": {
+            "count": 263268,
+            "min": 0.4162624,
+            "p01": 0.630966,
+            "p05": 0.7338315,
+            "p50": 0.9720755,
+            "p95": 1.350233,
+            "p99": 1.578961,
+            "max": 1.9403338
+          },
+          "flippedFaces": 0
+        },
+        "intersections": {
+          "pairs": 0,
+          "faces": 0,
+          "coplanar": 0,
+          "examples": []
+        },
+        "sections": {
+          "chest": {
+            "axis": "z",
+            "level": 0,
+            "loops": 1,
+            "width": 1.0026001,
+            "depth": 1.1357445,
+            "girth": 3.4096485,
+            "surfaceGirth": 3.4684048,
+            "delta": {
+              "girth": 0.3406485
+            }
+          },
+          "waist": {
+            "axis": "z",
+            "level": -0.9325385,
+            "loops": 2,
+            "width": 0.8163256,
+            "depth": 0.9181092,
+            "girth": 2.9082892,
+            "surfaceGirth": 2.9791855,
+            "delta": {}
+          }
+        },
+        "limbs": {
+          "solver": {
+            "L": {
+              "shoulderHip": 2.4050915,
+              "elbowRatio": 1.0158962,
+              "kneeRatio": 1.0684825
+            },
+            "R": {
+              "shoulderHip": 2.396602,
+              "elbowRatio": 1.0123316,
+              "kneeRatio": 1.0691239
+            }
+          },
+          "surface": {
+            "L": {
+              "shoulderHip": 2.936235,
+              "elbowRatio": 0.9258153,
+              "kneeRatio": 1.0999045
+            },
+            "R": {
+              "shoulderHip": 3.0863438,
+              "elbowRatio": 1.0529564,
+              "kneeRatio": 1.1356339
+            }
+          }
+        },
+        "muscles": {
+          "tricepsL": {
+            "length": 1.2948039,
+            "lengthPct": 0.1896443,
+            "widthPct": -0.0946875
+          },
+          "tricepsR": {
+            "length": 1.2579997,
+            "lengthPct": -2.3291289,
+            "widthPct": 1.1853107
+          },
+          "brachialisL": {
+            "length": 0.9105311,
+            "lengthPct": 0.0683382,
+            "widthPct": -0.0341516
+          },
+          "brachialisR": {
+            "length": 0.8955827,
+            "lengthPct": -1.2645811,
+            "widthPct": 0.6383513
+          },
+          "quadricepsL": {
+            "length": 1.2259894,
+            "lengthPct": 0.7406129,
+            "widthPct": -0.3682622
+          },
+          "quadricepsR": {
+            "length": 1.1975681,
+            "lengthPct": -1.8597494,
+            "widthPct": 0.943049
+          },
+          "hamstringL": {
+            "length": 1.4738399,
+            "lengthPct": 2.9313157,
+            "widthPct": -1.434203
+          },
+          "hamstringR": {
+            "length": 1.3643902,
+            "lengthPct": -4.5966245,
+            "widthPct": 2.3807082
+          }
+        },
+        "separation": {
+          "0.725": {
+            "loops": 4,
+            "gaps": {
+              "front": 1.0208736,
+              "hind": 0.9304341,
+              "between": 2.2196094
+            },
+            "widths": {
+              "elbowL": 0.3863155,
+              "elbowR": 0.4140733,
+              "kneeL": 0.3068131,
+              "kneeR": 0.2996465
+            },
+            "separated": true
+          }
+        }
+      }
+    }
+  }
+}

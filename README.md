@@ -6,6 +6,14 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 第一阶段 · 解剖约束形变
+
+[溪畔遇狰 · 离线场景](outputs/Shanhai-Form-III.html) · [4K 实机原图](work/form3/frames/encounter-4k.png) · [狰的全身](work/form3/frames/beast.png) · [测量与复验](work/form3/README.md)
+
+![溪畔遇狰 · 游戏视距](work/form3/frames/encounter.png)
+
+可切换三组实测人体尺寸，调节行山者和狰的形体与姿态，检查灰模、衣物、毛发和足底接触。双足和四足各自保持顶点与 UV 对应。当前交付用于单帧画质验收。稳定试玩继续使用 V10。
+
 ## 技术研究 · 多视图形体重建
 
 [离线实验台](outputs/Shanhai-Research-IX.html) · [狰的躯干与四肢](outputs/Shanhai-Research-IX.html#zheng) · [三列灰模、误差与复现](work/optics3/README.md) · [数据与算法调研](work/optics3/datasets.md)
