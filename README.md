@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 渲染 05 · 洄水滩的层岩、草木与人物
+
+[实时对照台](outputs/Shanhai-Render-V.html) · [实机数据与同步慢放](outputs/Shanhai-Research-VI.html) · [六秒跟拍](outputs/Shanhai-Render-V-River.mp4) · [三组实拍](work/engine5/frames/compare.jpg) · [实现与复验](work/engine5/README.md)
+
+从「溪畔近景」看石缝和树根，从「人物近景」看眼睑、束发与练功服。按 3 拖动分界线，左侧是 04，右侧是 05。选「六秒跟拍」后可按空格暂停。对照台可分别比较两版整帧开销和同一组模型下的视图剔除。本轮是独立画面实验，保留 V10 稳定试玩。
+
 ## 渲染 04 · 转动日光，穿过林下浅滩
 
 [日照演示](outputs/Shanhai-Render-IV.html#sun) · [六秒视频](outputs/Shanhai-Render-IV-River.mp4) · [五项验收](outputs/Shanhai-Research-V.html) · [独立 SDK](outputs/Shanhai-Renderer-IV-SDK.zip) · [实现与复现](work/engine4/README.md)

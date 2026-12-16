@@ -1,0 +1,110 @@
+[
+  {
+    "id": "s10-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "date": "2026-12-15",
+    "title": "山海渲染器 05 · 林下水岸",
+    "summary": "比较 04 和 05 的六个机位。按 3 对照并拖动分界线，单项关闭岩层、植被、皮肤、发束和视图剔除。可在两档分辨率下单测剔除。",
+    "ask": "哪段距离最容易看见细节突然切换，或倒影边缘出现缺口？",
+    "cover": "work/engine5/frames/bank-B.jpg",
+    "links": [
+      {
+        "label": "场景对照",
+        "path": "outputs/Shanhai-Render-V.html#bank"
+      },
+      {
+        "label": "自由行走",
+        "path": "outputs/Shanhai-Render-V.html#path"
+      },
+      {
+        "label": "水镜与视图剔除",
+        "path": "work/engine5/budget/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s10-environment",
+    "role": "environment",
+    "slot": "environment",
+    "version": "V10",
+    "date": "2026-12-15",
+    "title": "渲染 05 · 溪畔层岩和林下草木",
+    "summary": "重做岩层走向、青苔与水线，补齐蕨、莎草、阔叶和石缝根枝。近看材质后，切回第三人称看路线两侧。碰撞保持原样。",
+    "ask": "哪处石头仍像悬空摆放的模型，哪片草叶过亮或过于重复？",
+    "cover": "work/engine5/frames/grove-B.jpg",
+    "links": [
+      {
+        "label": "石缝与水线",
+        "path": "outputs/Shanhai-Render-V.html#grove"
+      },
+      {
+        "label": "沿岸行走",
+        "path": "outputs/Shanhai-Render-V.html#path"
+      },
+      {
+        "label": "地貌",
+        "path": "work/engine5/terrain/README.md"
+      },
+      {
+        "label": "植被",
+        "path": "work/engine5/botany/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s10-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "date": "2026-12-15",
+    "title": "渲染 05 · 肤质、发际与练功服",
+    "summary": "转动近景检查下颌和眼眶，放大看发际和鬓角。原骨架和动作保留，跑动时检查肩背拼片、衣领与腰封。",
+    "ask": "哪个角度的五官、发丝或布面还显得像塑料？远离后最先丢失哪处细节？",
+    "cover": "work/engine5/frames/portrait-B.jpg",
+    "links": [
+      {
+        "label": "人物近景",
+        "path": "outputs/Shanhai-Render-V.html#portrait"
+      },
+      {
+        "label": "第三人称",
+        "path": "outputs/Shanhai-Render-V.html#path"
+      },
+      {
+        "label": "皮肤与衣物",
+        "path": "work/engine5/skin/README.md"
+      },
+      {
+        "label": "发束",
+        "path": "work/engine5/hair/README.md"
+      }
+    ]
+  },
+  {
+    "id": "s10-qa",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "date": "2026-12-15",
+    "title": "渲染 05 · 走过同一条浅滩",
+    "summary": "按相同输入录制六秒跟拍，保留原姿态、机位和脚步节奏。录像用于逐帧观察，实时开销在对照台测量。",
+    "ask": "哪一秒出现脚下穿插、树叶闪烁、衣领残影或倒影跳变？",
+    "cover": "work/engine5/frames/path-B.jpg",
+    "links": [
+      {
+        "label": "六秒录像",
+        "path": "outputs/Shanhai-Render-V-River.mp4"
+      },
+      {
+        "label": "实时跟拍",
+        "path": "outputs/Shanhai-Render-V.html#run"
+      },
+      {
+        "label": "固定机位",
+        "path": "work/engine5/check/measurements.md"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2685 @@
+{
+  "stage": "stage.mjs",
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "msaa": 4,
+  "hdr": true,
+  "programs": 57,
+  "frames": [
+    {
+      "shot": {
+        "version": "A",
+        "view": "gate",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9907115796044095,
+          0,
+          -0.13598002073001697,
+          0,
+          0.014626386881082398,
+          0.9941982960137236,
+          0.10656367584788605,
+          0,
+          0.13519110490169367,
+          -0.10756276401900629,
+          0.9849637642837684,
+          0,
+          2.52,
+          1.48,
+          18.36,
+          1
+        ],
+        "projection": [
+          1.7840220763293075,
+          0,
+          0,
+          0,
+          0,
+          3.171594802363213,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "poseHash": null,
+      "bones": 0,
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 303,
+      "triangles": 5438007,
+      "textures": 40,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "terrain": false,
+        "botany": false,
+        "skin": false,
+        "hair": false,
+        "economy": false
+      },
+      "mirrors": [
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 232163
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": false,
+        "active": true,
+        "width": 678,
+        "height": 381,
+        "pixels": 258318,
+        "shadedPixels": 258318,
+        "coverage": 1,
+        "calls": 13,
+        "triangles": 232163,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {},
+      "botany": {},
+      "skin": {},
+      "hair": {},
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "gate-A.png",
+      "sha256": "dbc5c4596147a5bb34318b423afc21f64e51186a00ed39a54079128aa27c16ba",
+      "display": {
+        "mean": 89.3661,
+        "sd": 58.4189
+      },
+      "engine4Reference": "dbc5c4596147a5bb34318b423afc21f64e51186a00ed39a54079128aa27c16ba",
+      "jpeg": "gate-A.jpg",
+      "jpegHash": "1479ecb82f9091c390e32b32258281f1b6b3b7c8cbb46fe89bdf2355906a552e"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "gate",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9907115796044095,
+          0,
+          -0.13598002073001697,
+          0,
+          0.014626386881082398,
+          0.9941982960137236,
+          0.10656367584788605,
+          0,
+          0.13519110490169367,
+          -0.10756276401900629,
+          0.9849637642837684,
+          0,
+          2.52,
+          1.48,
+          18.36,
+          1
+        ],
+        "projection": [
+          1.7840220763293075,
+          0,
+          0,
+          0,
+          0,
+          3.171594802363213,
+          0,
+          0,
+          0,
+          0,
+          -1.000500125031258,
+          -1,
+          0,
+          0,
+          -0.1000250062515629,
+          0
+        ],
+        "p": "static"
+      },
+      "poseHash": null,
+      "bones": 0,
+      "motion": {
+        "tracked": 0,
+        "visible": 0,
+        "skinned": 0,
+        "dynamic": 0,
+        "morph": 0,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 290,
+      "triangles": 5018786,
+      "textures": 41,
+      "sun": {
+        "position": [
+          -6.596567439718552,
+          17.25256099618698,
+          -50.74282645937347
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5.05
+      },
+      "config": {
+        "terrain": true,
+        "botany": true,
+        "skin": true,
+        "hair": true,
+        "economy": true
+      },
+      "mirrors": [
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        },
+        {
+          "width": 678,
+          "height": 381,
+          "calls": 13,
+          "triangles": 224163
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 12,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.2916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": true,
+        "active": true,
+        "width": 678,
+        "height": 381,
+        "pixels": 258318,
+        "shadedPixels": 42714,
+        "coverage": 0.16535433070866143,
+        "calls": 13,
+        "triangles": 224163,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {},
+      "botany": {},
+      "skin": {},
+      "hair": {},
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 353325,
+        "fullTriangles": 471597,
+        "clusters": 2005,
+        "objects": 10,
+        "instances": 95,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 8,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "gate-B.png",
+      "sha256": "93e4147f025e0c53fe01404523f4c176161093754159ffda799ac0429743a960",
+      "display": {
+        "mean": 89.3661,
+        "sd": 58.4189
+      },
+      "jpeg": "gate-B.jpg",
+      "jpegHash": "ec14e188852e6e5618590a711e97b7e087a57231d9c63d7dc6fcac8416ee162e"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "valley",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9996756011430801,
+          0,
+          -0.02546944206733962,
+          0,
+          0.000036038434990935913,
+          0.9999989989328625,
+          0.0014145085733942343,
+          0,
+          0.02546941657071815,
+          -0.0014149675872621211,
+          0.9996746004006875,
+          0,
+          0,
+          1.47,
+          11.43,
+          1
+        ],
+        "projection": [
+          1.6811352915428774,
+          0,
+          0,
+          0,
+          0,
+          2.988684962742893,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 726,
+      "triangles": 5882709,
+      "textures": 90,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": false,
+        "botany": false,
+        "skin": false,
+        "hair": false,
+        "economy": false
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 36,
+          "triangles": 278393
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": false,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 194959,
+        "coverage": 1,
+        "calls": 36,
+        "triangles": 278393,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {
+        "enabled": false,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": false
+      },
+      "botany": {
+        "enabled": false,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 0
+      },
+      "skin": {
+        "enabled": false,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": false,
+        "triangles": 0,
+        "draws": 0,
+        "level": -1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "valley-A.png",
+      "sha256": "521d7ded2f4da0fc3ac8efb638ab819833b0a5b65e0b64e6686fd60ca1c8bb57",
+      "display": {
+        "mean": 106.925,
+        "sd": 48.7859
+      },
+      "engine4Reference": "521d7ded2f4da0fc3ac8efb638ab819833b0a5b65e0b64e6686fd60ca1c8bb57",
+      "jpeg": "valley-A.jpg",
+      "jpegHash": "149f7c9512399b3be8ab8d26ffddc98587065bfdaea3e5df29f3ed0d6b655566"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "valley",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.9996756011430801,
+          0,
+          -0.02546944206733962,
+          0,
+          0.000036038434990935913,
+          0.9999989989328625,
+          0.0014145085733942343,
+          0,
+          0.02546941657071815,
+          -0.0014149675872621211,
+          0.9996746004006875,
+          0,
+          0,
+          1.47,
+          11.43,
+          1
+        ],
+        "projection": [
+          1.6811352915428774,
+          0,
+          0,
+          0,
+          0,
+          2.988684962742893,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 5,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 818,
+      "triangles": 6341906,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": true,
+        "botany": true,
+        "skin": true,
+        "hair": true,
+        "economy": true
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 43,
+          "triangles": 319608
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": true,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 108376,
+        "coverage": 0.5558912386706949,
+        "calls": 43,
+        "triangles": 319608,
+        "culled": 0,
+        "removedTriangles": 54756,
+        "mainRemovedTriangles": 54564
+      },
+      "terrain": {
+        "enabled": true,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": true
+      },
+      "botany": {
+        "enabled": true,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 43685
+      },
+      "skin": {
+        "enabled": true,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": true,
+        "triangles": 14754,
+        "draws": 2,
+        "level": 1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 0
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "valley-B.png",
+      "sha256": "63c9db3fa750216d7fd44e7319734c1dd7bb1af0c6b4532f74255ead4c517d3a",
+      "display": {
+        "mean": 107.0012,
+        "sd": 49.174
+      },
+      "jpeg": "valley-B.jpg",
+      "jpegHash": "2e26cc838f793826ab3eb73d4519b5becdae5eb964dda82bb1e2e7786594ff9b"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "bank",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.5148188449699552,
+          6.938893903907228e-18,
+          -0.8572989891886035,
+          0,
+          -0.11368491052639132,
+          0.9911685298451072,
+          -0.06826922120029896,
+          0,
+          0.8497277787517644,
+          0.1326082404856084,
+          0.5102722377054267,
+          0,
+          -3.785497186404185,
+          1.7746810252086975,
+          -13.287702677741702,
+          1
+        ],
+        "projection": [
+          1.5454560484432251,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 522,
+      "triangles": 4073586,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": false,
+        "botany": false,
+        "skin": false,
+        "hair": false,
+        "economy": false
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 254323
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": false,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 194959,
+        "coverage": 1,
+        "calls": 27,
+        "triangles": 254323,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {
+        "enabled": false,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": false
+      },
+      "botany": {
+        "enabled": false,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 0
+      },
+      "skin": {
+        "enabled": false,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": false,
+        "triangles": 0,
+        "draws": 0,
+        "level": -1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 52
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "bank-A.png",
+      "sha256": "bc166fa79c656cd8aa62e4d772f9da3d08e808e64c964ae551b7cc9d5fad0e01",
+      "display": {
+        "mean": 73.2526,
+        "sd": 34.4654
+      },
+      "engine4Reference": "bc166fa79c656cd8aa62e4d772f9da3d08e808e64c964ae551b7cc9d5fad0e01",
+      "jpeg": "bank-A.jpg",
+      "jpegHash": "442c0f06d1b33a89b747786f0ee1e7a61c0cae04dfe5d6166ec107f26a6600ce"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "bank",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.5148188449699552,
+          6.938893903907228e-18,
+          -0.8572989891886035,
+          0,
+          -0.11368491052639132,
+          0.9911685298451072,
+          -0.06826922120029896,
+          0,
+          0.8497277787517644,
+          0.1326082404856084,
+          0.5102722377054267,
+          0,
+          -3.785497186404185,
+          1.7746810252086975,
+          -13.287702677741702,
+          1
+        ],
+        "projection": [
+          1.5454560484432251,
+          0,
+          0,
+          0,
+          0,
+          2.7474774194546225,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 5,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 586,
+      "triangles": 4566050,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": true,
+        "botany": true,
+        "skin": true,
+        "hair": true,
+        "economy": true
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 289990
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": true,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 143127,
+        "coverage": 0.7341389728096677,
+        "calls": 31,
+        "triangles": 289990,
+        "culled": 0,
+        "removedTriangles": 59268,
+        "mainRemovedTriangles": 59908
+      },
+      "terrain": {
+        "enabled": true,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": true
+      },
+      "botany": {
+        "enabled": true,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 55930
+      },
+      "skin": {
+        "enabled": true,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": true,
+        "triangles": 10424,
+        "draws": 2,
+        "level": 0,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 52
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "bank-B.png",
+      "sha256": "521806c4961fff80e7445c03fac6fa0da3f78c0d89049cff4d6b42aba7e1ae38",
+      "display": {
+        "mean": 74.5987,
+        "sd": 34.5955
+      },
+      "jpeg": "bank-B.jpg",
+      "jpegHash": "660c606cdc91f1c9307d926760c0f37b153ddbc835d3b0cba2c683638bd22b77"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "path",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.796083798554345,
+          -6.938893903907228e-18,
+          -0.6051864057290821,
+          0,
+          -0.09522210772779838,
+          0.9875439451225226,
+          -0.12525855919544826,
+          0,
+          0.5976481706482173,
+          0.15734343472749046,
+          0.7861677350724814,
+          0,
+          -3.8607841794651674,
+          1.8711640901102518,
+          -7.779374360623379,
+          1
+        ],
+        "projection": [
+          1.325166955775861,
+          0,
+          0,
+          0,
+          0,
+          2.3558523658237527,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "219b775a83aed44fedc025cc9e015cea10f11aa885138eb13c7f315a7bc70f04",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 586,
+      "triangles": 4584358,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": false,
+        "botany": false,
+        "skin": false,
+        "hair": false,
+        "economy": false
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 29,
+          "triangles": 268652
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": false,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 194959,
+        "coverage": 1,
+        "calls": 29,
+        "triangles": 268652,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {
+        "enabled": false,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": false
+      },
+      "botany": {
+        "enabled": false,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 0
+      },
+      "skin": {
+        "enabled": false,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": false,
+        "triangles": 0,
+        "draws": 0,
+        "level": -1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 77
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "path-A.png",
+      "sha256": "4f2b02890bfe88faeab46d690e73107e00eb305a3afc57f9cc82161c5baa5107",
+      "display": {
+        "mean": 89.003,
+        "sd": 50.4868
+      },
+      "engine4Reference": "4f2b02890bfe88faeab46d690e73107e00eb305a3afc57f9cc82161c5baa5107",
+      "jpeg": "path-A.jpg",
+      "jpegHash": "349be8899e513808275d9eee4cfbc0fbb32c186f366ba8ed83cfafcae973fa97"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "path",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.796083798554345,
+          -6.938893903907228e-18,
+          -0.6051864057290821,
+          0,
+          -0.09522210772779838,
+          0.9875439451225226,
+          -0.12525855919544826,
+          0,
+          0.5976481706482173,
+          0.15734343472749046,
+          0.7861677350724814,
+          0,
+          -3.8607841794651674,
+          1.8711640901102518,
+          -7.779374360623379,
+          1
+        ],
+        "projection": [
+          1.325166955775861,
+          0,
+          0,
+          0,
+          0,
+          2.3558523658237527,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "219b775a83aed44fedc025cc9e015cea10f11aa885138eb13c7f315a7bc70f04",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 5,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 674,
+      "triangles": 5605670,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": true,
+        "botany": true,
+        "skin": true,
+        "hair": true,
+        "economy": true
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 34,
+          "triangles": 312397
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": true,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 144894,
+        "coverage": 0.743202416918429,
+        "calls": 34,
+        "triangles": 312397,
+        "culled": 0,
+        "removedTriangles": 56996,
+        "mainRemovedTriangles": 58276
+      },
+      "terrain": {
+        "enabled": true,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": true
+      },
+      "botany": {
+        "enabled": true,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 61006
+      },
+      "skin": {
+        "enabled": true,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": true,
+        "triangles": 14754,
+        "draws": 2,
+        "level": 1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 77
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "path-B.png",
+      "sha256": "92cc3a28a601f68f608c493eb6297d0e9b6f0ce1744502cc535596dc33f5b999",
+      "display": {
+        "mean": 88.6336,
+        "sd": 50.1358
+      },
+      "jpeg": "path-B.jpg",
+      "jpegHash": "f8abc815cd7bc32c0bee0f5a15b1e3a1a99e7b76b462be30093aee112c4ebd9f"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "portrait",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          -0.9721898308772785,
+          0,
+          0.23419422012254895,
+          0,
+          -0.008677596416963043,
+          0.9993133021383132,
+          -0.03602254141290956,
+          0,
+          -0.23403339945237137,
+          -0.03705299136939519,
+          -0.9715222301992612,
+          0,
+          -1.072533700612748,
+          1.5818140281973596,
+          4.926215452440395,
+          1
+        ],
+        "projection": [
+          1.9616706246605113,
+          0,
+          0,
+          0,
+          0,
+          3.487414443840909,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 554,
+      "triangles": 3576586,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": false,
+        "botany": false,
+        "skin": false,
+        "hair": false,
+        "economy": false
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 27,
+          "triangles": 191924
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": false,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 194959,
+        "coverage": 1,
+        "calls": 27,
+        "triangles": 191924,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {
+        "enabled": false,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": false
+      },
+      "botany": {
+        "enabled": false,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 0
+      },
+      "skin": {
+        "enabled": false,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": false,
+        "triangles": 0,
+        "draws": 0,
+        "level": -1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 77
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "portrait-A.png",
+      "sha256": "ea6f2b9d034be321837ba13559903134a3a240601c392a2b39ccc0f8d60f70cb",
+      "display": {
+        "mean": 94.5227,
+        "sd": 41.9881
+      },
+      "engine4Reference": "ea6f2b9d034be321837ba13559903134a3a240601c392a2b39ccc0f8d60f70cb",
+      "jpeg": "portrait-A.jpg",
+      "jpegHash": "027e5bd2a675fbc3242f94f1a7157f9a8fa9ebd8b179e29046f4d8a2f2a88e78"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "portrait",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          -0.9721898308772785,
+          0,
+          0.23419422012254895,
+          0,
+          -0.008677596416963043,
+          0.9993133021383132,
+          -0.03602254141290956,
+          0,
+          -0.23403339945237137,
+          -0.03705299136939519,
+          -0.9715222301992612,
+          0,
+          -1.072533700612748,
+          1.5818140281973596,
+          4.926215452440395,
+          1
+        ],
+        "projection": [
+          1.9616706246605113,
+          0,
+          0,
+          0,
+          0,
+          3.487414443840909,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 6,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 634,
+      "triangles": 4137482,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": true,
+        "botany": true,
+        "skin": true,
+        "hair": true,
+        "economy": true
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 31,
+          "triangles": 201799
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": true,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 93062,
+        "coverage": 0.4773413897280967,
+        "calls": 31,
+        "triangles": 201799,
+        "culled": 0,
+        "removedTriangles": 60184,
+        "mainRemovedTriangles": 59640
+      },
+      "terrain": {
+        "enabled": true,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": true
+      },
+      "botany": {
+        "enabled": true,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 51325
+      },
+      "skin": {
+        "enabled": true,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": true,
+        "triangles": 26494,
+        "draws": 3,
+        "level": 2,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 77
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "portrait-B.png",
+      "sha256": "d55bcd2fd9f7e932f5428ed367912bf8f7243b75df9782cd71052685f2d3b126",
+      "display": {
+        "mean": 93.2533,
+        "sd": 38.3466
+      },
+      "jpeg": "portrait-B.jpg",
+      "jpegHash": "7913c632b94c565ae11bc463b774c812bc1133b953e24bfabea03b3c95c4ac49"
+    },
+    {
+      "shot": {
+        "version": "A",
+        "view": "grove",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.7960837985490556,
+          -6.938893903907228e-18,
+          -0.6051864057360398,
+          0,
+          -0.12319607782866626,
+          0.9790609845195051,
+          -0.1620565179168387,
+          0,
+          0.5925143982177478,
+          0.203567159904778,
+          0.7794145875674658,
+          0,
+          -7.959547014558689,
+          1.069127148449583,
+          -12.321754317751726,
+          1
+        ],
+        "projection": [
+          1.427989441311173,
+          0,
+          0,
+          0,
+          0,
+          2.5386478956643073,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 4,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 482,
+      "triangles": 3846324,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": false,
+        "botany": false,
+        "skin": false,
+        "hair": false,
+        "economy": false
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 24,
+          "triangles": 246378
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": false,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 194959,
+        "coverage": 1,
+        "calls": 24,
+        "triangles": 246378,
+        "culled": 0,
+        "removedTriangles": 0,
+        "mainRemovedTriangles": 0
+      },
+      "terrain": {
+        "enabled": false,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": false
+      },
+      "botany": {
+        "enabled": false,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 0
+      },
+      "skin": {
+        "enabled": false,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": false,
+        "triangles": 0,
+        "draws": 0,
+        "level": -1,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 102
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "grove-A.png",
+      "sha256": "5d94df27487b5362ce6fa100016ef429ea3fff43f9d1b46080ba5d3e4af4dd68",
+      "display": {
+        "mean": 65.705,
+        "sd": 29.3326
+      },
+      "engine4Reference": "5d94df27487b5362ce6fa100016ef429ea3fff43f9d1b46080ba5d3e4af4dd68",
+      "jpeg": "grove-A.jpg",
+      "jpegHash": "be3b0236c06a74d4a1268aa34ba303ed6ebd6e99fd2efc4c77b88ed30204909d"
+    },
+    {
+      "shot": {
+        "version": "B",
+        "view": "grove",
+        "width": 1280,
+        "height": 720,
+        "fast": false,
+        "yaw": 0,
+        "pitch": 0,
+        "zoom": 1,
+        "time": 1.23,
+        "samples": 8,
+        "debug": "",
+        "switches": {}
+      },
+      "capture": {
+        "world": [
+          0.7960837985490556,
+          -6.938893903907228e-18,
+          -0.6051864057360398,
+          0,
+          -0.12319607782866626,
+          0.9790609845195051,
+          -0.1620565179168387,
+          0,
+          0.5925143982177478,
+          0.203567159904778,
+          0.7794145875674658,
+          0,
+          -7.959547014558689,
+          1.069127148449583,
+          -12.321754317751726,
+          1
+        ],
+        "projection": [
+          1.427989441311173,
+          0,
+          0,
+          0,
+          0,
+          2.5386478956643073,
+          0,
+          0,
+          0,
+          0,
+          -1.0005177810727484,
+          -1,
+          0,
+          0,
+          -0.17604556473440183,
+          0
+        ],
+        "p": "idle"
+      },
+      "poseHash": "84e3df389479a277ed85eaec35b44585b588c81cec4af5f5760b5fea5e13f82e",
+      "bones": 21,
+      "motion": {
+        "tracked": 1,
+        "visible": 5,
+        "skinned": 1,
+        "dynamic": 0,
+        "morph": 1,
+        "draws": 0,
+        "history": 8,
+        "vectorFormat": "RGBA16F"
+      },
+      "history": 8,
+      "calls": 546,
+      "triangles": 4284892,
+      "textures": 93,
+      "sun": {
+        "position": [
+          -14.835562955682178,
+          15.82460048606099,
+          -49.451876518940594
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "power": 5
+      },
+      "config": {
+        "terrain": true,
+        "botany": true,
+        "skin": true,
+        "hair": true,
+        "economy": true
+      },
+      "mirrors": [
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        },
+        {
+          "width": 589,
+          "height": 331,
+          "calls": 28,
+          "triangles": 274396
+        }
+      ],
+      "sunStats": {
+        "resolution": 2048,
+        "casters": 27,
+        "renders": 1
+      },
+      "bounce": {
+        "cells": 36864,
+        "banks": 2,
+        "cell": 1.7916666666666667,
+        "taps": 20,
+        "injections": 1,
+        "active": true
+      },
+      "mirror": {
+        "enabled": true,
+        "active": true,
+        "width": 589,
+        "height": 331,
+        "pixels": 194959,
+        "shadedPixels": 161975,
+        "coverage": 0.8308157099697885,
+        "calls": 28,
+        "triangles": 274396,
+        "culled": 0,
+        "removedTriangles": 58788,
+        "mainRemovedTriangles": 60068
+      },
+      "terrain": {
+        "enabled": true,
+        "pieces": 280,
+        "triangles": 176128,
+        "footprintPixels": 31146,
+        "plants": 201,
+        "replaced": true
+      },
+      "botany": {
+        "enabled": true,
+        "ferns": 23,
+        "sedges": 190,
+        "docks": 73,
+        "roots": 6,
+        "pinnae": 3752,
+        "florets": 1320,
+        "beds": 6,
+        "vertices": 76602,
+        "triangles": 66082,
+        "selectedTriangles": 55930
+      },
+      "skin": {
+        "enabled": true,
+        "materials": 3,
+        "textures": 1,
+        "bytes": 4194304,
+        "originalTriangles": 10972,
+        "refinedTriangles": 42856
+      },
+      "hair": {
+        "enabled": true,
+        "triangles": 10424,
+        "draws": 2,
+        "level": 0,
+        "original": 8560,
+        "textureBytes": 1048576
+      },
+      "geometry": {
+        "enabled": true,
+        "sourceTriangles": 460709,
+        "fullTriangles": 609253,
+        "clusters": 3583,
+        "objects": 25,
+        "instances": 114,
+        "switches": 102
+      },
+      "materials": {
+        "enabled": true,
+        "materials": 7,
+        "textures": 3,
+        "bytes": 3145728
+      },
+      "png": "grove-B.png",
+      "sha256": "65a6f39b6059573df7962cc3f4b40eb30f8882e8d0c1592451c46aa4ee52ea2b",
+      "display": {
+        "mean": 68.871,
+        "sd": 28.0806
+      },
+      "jpeg": "grove-B.jpg",
+      "jpegHash": "63c4b626d82a06938c878aa61057889e35b1e1634aa1e76997280d954a975522"
+    }
+  ]
+}

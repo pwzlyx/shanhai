@@ -66,7 +66,7 @@ export function createEngine(renderer,scene,config={}){
  }
  try{
   const engine=measure('backend',()=>compose(renderer,scene,options,plugin))
-  return Object.assign(engine,{sun,invalidate(){light.invalidate();engine.reset()}})
+  return Object.assign(engine,{sun,resetLOD:geometry.resetLOD,invalidate(){light.invalidate();engine.reset()}})
  }catch(error){light?.dispose();geometry.dispose();pbr.dispose();throw error}
 }
 function solarAdapter(options){

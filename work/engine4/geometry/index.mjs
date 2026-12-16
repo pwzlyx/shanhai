@@ -178,5 +178,10 @@ export function makeGeometry(scene,options={}){
    if(b.extra){scene.remove(b.o);b.source.dispose();b.o.material.dispose()}
   }
  }
- return {update,dispose,stats}
+ // A new independent take must not inherit the preceding camera's LOD band.
+ // Keep the actual uploaded index ranges. choose() replaces them on demand.
+ function resetLOD(){
+  for(const batch of batches)for(const stream of batch.streams)stream.last.fill(-1)
+ }
+ return {update,dispose,stats,resetLOD}
 }

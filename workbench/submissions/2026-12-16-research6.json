@@ -1,0 +1,32 @@
+[
+  {
+    "id": "r6-tech",
+    "role": "lead",
+    "slot": "research_tech",
+    "version": "第六期",
+    "date": "2026-12-16",
+    "title": "同机位对照 · 模型精度与整帧代价",
+    "summary": "拖动对照六个机位，逐帧检查两版同步跑动。分别测量新资产的整帧代价和视图剔除的收益。",
+    "ask": "以常用的第三人称视角看，哪些变化值得保留，哪些细节只在放大后有用？",
+    "cover": "work/engine5/frames/grove-B.jpg",
+    "links": [
+      {
+        "label": "同机位画面",
+        "path": "outputs/Shanhai-Research-VI.html#technology"
+      },
+      {
+        "label": "并排慢放",
+        "path": "outputs/Shanhai-Research-VI.html#motion"
+      },
+      {
+        "label": "两档实测",
+        "path": "outputs/Shanhai-Research-VI.html#perf"
+      },
+      {
+        "label": "单测剔除",
+        "path": "outputs/Shanhai-Research-VI.html#isolated"
+      }
+    ],
+    "researchRole": "research_tech"
+  }
+]

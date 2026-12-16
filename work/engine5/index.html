@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海行 · 图形引擎 05 · 洄水滩</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101616;font:14px/1.55 system-ui,"PingFang SC",sans-serif;color:#e8e8dd;--rule:#33403d;--muted:#a9b7b1;--gold:#edca8d}body{margin:0 auto;padding:0 clamp(16px,3vw,56px) 22px;max-width:1990px}
+header,.row,nav,.rail,.tabs,footer,.bar,.keyset{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.rail,footer,.bar{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding:20px 0 16px}
+.logo{width:37px;height:40px;background:#b34834;border-radius:3px;color:#fff3dc;display:flex;align-items:center;justify-content:center}
+h1,h2,h3,p{margin:0}h1{font:600 24px/1.4 "Songti SC",serif;letter-spacing:.06em}
+small,.info{font:12px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted)}
+button{cursor:pointer;color:inherit;font:inherit;border:1px solid #41504a;border-radius:4px;background:transparent;padding:8px 13px;white-space:nowrap}
+button:disabled,input:disabled{cursor:default;opacity:.42}
+button:hover:enabled{border-color:var(--gold);color:white}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button[aria-pressed=true],#solo{border-color:#ead6ad;background:#ead6ad;color:#212621}#solo[aria-pressed=true]{background:#824535;color:#fff;border-color:#ae674f}
+button[aria-pressed=true]:hover,#solo:hover{color:#271f15}
+.bar{padding:13px 0}nav,.tabs{gap:4px}nav button{border-color:transparent;padding-inline:11px}nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:none;color:var(--gold);border-radius:0;border-color:transparent;border-bottom:2px solid #d77850}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(236px,20%);align-items:start;gap:20px}main.wide{grid-template-columns:minmax(0,1fr)}[hidden]{display:none!important}
+#stage{aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;background:#28332e;touch-action:none;outline:none}
+#stage.drag{cursor:grab}#stage.drag:active{cursor:grabbing}
+.layer,#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.caption{position:absolute;top:15px;left:15px;padding:6px 11px;background:#101614c9;border-radius:3px;letter-spacing:.08em;font-size:12px;color:#f6e8cb;pointer-events:none}
+#rhs{left:auto;right:15px}
+#edge{position:absolute;top:0;bottom:0;width:2px;background:#ffe4ae;pointer-events:none}
+#edge:after{content:'‹　›';position:absolute;top:50%;border-radius:22px;left:1px;transform:translate(-50%,-50%);color:#503327;background:#ffedcf;padding:6px 10px;white-space:nowrap;font-weight:bold}
+aside{background:#18221f;border:1px solid var(--rule);padding:17px 18px;display:grid;gap:11px;border-radius:5px}
+h2{font:600 19px/1.5 "Songti SC",serif;letter-spacing:.06em}
+#settings{display:grid;gap:0}#settings label{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:44px;border-top:1px solid var(--rule);cursor:pointer}
+#settings input{appearance:none;background:#46554f;border-radius:18px;width:30px;height:17px;position:relative;margin:0;cursor:inherit}
+#settings input:checked{background:#e4bc7c}
+#settings input:after{content:'';display:block;width:11px;height:11px;border-radius:10px;background:#19231e;margin:3px}
+#settings input:checked:after{margin-left:16px}
+#settings span{font:11px ui-monospace,monospace;color:#84988d;margin-right:9px}
+#tools{display:flex;gap:5px;flex-wrap:wrap}#tools button{font-size:12px;padding:6px 8px;flex:1}
+.sidecopy,.rail,footer,#hint{font-size:13px;color:var(--muted)}.sidecopy{line-height:1.7}
+#hint{min-height:44px;color:#d1dbd1}
+.rail{padding:11px 0;min-height:49px}.rail button,#reset{padding:4px 10px;font-size:13px}
+#status{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--gold);vertical-align:middle;margin-left:7px}
+.instruction{padding-top:16px;border-top:1px solid var(--rule)}
+h3{font:600 19px/1.55 'Songti SC',serif;margin-bottom:6px}
+footer{border-top:1px solid var(--rule);margin-top:21px;padding-top:13px}
+kbd{border:1px solid #45554f;border-radius:3px;font:12px ui-monospace,monospace;padding:3px 7px;background:#1e2925;color:#e6ece4}
+dialog{background:#101615;border:1px solid var(--rule);padding:0;width:min(95vw,1420px);max-height:95vh}
+dialog::backdrop{background:#050909ed}dialog img{display:block;width:100%;object-fit:contain;max-height:82vh}dialog .bar{padding:12px 16px}
+@media(max-width:1080px){main{grid-template-columns:1fr}aside{padding:15px}#settings{grid-template-columns:1fr 1fr 1fr;column-gap:24px}.bar{gap:7px}header{padding-top:13px}nav,.tabs{flex-wrap:wrap}.sidecopy{line-height:1.6}}
+@media(max-width:690px){header small,footer .keyset{display:none}header{gap:9px}h1{font-size:19px}.logo{height:33px;width:30px}button,nav button{font-size:13px;padding:6px 9px}#settings{grid-template-columns:1fr 1fr;column-gap:15px}.rail{gap:7px}.instruction{padding-top:10px}.caption{left:9px;top:9px;font-size:11px}#rhs{right:9px}#stage{margin-inline:-9px}.tabs{width:100%}.tabs button{flex:1}}
+header{padding:15px 0}.bar{padding-block:11px}#settings label{min-height:36px}
+.stats,.exposure{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stats{color:#bfcfc6;font-size:12px;font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding:10px 0}
+.exposure{font-size:13px}.exposure input{flex:1;min-width:65px;width:75px}.exposure output{min-width:46px;text-align:right;font:12px ui-monospace,monospace}
+#result{font-variant-numeric:tabular-nums;background:#222b27;border-left:3px solid var(--gold);color:var(--gold);padding:9px 13px;margin:4px 0 9px;font-size:13px;white-space:pre-line}
+#tools{display:grid;grid-template-columns:1fr 1fr}
+#ledger{margin-top:14px}#ledger summary{cursor:pointer;color:var(--gold)}#ledger table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+#ledger td,#ledger th{font-weight:normal;padding:5px 0;text-align:right;border-bottom:1px solid var(--rule)}
+#ledger td:first-child,#ledger th:first-child{text-align:left}#device{margin-top:10px}
+#hint{min-height:36px;font-size:12px}aside{padding:14px 16px;gap:9px}.instruction{padding-top:10px}
+@media(min-width:1081px){main{grid-template-columns:minmax(0,1fr) clamp(243px,20%,305px)}}
+@media(max-width:690px){.stats{display:grid;grid-template-columns:1fr 1fr}header .row{gap:5px}header button{font-size:12px;padding:6px 8px}nav button{padding-inline:6px}nav{justify-content:space-between;width:100%}#tools{grid-template-columns:repeat(4,1fr)}}
+#report{padding-bottom:10px}#report .bar{padding:5px 0}#report button{padding:3px 10px;font-size:12px}
+#result{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#tour{background:#eac88b;color:#16211f;font-weight:600;border-color:#eac88b}
+#solo{background:transparent;color:var(--gold);border:1px solid #7d6c4b}
+#settings label{min-height:33px}#stage{background:#192322}
+#status{max-width:100%}#solo:hover{color:#fff}#tour:hover{color:#222}#settings input:disabled{opacity:.55}#ledger{margin-bottom:10px}#hint{margin-top:2px}
+@media(max-width:740px){header .row{gap:7px}#status{font-size:12px}#ledger td,#ledger th{font-size:11px}}
+button, input {touch-action:manipulation}
+.sunline{display:flex;align-items:center;gap:14px;color:#ddceac;font-size:13px;padding:9px 0 12px;border-top:1px solid var(--rule)}
+.sunline output{width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.sunline input{flex:1;min-width:44px}
+#dawn,.diagnostics button{padding:4px 9px;font-size:12px}
+#cycle{color:#f0ce94;border-color:#877653}
+#cycle[aria-pressed=true]{color:#101616}
+.diagnostics {border-top:1px solid var(--rule);padding:10px 0}
+.diagnostics .row{gap:8px}#quality{margin-left:auto;font-size:12px}
+#liveData{margin:10px 0;font-variant-numeric:tabular-nums}
+body{background:radial-gradient(ellipse at 30% 0,#17251f 0,#0d1514 63%);min-height:100vh}
+#status{font-family:ui-monospace,monospace}
+#report{scroll-margin-top:14px}
+@media(max-width:730px){.sunline{gap:6px}#quality{margin:0}}
+label:has(input:disabled):has([data-opt]){opacity:.54}
+</style>
+</head>
+<body>
+<header><div class="row"><div class="logo" aria-hidden="true"><svg width="29" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20 10 8l4 7 4-11 11 16M6 23q5-3 10 0t10 0M6 27q5-3 10 0t10 0M16 20l4-8"/></svg></div><h1>山海行 · 洄水滩</h1><small>SHANHAI　/　05</small></div>
+<div class="row"><button id="tour" data-live disabled>六秒跟拍</button><button data-live disabled id="cycle">日照推移</button><button id="bench" data-live disabled>双路线对测</button><button id="sheet">对照图集</button><button id="solo" data-live disabled>进入自由行走</button></div></header>
+<div class="bar"><nav aria-label="实机机位">
+<button data-view="bank" aria-pressed="true">林下水岸</button><button data-view="grove">溪畔近景</button><button data-view="portrait">人物近景</button>
+<button data-view="path">第三人称</button><button data-view="valley">洄水滩</button><button data-view="gate">雨后山门</button>
+</nav>
+<div class="tabs" aria-label="画面对照"><button data-version="A">渲染 04</button><button data-version="split">左右对照</button><button data-version="B" aria-pressed="true">渲染 05</button></div></div>
+<main><section>
+<div id="stage" role="region" aria-label="同场景渲染对照" tabindex="0">
+<div class="layer"><canvas id="live" hidden></canvas><img id="still" alt="模型与场景离屏实拍"></div>
+<div id="old" class="layer" hidden><canvas id="legacy" hidden></canvas><img id="oldStill" alt="渲染 04画面"></div>
+<div id="lhs" class="caption">渲染 05</div><div id="rhs" class="caption" hidden>渲染 05</div><div id="edge" hidden></div>
+</div>
+<div class="rail"><span id="status" aria-live="polite">载入场景中</span><label id="splitRange" hidden>分界<input type="range" min="0" max="100" value="50" id="cut"></label>
+<div class="row"><button id="pause" data-live disabled>播放环境</button><button id="expand">放大画面</button><button id="home">复位</button></div></div>
+<div class="sunline">
+<label for="az">太阳方位</label><input type="range" id="az" min="-130" max="130" step="1" value="0" data-live disabled aria-label="太阳方位"><output id="bearing">0°</output>
+<button id="dawn" data-live disabled>还原日光</button></div>
+<div class="stats"><span id="gpu">GPU　—</span><span id="cpu">CPU 提交　—</span><span id="pace">帧间隔 P95　—</span><span id="calls">绘制　—</span></div>
+<section class="diagnostics">
+<div class="row"><button id="hd" data-live disabled aria-pressed="false">对测 1080p</button><button id="cost" data-live disabled>单测视图剔除</button><span class="sidecopy" id="quality">对测锁定 720p</span></div>
+</section><section id="report" hidden>
+<div class="bar"><h2>路线报告</h2><div class="row"><button id="download">导出 JSON</button><button id="dismiss">收起</button></div></div>
+<div id="result"></div></section>
+<div class="instruction"><h3 id="title"></h3><p class="sidecopy" id="note"></p></div>
+<p id="liveData" class="sidecopy"></p><details id="ledger"><summary>分阶段开销</summary>
+<table><thead><tr><th>阶段</th><th>调用</th><th>三角面</th><th>CPU 提交 / ms</th><th>GPU / ms</th></tr></thead><tbody id="details"></tbody></table>
+<p class="sidecopy" id="device"></p></details></section>
+<aside>
+<div class="bar" style="padding:0"><h2>渲染控制</h2><button id="reset" data-live disabled>恢复默认</button></div>
+<p class="sidecopy" id="scope">独立开关场景与人物细节。</p>
+<div id="settings">
+<label><div><span>01</span>层岩与碎石</div><input aria-label="层岩与碎石" type="checkbox" data-opt="terrain" checked data-live disabled></label>
+<label><div><span>02</span>林下草木与树根</div><input aria-label="林下草木与树根" type="checkbox" data-opt="botany" checked data-live disabled></label>
+<label><div><span>03</span>皮肤、眼睛与衣料</div><input aria-label="皮肤、眼睛与衣料" type="checkbox" data-opt="skin" checked data-live disabled></label>
+<label><div><span>04</span>发束与发际</div><input aria-label="发束与发际" type="checkbox" data-opt="hair" checked data-live disabled></label>
+<label><div><span>05</span>视图剔除</div><input aria-label="视图剔除" type="checkbox" data-opt="economy" checked data-live disabled></label>
+<label><div><span>06</span>环境反射探针</div><input aria-label="环境反射探针" type="checkbox" data-opt="ibl" checked data-live disabled></label>
+<label><div><span>07</span>抗锯齿</div><input aria-label="抗锯齿" type="checkbox" data-opt="taa" checked data-live disabled></label>
+<label><div><span>08</span>自动曝光</div><input aria-label="自动曝光" type="checkbox" data-opt="auto" checked data-live disabled></label>
+<label><div><span>09</span>动态分辨率</div><input aria-label="动态分辨率" type="checkbox" id="adaptive" checked data-live disabled></label>
+</div><label class="exposure">曝光 <input id="ev" aria-label="曝光补偿" type="range" min="-15" max="15" step="1" value="0" data-live disabled><output id="num">0 EV</output></label>
+<div id="tools"><button data-debug="" aria-pressed="true">成片</button><button data-debug="sun" data-live disabled>日照图</button><button data-debug="ao" data-live disabled>遮蔽图</button><button data-debug="velocity" data-live disabled>运动矢量</button></div>
+<p id="hint"></p>
+</aside></main>
+<footer><span>雨后山门　/　洄水滩　·　离线 WebGL 2</span><div class="keyset"><span><kbd>1</kbd> 渲染 04</span><span><kbd>2</kbd> 渲染 05</span><span><kbd>3</kbd> 对照</span><span><kbd>空格</kbd> 暂停</span></div></footer>
+<dialog><div class="bar"><b>渲染 04在左　·　渲染 05在右　｜　固定机位实拍</b><button id="close">关闭</button></div><img alt="人物、溪畔与跟拍对照"></dialog>
+<script>const gallery=/*CAPTURES*/;</script><script>/*APP*/</script>
+</body></html>

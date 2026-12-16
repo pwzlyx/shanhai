@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海行 · 洄水滩 · 第六期实机手记</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f3eddf;--muted:#b0bdb6;--gold:#eac287;--line:#364b45;--dark:#0c1c1b}
+body{margin:0;background:linear-gradient(145deg,#132a25 0,#0b1919 52%,#11241f);font:15px/1.75 system-ui,"PingFang SC",sans-serif;color:var(--paper)}
+.wrap{max-width:1480px;margin:auto;padding:0 clamp(18px,4vw,72px) 32px}
+header,header div,nav,.row,footer{display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-block:18px}strong,b,h1,h2,h3{font-family:"Songti SC","STSong",serif}
+header strong{font-size:25px;letter-spacing:.08em}.seal{font-size:14px;background:#a94430;padding:2px 9px;color:white}
+a,button{color:inherit;text-decoration:none}nav a{color:var(--muted);font-size:14px}
+a:hover,a:focus-visible{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+main{padding-top:30px}small{color:var(--gold);letter-spacing:.18em;font-size:12px}
+h1{margin:5px 0 20px;font-size:clamp(28px,3.2vw,50px);line-height:1.32}
+h2{font-size:clamp(24px,2vw,34px);line-height:1.4;margin:8px 0 20px}h3{font-size:21px;margin:0 0 6px}
+figure{margin:0;min-width:0}.review{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(235px,1fr);gap:32px}
+#pair{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#132722;touch-action:pan-y;cursor:ew-resize}
+#pair img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#left{clip-path:inset(0 50% 0 0)}
+#divider{height:100%;width:2px;position:absolute;top:0;left:50%;background:#f4d5a2}
+#divider:after{content:"‹　›";position:absolute;top:50%;padding:3px 9px;transform:translate(-50%,-50%);border-radius:28px;background:#f4d5a2;color:#3b2719}
+.badge{position:absolute;top:14px;left:14px;background:#0b1817da;padding:3px 11px;pointer-events:none;font-size:13px}
+#after{left:auto;right:14px}input{display:block;width:100%;margin:14px 0;accent-color:var(--gold)}
+button{font:inherit;cursor:pointer;border:1px solid #50665e;border-radius:4px;background:none;padding:7px 6px;font-size:14px}
+button[aria-pressed=true]{background:var(--gold);color:#15201f;border-color:var(--gold)}
+button:hover{border-color:var(--gold)}#choices{display:grid;gap:7px;grid-template-columns:repeat(6,1fr)}
+aside{padding-block:10px}p{margin:8px 0 18px;color:var(--muted)}aside h2{margin:9px 0 16px}aside hr{margin:25px 0;border:0;border-top:1px solid var(--line)}
+section{padding:35px 0 21px;border-top:1px solid var(--line);margin-top:24px;scroll-margin-top:10px}
+.sheet{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:630px}
+th,td{padding:13px 12px;border-bottom:1px solid #2c413c;text-align:right;font-weight:400}th{background:#192f2a;color:var(--gold)}
+th:first-child,td:first-child{text-align:left}.tasks td,.tasks th{text-align:left;vertical-align:top}.tasks td:first-child{color:var(--gold);white-space:nowrap}
+.tasks td:nth-child(2){width:42%}.tasks td:nth-child(3){color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.grid div{border-top:2px solid var(--line);padding:17px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0}
+@media(max-width:950px){.review,.grid{grid-template-columns:1fr;gap:10px}aside hr{margin:14px 0}nav{gap:10px}nav a{font-size:13px}header{gap:8px}header strong{font-size:22px}}
+@media(max-width:520px){button{font-size:12px}.badge{font-size:11px;top:5px;left:5px}#after{right:5px}nav{width:100%}#choices{gap:4px}}
+video{display:block;width:100%;background:#020908;aspect-ratio:32/9}
+#rate{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#rate button{padding:5px 14px}output{align-self:center;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#choices{grid-template-columns:repeat(3,1fr)}}
+td,th{font-size:15px}#perf td,#isolated td{white-space:nowrap}
+</style>
+<body><div class="wrap">
+<header id="technology"><div><strong>山海行</strong><span class="seal">研究</span></div>
+
+<nav><a href="#pictures">画面对照</a><a href="#motion">跑动慢放</a><a href="#tasks">模型精度</a><a href="#perf">整帧用时</a><a href="#isolated">剔除收益</a></nav></header>
+<main id="pictures">
+<div class="row"><small>技术研究组　／　研究手记 06</small><small>渲染 05　·　2026.12.16</small></div>
+<h1>从一块岩石到整条洄水滩</h1>
+<div class="review"><figure>
+<div id="pair">
+<img id="right" alt="对照图右侧" draggable="false"><img id="left" alt="对照图左侧" draggable="false">
+<div id="divider"></div><span id="before" class="badge"></span><span id="after" class="badge"></span>
+</div>
+<input aria-label="画面分界" type="range" id="cut" value="50" min="0" max="100">
+<div id="choices"></div>
+</figure>
+<aside><small id="category"></small><h2 id="name"></h2><p id="caption"></p><hr><h3>怎样复核</h3>
+
+<p>拖动分界线查看同一机位。左侧是 04，右侧是 05。六组镜头各累积 8 帧，固定光向、姿态和分辨率。可在离线对照台单独关闭每组模型。</p>
+<p>山门用来检查剔除是否误删画面。人物和溪畔近景用来观察建模，跑动路线用来判断游戏中能否看到这些变化。</p>
+</aside></div></main>
+<section id="motion"><small>01　／　固定路线</small><h2>看转弯、涉水和衣料变形</h2>
+<div class="row"><p>左　渲染 04</p><p>右　渲染 05</p></div>
+<video id="film" controls muted playsinline preload="metadata" aria-label="左右同步跟拍" src="@@FILM@@"></video>
+<div id="rate"><button data-rate="1" aria-pressed="true">原速</button><button data-rate=".5">半速</button><button data-rate=".25">四分之一速</button><button id="prev">前一帧</button><button id="next">后一帧</button><output id="frame">1 / 180</output></div>
+<p>相机和骨架沿用同一条路线。180 帧逐帧对齐后并排编码，不插帧。转弯时看石缝和近处细叶，涉水时看脚下倒影，靠近瀑布时看人物肩背。固定步长录像用于观察连续画面，实时流畅度请看下方的实机数据。</p></section>
+<section id="tasks"><small>02　／　模型与材质</small><h2>哪些变化在游戏视距下仍然可见</h2>
+<div class="sheet"><table class="tasks"><thead><tr><th>部位</th><th>改动与实测</th><th>适用范围</th></tr></thead><tbody>
+<tr><td>断岸</td><td>沿断岸走向布置 280 块实体层岩，最高精度共 176,128 面。岩片有埋入河床的底面，水线和苔色接续旧岸壁。</td><td>主视图和倒影各自选取细节。未修改碰撞和寻路，离开测试路线仍可能穿入岩石。</td></tr>
+<tr><td>林下</td><td>新增 23 簇蕨、190 丛莎草、73 丛阔叶与 6 段根枝，最高精度共 66,082 面。叶片受风，根部留在原处。</td><td>沿固定路线检查头、腰、脚踝的视线，岩体和植被均未挡住角色。远处过渡仍有轻微跳变的可能。</td></tr>
+<tr><td>猎人</td><td>面部与眼球从 10,972 增至 42,856 面。皮肤和布面共用一张 1024² 纹理。衣缝与经纬沿身体变形。</td><td>眼鼻细节主要在近景可见。第三人称看得更清楚的是肩背的拼片与衣领。远处仍有全精度面部的绘制成本。</td></tr>
+<tr><td>束发</td><td>保留原发髻轮廓，重建发束、散发、眉睫与胡茬。按镜头距离和视场在三档几何间切换。</td><td>随头骨刚性移动，尚无发丝物理。侧逆光下有点状高光。极近观察仍能辨出鼻唇转折与发束边界。</td></tr>
+<tr><td>水镜</td><td>从相机视锥和水面投影求出需要绘制的区域，保留波纹余量，另外裁掉视野外的静态山体索引。</td><td>@@BUDGET@@ 矩形面积用于核对裁切，不能据此推算 GPU 时间。</td></tr>
+</tbody></table></div></section>
+<section id="perf"><small>03　／　两档实机</small><h2>换上新资产以后，每帧花了多久</h2>
+<p>@@ENV@@</p>
+<p>@@NOTE@@</p>
+<div class="sheet"><table><thead><tr><th>路线</th><th>画幅</th><th>整帧 GPU 中位</th><th>有效查询</th><th>CPU 提交中位</th><th>帧间隔中位</th><th>帧间隔 P95</th></tr></thead><tbody>@@ROUTES@@</tbody></table></div>
+<p>时间单位均为毫秒。每格斜线分隔两轮，第二轮调换同一路线的先后次序。每次测量先预热 12 帧，再记录 180 个间隔。整帧 GPU 采用独立查询。CPU 提交不含游戏逻辑，帧间隔还受窗口调度影响。04 指同一程序中关闭本期五项的基线，两边都已加载新资源。</p>
+</section>
+<section id="isolated"><small>04　／　保持资产不变</small><h2>单独打开视图剔除</h2>
+<p>@@ISOLATED@@</p>
+<div class="sheet"><table><thead><tr><th>路线</th><th>画幅</th><th>关 · GPU 中位</th><th>开 · GPU 中位</th><th>关 · CPU 中位</th><th>开 · CPU 中位</th><th>GPU 两轮均值变化</th></tr></thead><tbody>@@COSTS@@</tbody></table></div>
+<div class="grid"><div><h3>怎样复验</h3><p>打开渲染 05，选择画幅。先用「双路线对测」比较两版，再用「单测视图剔除」保持 05 模型不动，只比较剔除开关。用同一个页面再测一次，测试顺序自动互换。可导出本轮 JSON。</p></div>
+<div><h3>怎样读结果</h3><p>每轮先清除几何细节的分档记忆，避免前一个镜头改变下一轮的面数。两轮的差异若方向相反，视为收益不稳定。表格反映本机与当前镜头，不能外推到所有显卡。</p></div></div>
+</section>
+<footer><span>山海行　·　技术研究组 06</span><a href="#pictures">回到实拍 ↑</a></footer></div>
+<script>
+const captures=@@GALLERY@@
+const entries=[
+ ['林下水岸','bank','碎岩如何接入断岸','看画面中段。原先的圆钝石块换成一组有倾角的薄岩片，节理向水下延伸，苔藓和潮湿的边缘沿岩层分布。'],
+ ['溪畔近景','grove','叶脉、细根和浅水','靠近石缝看蕨叶的弧度与羽片，右下角检查阔叶。比较干叶、水线和石面交界处的明暗。'],
+ ['人物近景','portrait','眼睛与发际线','沿发髻向下观察碎发、鬓角和眉眼。比较鼻翼与面颊的转折，再看颈部与衣领。'],
+ ['第三人称','path','回到日常游玩距离','把分界放在肩背中央，比较练功服拼片与缝线。看两侧草丛的轮廓和脚下仍可通行的范围。'],
+ ['全景','valley','逆光中的人物和岸线','瀑布和远山保留原有造型。看逆光中的发髻轮廓、人物肩背和近处碎石。'],
+ ['雨后山门','gate','只裁掉看不见的部分','这组不换模型。请比较台阶积水的边缘，门洞与倒影应保持完整。']]
+const $=id=>document.getElementById(id)
+const slider=$('cut'),pair=$('pair')
+function reveal(){const x=Number(slider.value);$('left').style.clipPath='inset(0 '+(100-x)+'% 0 0)';$('divider').style.left=x+'%'}
+function select(i){
+ const [name,id,title,hint]=entries[i]
+ $('right').src=captures[id+'-B'];$('left').src=captures[id+'-A']
+ $('category').textContent='同机位　／　1280 × 720'
+ $('name').textContent=title;$('caption').textContent=hint
+ $('before').textContent='渲染 04';$('after').textContent='渲染 05'
+ for(const [n,b] of Array.from($('choices').children).entries())b.setAttribute('aria-pressed',String(i===n))
+ slider.value=50;reveal()
+}
+entries.forEach(([text],i)=>{const button=document.createElement('button');button.textContent=text;button.onclick=()=>select(i);$('choices').appendChild(button)})
+function slide(e){const r=pair.getBoundingClientRect();slider.value=(e.clientX-r.left)/r.width*100;reveal()}
+slider.oninput=reveal
+pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);slide(e)}
+pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))slide(e)}
+select(0)
+const film=$('film'),rates=Array.from(document.querySelectorAll('[data-rate]'))
+const frame=()=>Math.max(0,Math.min(179,Math.floor((film.currentTime||0)*30+.0001)))
+function display(){ $('frame').textContent=(frame()+1)+' / 180' }
+film.ontimeupdate=film.onseeked=display
+function step(by){
+ film.pause()
+ film.currentTime=(Math.max(0,Math.min(179,frame()+by))+.1)/30
+ display()
+}
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+for(const b of rates)b.onclick=()=>{
+ film.playbackRate=Number(b.getAttribute('data-rate'))
+ for(const k of rates)k.setAttribute('aria-pressed',String(b===k))
+}
+</script></body></html>
