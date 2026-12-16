@@ -113,6 +113,7 @@ function river(){
 async function scans(io){
  const gltf=new GLTFLoader(),g=new T.Group()
  const [rock,wood,moss]=await Promise.all(['boulder_01','dead_tree_trunk_02','rock_moss_set_01'].map(async k=>gltf.parseAsync(await io.bytes('resources/scans/'+k+'.glb'),'')))
+ g.name='涧石与倒木'
  const forms=moss.scenes
  const rand=seed(774)
  function place(asset,x,z,size,yaw,bury=.08,stretch=1,tilt=0){

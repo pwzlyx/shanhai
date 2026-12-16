@@ -39,3 +39,26 @@ const images=[...sheet.matchAll(/src="data:image\/jpeg;base64,([^"]+)"/g)]
 assert.equal(sources.length,images.length)
 sources.forEach((s,i)=>assert(read(here(s+'.jpg')).equals(Buffer.from(images[i][1],'base64')),s))
 console.log('静帧尺寸和去重通过，离线资源及四组对照与源文件一致。',{frames:frames.length,resources:keys.length})
+
+// A sideways orbit once put the eye inside a boulder. Test the sight line
+// and make sure a subsequent, unobstructed shot uses the original camera.
+const T=await import('three')
+const {framing}=await import('./framing.mjs')
+const stones=new T.Group(),plants=new T.Group(),target=new T.Vector3(0,1,0)
+stones.name='涧石与倒木'
+const rock=new T.Mesh(new T.BoxGeometry(1,2,1))
+rock.position.set(0,1,3);stones.add(rock)
+plants.userData.stems=[new T.Sphere(new T.Vector3(-2,1,0),.4)]
+const resolve=framing(stones,plants,()=>0),camera=new T.PerspectiveCamera(40,16/9,.03,250)
+camera.position.set(0,1,5);camera.lookAt(target)
+const shot=resolve(camera,target)
+assert(shot.position.z<2.5 && shot.position.z>2.2)
+assert.equal(camera.position.z,5)
+assert(Math.abs(shot.position.z/shot.zoom-5)<.001)
+camera.position.set(-4,1,0)
+assert(resolve(camera,target).position.x> -1.6)
+camera.position.set(0,-1,2)
+assert(resolve(camera,target).position.y>.1)
+camera.position.set(0,1,-4)
+assert.equal(resolve(camera,target),camera)
+console.log('岩石、树干、地面遮挡及离开遮挡后的构图恢复均通过。')

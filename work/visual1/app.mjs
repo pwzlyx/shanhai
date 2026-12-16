@@ -1,3 +1,4 @@
+import {framing} from './framing.mjs'
 import {contact} from './contact.mjs'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -64,7 +65,7 @@ async function start(){
  status.textContent='载入林地、岩石与水面';await next()
  const [lights,ground,plants]=await Promise.all([light(scene,io),valley(io),forest(io,{height,bank})])
  scene.add(ground,plants)
- const lens=optics(renderer,lights)
+ const lens=optics(renderer,lights),frame=framing(ground,plants,height)
  const actors={},shadow=contact(renderer,ground.getObjectByName('溪谷河床'))
  function size(){
   const scale=Math.min(devicePixelRatio||1,Math.sqrt(4500000/(innerWidth*innerHeight)))
@@ -75,8 +76,9 @@ async function start(){
  }
  function render(){
   const [,,,iris,ev,offset=0]=shots[key]
-  const dist=camera.position.distanceTo(orbit.target)
-  lens.draw(scene,camera,Math.max(.12,dist+offset*Math.min(1,dist)),aperture.ariaPressed==='true'?iris:0,ev+Number(exposure.value))
+  const view=topic==='forest'?camera:frame(camera,orbit.target)
+  const dist=view.position.distanceTo(orbit.target)
+  lens.draw(scene,view,Math.max(.12,dist+offset*Math.min(1,dist)),aperture.ariaPressed==='true'?iris:0,ev+Number(exposure.value))
   dirty=false
  }
  function move(delta){orbit.target.add(delta);camera.position.add(delta);orbit.update();requestRender()}

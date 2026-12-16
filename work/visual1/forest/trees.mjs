@@ -131,6 +131,7 @@ export function trees({height,bank,r,group},{mature,cedar,leaf}){
    }
   }
  }
+ const stems=group.userData.stems=[]
  function grow(x,z,h,R,lean,front,azimuth=0){
   const y=height(x,z),far=z< -19||abs(x)>14,young=h<4.8
   const rich=!far&&!young&&z> -12
@@ -140,6 +141,12 @@ export function trees({height,bank,r,group},{mature,cedar,leaf}){
   const at=t=>V(x+lean*t+sin(t*5.7)*sway*t*.49,y+h*t,z+front*t+sin(t*6.2+seed)*t*.32)
   const knots=[-.64*R/h,0,.034,.08,.14,.22,.31,.41,.50,.59,.67,.75,.83,.91,1]
   const path=knots.map(at),radii=knots.map(t=>R*(1.11-t)**.86*(1+.61*max(0,1-11*t)**2))
+  if(!far&&R>.12){
+   for(let d=0;d<Math.min(h*.62,6);d+=.8*R){
+    const t=d/h,clearance=R*(1.15-t)**.86*(1+.61*max(0,1-11*t)**2)+.115
+    stems.push(new T.Sphere(at(t),clearance))
+   }
+  }
   bark.tube(path,radii,rich?23:far?7:11,1)
   if(rich){
    for(let j=0;j<8;j++){
