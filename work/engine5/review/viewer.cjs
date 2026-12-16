@@ -2,10 +2,10 @@
 // The ANGLE replay tests the separate real-time rendering path.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const dom=require('@mixmark-io/domino'),assert=require('node:assert/strict')
-const html=fs.readFileSync(path.resolve(__dirname,'../../../outputs/Shanhai-Render-V.html'),'utf8')
+const html=fs.readFileSync(path.resolve(__dirname,'../../../outputs/Shanhai-Render-V-Detail.html'),'utf8')
 const source=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1])
 assert.equal(source.length,2)
-const page=dom.createWindow(html.replace(/<script>[\s\S]*?<\/script>/g,''),'file:///Shanhai-Render-V.html')
+const page=dom.createWindow(html.replace(/<script>[\s\S]*?<\/script>/g,''),'file:///Shanhai-Render-V-Detail.html')
 const document=page.document,$=s=>document.querySelector(s)
 const select=document.querySelectorAll.bind(document)
 Object.defineProperty(document,'querySelectorAll',{value:q=>Array.from(select(q))})

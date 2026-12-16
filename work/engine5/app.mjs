@@ -1,24 +1,25 @@
 import '../engine3/effects.mjs'
 import {WebGLRenderer} from 'three'
 import {makeStage,shots,atGate} from './stage.mjs'
-import {defaults,makeScaler,fitPixels} from './layers.mjs'
+import {defaults as baseline,makeScaler,fitPixels} from './layers.mjs'
 import {cameraAt} from '../engine2/route.mjs'
 import {runRecord,count} from '../engine4/meter/index.mjs'
 import {makeRiver} from '../engine3/river/route.mjs'
 import {resetEffects,restoreHostRandom} from '../engine3/effects.mjs'
 restoreHostRandom()
+const defaults={...baseline,detail:true}
 
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const live=$('#live'),legacy=$('#legacy'),box=$('#stage'),dialog=$('dialog'),range=$('#cut')
 const notes={
  gate:['从庭院走到山门','看门洞的亮度、石阶的反光和灯笼旁的暖光。播放巡游会沿台阶往返，拖动可转头，滚轮调整视野。'],
  grove:['溪畔的石缝与根系','拖动环看，滚轮拉近。分别关掉层岩与草木，观察石缝、叶片和浅水下的投影。'],
- portrait:['发际、眼眶与衣领','拖动环看发髻与鬓角，滚轮拉近。按 3 对照同一姿势与光线下的眼睛、肤色和布面。'],
+ portrait:['发际、眼眶与衣领','拖动环看或拉远镜头。看眼角、鼻翼和眉毛，观察切换细节时轮廓能否保持连贯。'],
  valley:['洄水滩的逆光','保留 V10 的开场镜头，看树荫、瀑布和人物肩头。全景锁定机位。'],
  bank:['林下与背光岩面','拖动转向，滚轮调距离。观察岩层走向、蕨叶和岸线。按 3 并拖动分界线对照。'],
  path:['移动与蒙皮','WASD 移动，Shift 加速，C 慢走，拖动转向。空格暂停后按 3 对照。运动矢量图中，颜色代表移动方向，橙色表示缺少可靠历史。']
 }
-const hashView=()=>Object.hasOwnProperty.call(shots,location.hash.slice(1))?location.hash.slice(1):'bank'
+const hashView=()=>Object.hasOwnProperty.call(shots,location.hash.slice(1))?location.hash.slice(1):'path'
 const keys=new Set(),opts={...defaults},scaler=makeScaler({min:.72})
 let stage,renderer,view=hashView(),mode='B',debug='',playing=false,failed=false,phase=0
 let scheduled=false,needA=true,initial=true,turn=false,last=0,acc=0,drag=null,drawn=false
@@ -26,7 +27,7 @@ let benchmark=null,priorDisplay=-1,polls=0,river=null,tour=null,active=null
 let queue=[],reports=[],sequence=0,started=0,lastSample=-1
 const previousOrder=new Set()
 const timings=new Map()
-let sweep=false,angle=0,clock=0,hd=false,onlyEconomy=false
+let sweep=false,angle=0,clock=0,hd=false,experiment=''
 const locked=()=>!!(benchmark||tour)
 const pixels=()=>hd?{width:1920,height:1080}:{width:1280,height:720}
 const angleUI=()=>{$('#az').value=Math.round(angle);$('#bearing').textContent=Math.round(angle)+'°'}
@@ -51,13 +52,14 @@ function sync(){
  for(const [attr,value] of [['view',view],['version',mode],['debug',debug]])
   for(const el of all('[data-'+attr+']'))el.setAttribute('aria-pressed',String(el.dataset[attr]===value))
  for(const el of all('[data-opt]')){
-  const key=el.dataset.opt,local=['terrain','botany','skin','hair'].includes(key)
-  el.disabled=locked()||!enabled()||local&&atGate(view)
+  const key=el.dataset.opt,local=['terrain','botany','skin','hair','detail'].includes(key)
   const selected=benchmark?defaults:opts
-  el.checked=local&&atGate(view)?false:mode==='A'?defaults[key]&&!local&&key!=='economy':
-   benchmark&&onlyEconomy&&key==='economy'?active.version==='B':selected[key]
+  const unavailable=local&&atGate(view)||key==='detail'&&(!selected.skin||mode==='A')
+  el.disabled=locked()||!enabled()||unavailable
+  el.checked=unavailable?false:mode==='A'?defaults[key]&&!local&&key!=='economy':
+   benchmark&&experiment===key?active.version==='B':selected[key]
  }
- $('#scope').textContent=atGate(view)?'山门只对照视图剔除。':'前四项可以单独开关，按 3 对照。'
+ $('#scope').textContent=atGate(view)?'山门只对照视图剔除。':'关闭面部分级可恢复 05 的完整脸部。'
  const ev=mode==='A'||benchmark?defaults.ev:opts.ev
  $('#ev').value=String(10*ev);$('#num').textContent=ev+' EV'
  $('#solo').setAttribute('aria-pressed',String(open))
@@ -65,7 +67,10 @@ function sync(){
  $('#bench').textContent=benchmark?'停止对测':'双路线对测'
  $('#bench').disabled=!!tour||!enabled()
  for(const b of all('#hd,#cycle,#az,#dawn'))b.disabled=locked()||!enabled()
- $('#cost').disabled=locked()||!enabled()
+ $('#cost').disabled=$('#faceBench').disabled=locked()||!enabled()
+ $('#zoomRow').hidden=view!=='portrait'||!enabled()
+ $('#portraitZoom').disabled=locked()||!enabled()
+ if(view==='portrait'&&enabled())$('#portraitZoom').value=stage.game.inspect.range
  $('#cycle').setAttribute('aria-pressed',String(sweep))
  $('#cycle').textContent=sweep?'停住日照':'日照推移'
  $('#hd').setAttribute('aria-pressed',String(hd))
@@ -77,18 +82,19 @@ function sync(){
  $('#dismiss').disabled=!!benchmark
  $('#pause').textContent=playing?'暂停':view==='path'?'继续行走':atGate(view)?'播放巡游':'播放环境'
  $('#old').hidden=$('#edge').hidden=$('#rhs').hidden=$('#splitRange').hidden=!split()
- const base='渲染 04'
- $('#lhs').textContent=mode==='B'?({sun:'日照图',ao:'遮蔽图',velocity:'运动矢量'}[debug]||'渲染 05'):base
+ const base='渲染 04',latest=failed?'渲染 05':'渲染 05.1'
+ $('#rhs').textContent=$('[data-version="B"]').textContent=latest
+ $('#lhs').textContent=mode==='B'?({sun:'日照图',ao:'遮蔽图',velocity:'运动矢量'}[debug]||latest):base
  $('#title').textContent=notes[view][0]
  $('#note').textContent=failed?'当前显示固定机位实拍，可切换机位、管线或拖动分界线。':notes[view][1]
  box.classList.toggle('drag',split()||enabled()&&view!=='valley')
- $('#hint').textContent=failed?'当前浏览器未能运行实时渲染，已切换至离线图集。':
-  benchmark?'双场景各测两版，固定画幅。页面隐藏会中止测试。':
+ $('#hint').textContent=failed?'当前显示 04 和 05 的离线实拍图集。面部分级需要 WebGL 2。':
+  benchmark?experiment==='detail'?'固定跟拍，按相反顺序复测面部分级。':'双场景各测两版，固定画幅。页面隐藏会中止测试。':
   tour?'沿浅湾转向，踏入溪流，跑向瀑布。按空格停在当前位置。':
   debug==='sun'?'亮区可见太阳，暗区被静态场景遮挡。':debug==='ao'?'暗区表示近场遮蔽较强。':
   debug==='velocity'?'用 WASD 跑动。灰色背景不参与角色运动图。':
-  mode==='A'?base+'画面。更改渲染分项会切到渲染 05。':
-  split()?'左侧 04，右侧 05。拖动分界线对照同一位置。':'拖动太阳方位，观察岩面亮暗与树影。按 3 分屏对照。'
+  mode==='A'?base+'画面。更改渲染分项会切到渲染 05.1。':
+  split()?'左侧 04，右侧 05.1。拖动分界线对照同一位置。':'拖动太阳方位，观察岩面亮暗与树影。按 3 分屏对照。'
  if(benchmark)$('#lhs').textContent=takeName()
  if(!enabled()||!drawn){
   $('#still').src=gallery[view+(mode==='A'?'-A':'-B')];$('#oldStill').src=gallery[view+'-A']
@@ -108,6 +114,7 @@ function choose(name){
  if(enabled()){
   const key=atGate(name)?'山门':'洄水滩',start=performance.now()
   stage.select(name)
+  stage.engine.resetLOD()
   if(!timings.has(key))timings.set(key,{scene:key,createMs:performance.now()-start,firstDrawMs:null})
  }
  sync();request(true)
@@ -132,7 +139,7 @@ function walk(){
  play(true);box.focus({preventScroll:true})
 }
 function fail(err){
- console.warn('Render V',err);endSweep();playing=false;failed=true;debug='';benchmark=tour=null;queue=[];$('#report').hidden=true
+ $('#tier').hidden=true;console.warn('Render V.1',err);endSweep();playing=false;failed=true;debug='';benchmark=tour=null;queue=[];$('#report').hidden=true
  Object.assign(opts,defaults);sync()
 }
 function tick(dt){
@@ -155,7 +162,14 @@ function stats(s){
  const parts=[]
  if(st.terrain?.enabled)parts.push('主视图层岩 '+st.terrain.main.triangles.toLocaleString()+' 面')
  if(st.botany?.enabled)parts.push('草木选用 '+st.botany.selectedTriangles.toLocaleString()+' 面')
- if(st.skin?.enabled&&['path','valley','portrait'].includes(view))parts.push('面部与眼球选用 '+st.skin.refinedTriangles.toLocaleString()+' 面')
+ const face=st.detail
+ $('#tier').hidden=!st.skin?.enabled||!['path','valley','portrait'].includes(view)||split()
+ if(!$('#tier').hidden){
+  const value=(face.enabled?(face.level?'近景':'远景'):'固定')+' · '+face.triangles.toLocaleString()+' 面'
+  $('#tier').textContent='面部 '+value
+  parts.push('面部与眼球选用 '+value)
+ }
+ if(view==='portrait')$('#distance').textContent=(stage.game.inspect.range*.84).toFixed(2)+' m'
  if(st.hair?.enabled&&['path','valley','portrait'].includes(view))parts.push('发束选用 '+st.hair.triangles.toLocaleString()+' 面')
  if(m.enabled&&m.active)parts.push('倒影绘制区 '+(m.coverage*100).toFixed(1)+'%')
  if(m.enabled&&m.mainRemovedTriangles+m.removedTriangles>0)parts.push('主视图与倒影的静态山体少提交 '+(m.mainRemovedTriangles+m.removedTriangles).toLocaleString()+' 面')
@@ -185,21 +199,26 @@ function showReport(message=''){
  $('#result').textContent=[message,...reports.map(r=>r.text),
   ...[...timings.values()].map(t=>t.scene+'首次挂载 '+t.createMs.toFixed(0)+' ms　首次提交 '+(t.firstDrawMs?.toFixed(0)??'—')+' ms')].filter(Boolean).join('\n\n')
 }
-const takeName=()=>onlyEconomy?'05 剔除'+(active.version==='A'?'关':'开'):'渲染 '+(mode==='A'?'04':'05')
+const takeName=()=>experiment?'05.1 '+(experiment==='detail'?'面部分级':'剔除')+(active.version==='A'?'关':'开'):'渲染 '+(mode==='A'?'04':'05.1')
+let work
 function nextTake(){
  active=queue.shift()
- mode=onlyEconomy?'B':active.version;debug='';choose(active.view)
+ mode=experiment?'B':active.version;debug='';choose(active.view)
  stage.size(pixels().width,pixels().height,true)
  stage.engine.resetLOD()
  if(view==='path')resetRiver()
  benchmark=runRecord(takeName(),pixels().width,pixels().height,active.label)
+ work={frames:0,triangles:0,far:0,calls:0}
  sequence=-12;lastSample=-1
  playing=true;last=0;sync();request()
 }
 function finishBench(abort=false){
  if(!benchmark)return
- if(!abort)reports.push({text:benchmark.result(),data:{...benchmark.data(),...Object.fromEntries(
-  ['geometry','materials','mirror','botany','skin','hair','terrain'].map(key=>[key,structuredClone(stage.stats[key])]))}})
+ if(!abort){
+  const workload=experiment==='detail'?'\n有效 '+work.frames+' 帧　远景 '+work.far+' 帧　平均提交 '+Math.round(work.triangles/work.frames)+' 面　绘制 '+(work.calls/work.frames).toFixed(1)+' 次':''
+  reports.push({text:benchmark.result()+workload,data:{...benchmark.data(),work,...Object.fromEntries(
+  ['geometry','materials','mirror','botany','skin','hair','terrain','detail'].map(key=>[key,structuredClone(stage.stats[key])]))}})
+ }
  if(!abort&&queue.length){nextTake();return}
  queue=[];benchmark=null;playing=false;mode='B';last=0
  choose(view)
@@ -207,9 +226,13 @@ function finishBench(abort=false){
 }
 function measure(single){
  if(benchmark){finishBench(true);return}
- endSweep();angle=0;onlyEconomy=single;reports=[]
+ endSweep();angle=0;experiment=single;reports=[]
  queue=[{view:'gate',version:'A',label:'山门往返'},{view:'gate',version:'B',label:'山门往返'},
   {view:'path',version:'B',label:'洄水滩跟拍'},{view:'path',version:'A',label:'洄水滩跟拍'}]
+ if(single==='detail'){
+  // Equalize the order within one run. No fixed-geometry scene is needed.
+  queue=['A','B','B','A'].map(version=>({view:'path',version,label:'洄水滩跟拍'}))
+ }
  // Repeat a measurement at the same resolution in reverse A/B order.
  const key=[hd,single].join('/')
  if(previousOrder.delete(key)){
@@ -220,10 +243,10 @@ function measure(single){
 }
 $('#dismiss').onclick=()=>{$('#report').hidden=true}
 $('#download').onclick=()=>{
- const out=JSON.stringify({format:'shanhai/05',startup:[...timings.values()],onlyEconomy,runs:reports.map(r=>r.data)},null,2)
+ const out=JSON.stringify({format:'shanhai/05.1',startup:[...timings.values()],experiment,runs:reports.map(r=>r.data)},null,2)
  const url=URL.createObjectURL(new Blob([out],{type:'application/json'}))
  const a=document.createElement('a')
- a.href=url;a.download='Shanhai-Render-V-measurements.json';a.click()
+ a.href=url;a.download='Shanhai-Render-V-Detail-measurements.json';a.click()
  setTimeout(()=>URL.revokeObjectURL(url),3000)
 }
 function stopTour(){
@@ -250,8 +273,14 @@ $('#cycle').onclick=()=>{
  sync();request(true)
 }
 $('#hd').onclick=()=>{hd=!hd;sync()}
-$('#bench').onclick=()=>measure(false)
-$('#cost').onclick=()=>measure(true)
+$('#bench').onclick=()=>measure('')
+$('#cost').onclick=()=>measure('economy')
+$('#faceBench').onclick=()=>measure('detail')
+$('#portraitZoom').oninput=e=>{
+ if(view!=='portrait'||locked()||!enabled())return
+ stage.game.inspect.range=Number(e.target.value)
+ turn=true;stage.engine.reset();request(true)
+}
 function render(now){
  scheduled=false
  if(!enabled()||document.hidden)return
@@ -308,7 +337,7 @@ function render(now){
    meter.reset();needA=false
   }
   engine.set({...((benchmark||mode==='A')?defaults:opts),version:mode==='A'?'A':'B',debug,
-   ...(benchmark&&onlyEconomy?{economy:active.version==='B'}:{})})
+   ...(benchmark&&experiment?{[experiment]:active.version==='B'}:{})})
   engine.rotateSun(engine.config.liveLight?angle:0)
   stage.frame(sweep&&!playing?1/60:dt,real)
   if(load.firstDrawMs===null){load.firstDrawMs=performance.now()-start;load.stages={...engine.stats.buildMs}}
@@ -325,6 +354,11 @@ function render(now){
   }
   if(benchmark){
    $('#result').textContent='对测 '+(4-queue.length)+' / 4　'+active.label+'　'+takeName()+'　'+benchmark.progress+'　'+dim.width+' × '+dim.height
+   if(sequence>0){
+    work.frames++
+    work.triangles+=s.triangles;work.calls+=s.calls
+    if(stage.stats.detail?.level===0)work.far++
+   }
    sequence++
    if(benchmark.add(now,s)){finishBench();return}
   }
@@ -350,6 +384,7 @@ for(const b of all('[data-version]'))b.onclick=()=>version(b.dataset.version)
 for(const el of all('[data-opt]'))el.onchange=()=>{
  stage.engine.meter.reset()
  opts[el.dataset.opt]=el.checked
+ if(el.dataset.opt==='skin')sync()
  if(mode==='A'||debug)version('B')
  else request()
 }
@@ -415,7 +450,10 @@ box.addEventListener('wheel',e=>{
  if(atGate(view)){
   if(playing)play(false)
   stage.camera.fov=clamp(stage.camera.fov+n*2,15,74);stage.camera.updateProjectionMatrix()
- }else if(i)i.range=clamp(i.range*Math.exp(n*.09),.48,2.7)
+ }else if(i){
+  i.range=clamp(i.range*Math.exp(n*.09),.48,view==='portrait'?6.4:2.7)
+  if(view==='portrait')$('#portraitZoom').value=i.range
+ }
  else stage.game.view.zoomBy(n*.18)
  turn=true;stage.engine.reset();request(true)
 },{passive:false})

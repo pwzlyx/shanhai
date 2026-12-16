@@ -4,7 +4,7 @@ import {createEngine,defaults as renderDefaults} from '../engine4/core/index.mjs
 import {makeMirrorBudget} from './budget/index.mjs'
 export {makeScaler,fitPixels} from '../engine4/core/index.mjs'
 
-export const features=Object.freeze({terrain:true,botany:true,skin:true,hair:true,economy:true})
+export const features=Object.freeze({terrain:true,botany:true,skin:true,hair:true,economy:true,detail:false})
 const keys=Object.keys(features)
 export const defaults=Object.freeze({...renderDefaults,...features})
 export function integrate(renderer,scene,options,install,poseCamera){
@@ -51,7 +51,10 @@ export function integrate(renderer,scene,options,install,poseCamera){
  engine.meter.begin=()=>{
   begin()
   if(!view)return
-  for(const [id,module] of modules)module.update(settings[id],view,frameTime)
+  for(const [id,module] of modules){
+   // Skin owns the full mesh. Apply its optional index reduction last.
+   module.update(id==='detail'?settings.skin&&settings.detail:settings[id],view,frameTime)
+  }
   mirror.update(view,settings.economy)
  }
  function submit(camera,frame,fn){

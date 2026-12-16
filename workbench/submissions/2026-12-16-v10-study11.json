@@ -1,0 +1,56 @@
+[
+  {
+    "id": "s11-camera",
+    "role": "camera",
+    "slot": "camera",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "渲染 05.1 · 跑动视距与面部分级",
+    "summary": "沿洄水滩跑六秒，结束后可单测面部分级。1080p 整帧少提交 16.4% 的三角面，GPU 耗时没有稳定下降。",
+    "ask": "跟拍转向或涉水时，人物轮廓、发际和水面倒影有没有闪动？请标记时间点。",
+    "cover": "work/engine5/frames/path-B.jpg",
+    "links": [
+      {
+        "label": "六秒跟拍",
+        "path": "outputs/Shanhai-Render-V-Detail.html#run"
+      },
+      {
+        "label": "自由行走",
+        "path": "outputs/Shanhai-Render-V-Detail.html#path"
+      },
+      {
+        "label": "实机验收",
+        "path": "work/engine5/check/detail.md"
+      },
+      {
+        "label": "原版 05",
+        "path": "outputs/Shanhai-Render-V.html"
+      }
+    ]
+  },
+  {
+    "id": "s11-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "猎人 05.1 · 近景五官与远景轮廓",
+    "summary": "拖动人物视距，观察脸与双眼从 42,856 面切到 10,972 面。关闭面部分级可在同一位置比较完整网格。",
+    "ask": "推远再拉近，哪个距离最容易看见眼角、眉毛或脸部轮廓跳动？",
+    "cover": "work/engine5/frames/portrait-B.jpg",
+    "links": [
+      {
+        "label": "推拉人物镜头",
+        "path": "outputs/Shanhai-Render-V-Detail.html#portrait"
+      },
+      {
+        "label": "分级与眉眼细节",
+        "path": "work/engine5/skin/detail.md"
+      },
+      {
+        "label": "同机位验收",
+        "path": "work/engine5/check/detail.md"
+      }
+    ]
+  }
+]

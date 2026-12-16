@@ -8,6 +8,7 @@ import {makeTerrain} from './terrain/index.mjs'
 import {makeBotany} from './botany/index.mjs'
 import {makeSkin} from './skin/index.mjs'
 import {makeHair} from './hair/index.mjs'
+import {makeDetail} from './skin/detail.mjs'
 export {atGate}
 export const shots=Object.freeze({bank:'林下水岸',grove:'溪畔近景',portrait:'人物近景',path:'第三人称',valley:'洄水滩',gate:'雨后山门'})
 
@@ -20,6 +21,7 @@ function addAssets(scene,options,settings){
   modules.terrain=makeTerrain(scene,{...options,botanyFootprints:modules.botany.footprints,botanyEnabled:()=>settings.botany})
   modules.skin=makeSkin(hero,scene)
   modules.hair=makeHair(hero,scene)
+  modules.detail=makeDetail(hero,scene)
   return modules
  }catch(e){for(const m of Object.values(modules).reverse())m?.dispose();throw e}
 }

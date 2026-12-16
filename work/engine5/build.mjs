@@ -11,7 +11,7 @@ function build(...args){
 }
 {
  const code='((Math)=>{'+build('app.mjs','--minify','--format=iife')+'})(Object.create(globalThis.Math));'
- const out=p('../../outputs/Shanhai-Render-V.html')
+ const out=p('../../outputs/Shanhai-Render-V-Detail.html')
  mkdirSync(path.dirname(out),{recursive:true})
  const license=readFileSync(p('../v10/Shanhai-X-src/LICENSE-three.txt'),'utf8')
  const gallery={pair:'data:image/jpeg;base64,'+readFileSync(p('frames/compare.jpg')).toString('base64')}

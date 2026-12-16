@@ -4,6 +4,14 @@
 
 05 是独立的画面实验。主角沿用原有骨架、动作和镜头路线，场景保留原地图与碰撞。这里可以自由行走，暂不开放人兽交互。[V10 稳定试玩](../../outputs/Shanhai-X.html) 保持原样。
 
+## 05.1 视距实验
+
+打开[人物近景](../../outputs/Shanhai-Render-V-Detail.html#portrait)，拖动「人物视距」向远再向近。人物头部在画面中的占比决定脸和双眼用 42,856 面还是 10,972 面。拉远与拉近的切换位置略有不同，避免在边界来回切换。关闭「面部分级」可保持高精度。请留意眼角、眉毛和轮廓，尤其是移动中发生切换的瞬间。
+
+在[沿河跟拍](../../outputs/Shanhai-Render-V-Detail.html#run)结束后点「单测面部分级」。程序只改变面部精度，连续跑四次，第二轮反转顺序。「对测 1080p」可切换测试画幅。此次固定路线整段都在远景。1080p 平均每帧少提交 129,579 面，GPU 时间没有稳定改善。见[分级实测](check/detail.md)与[索引和阈值](skin/detail.md)。
+
+05.1 默认在实时页面启用。原 05 的脚本回放默认关闭分级，历史录像、同步慢放与无 WebGL 2 时的静态对照均为 04 和 05。反馈分属 s11-camera 和 s11-hunter。
+
 ## 三种距离看同一组模型
 
 1. 在「溪畔近景」按 3，拖动分界线比较左侧的 04 和右侧的 05。看石片是否接上断岸，根枝是否贴着石缝。保持太阳方位不变，依次开关「层岩与碎石」和「林下草木与树根」。
@@ -45,6 +53,8 @@
 
 ```sh
 node --test work/engine5/{terrain,botany,hair,skin,budget}/check.mjs
+node --test work/engine5/skin/detail-check.mjs
+python3 -B work/engine5/check/detail.py
 node work/engine5/review/lod.mjs
 python3 -B work/engine5/budget/check.py
 python3 -B work/engine5/check/render.py
@@ -56,6 +66,6 @@ python3 -B work/engine5/review/reader.py
 node work/engine5/review/report.cjs
 ```
 
-已有静帧和两版录像时，可直接运行 `build.mjs` 与 `review/reader.py`，随后分别运行界面检查。生成手记会读取已有的实机数据。测量时请避开录像、编码等后台负载。
+当前构建输出为 `Shanhai-Render-V-Detail.html`。原 05 可在提交 `11a45b9` 复现。已有静帧和两版录像时，可直接运行 `build.mjs` 与 `review/reader.py`，随后分别运行界面检查。生成手记会读取已有的实机数据。测量时请避开录像、编码等后台负载。
 
 工作台按 s10-camera、s10-environment、s10-hunter、s10-qa、r6-tech 分别接收反馈。记录时附机位、时间点、分项开关与出现问题的位置。旧版意见保留原归属。

@@ -52,7 +52,7 @@ const renderer={
  }
 }
 
-function take(view,width,height,economy){
+function take(view,width,height,economy,detail=false){
  stage.select(view)
  stage.size(width,height,true)
  const {engine,camera}=stage
@@ -63,7 +63,7 @@ function take(view,width,height,economy){
  for(let frame=-warmup;frame<=count;frame++){
   if(!river)cameraAt(camera,Math.max(0,frame)/count)
   else if(frame>0)river.step(frame)
-  engine.set({version:'B',economy})
+  engine.set({version:'B',economy,detail})
   engine.rotateSun(0)
   const dt=frame>0?1/30:0
   sample=frame>0?{}:null
@@ -80,6 +80,10 @@ function take(view,width,height,economy){
    stage.game.view.hero.root.traverse(o=>{if(o.isBone)body.push(...o.matrixWorld.elements)})
    sample.actor=summarize(body)
    sample.hair=stage.stats.hair.level
+   const face=stage.stats.detail
+   assert.equal(face.enabled,detail)
+   assert.equal(face.level,detail?0:-1)
+   assert.equal(face.triangles,detail?10972:42856)
    assert.equal(sample.beds.reduce((n,x)=>n+x/3,0),stage.stats.botany.selectedTriangles)
   }
   const {mirror:reflection,...direct}=sample
@@ -113,8 +117,42 @@ try{
    }
    assert.equal(off.main[i],on.main[i],prefix+' economy changed main LOD or pose')
   }
+  if(view==='path'){
+   const reduced=take(view,width,height,true,true)
+   assert.deepEqual(reduced,on,label+' face LOD changed camera, pose or terrain')
+  }
   console.log(JSON.stringify({label,frames:count,order:'off/on/on/off',main:summarize(on.main),
    mirrorOff:summarize(off.mirror),mirrorOn:summarize(on.mirror),mirrorFrames:on.mirror.filter(Boolean).length}))
  }
+ // Exercise the actual UI zoom range in both directions, including switching
+ // between the two skin owners. Projection thresholds include hysteresis.
+ stage.select('portrait')
+ stage.size(1280,720,true)
+ const settings={version:'B',detail:true}
+ const portrait=stage.game.view.scene.getObjectByName('面部 · 暖肤')
+ const iris=stage.game.view.scene.getObjectByName('眼 · 棕黑')
+ function inspect(range,patch={}){
+  stage.game.inspect.range=range
+  stage.engine.set({...settings,...patch})
+  stage.frame(0,0)
+  const n=(portrait.geometry.index.count+iris.geometry.index.count)/3
+  assert.equal(n,stage.stats.detail.triangles)
+  return n
+ }
+ stage.engine.resetLOD()
+ assert.equal(inspect(1),42856)
+ const levels=[]
+ for(let i=0;i<=108;i++){
+  const n=inspect(1+(54-Math.abs(54-i))*.10)
+  if(levels.at(-1)!==n)levels.push(n)
+ }
+ assert.deepEqual(levels,[42856,10972,42856])
+ assert.equal(inspect(6.4,{detail:false}),42856)
+ assert.equal(inspect(6.4),10972)
+ assert.equal(inspect(6.4,{skin:false}),10972)
+ assert.equal(inspect(1),42856)
+ assert.equal(inspect(1,{version:'A'}),10972)
+ assert.equal(inspect(1),42856)
+ console.log('Verified two additional 180-frame LOD runs and 109 portrait zoom samples',levels)
  for(const engine of engines)engine.dispose()
 }finally{Math.random=native}

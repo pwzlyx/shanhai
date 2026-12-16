@@ -47,6 +47,8 @@ for(const {shot,name} of JSON.parse(fs.readFileSync('shots.json','utf8'))){
   const history=engine.stats.samples
   assert.equal(history,shot.samples,name+' temporal samples')
   const config=Object.fromEntries(fields.map(k=>[k,engine.config[k]]))
+  const inspectDetail=Object.hasOwn(shot.switches,'detail')
+  if(inspectDetail)config.detail=engine.config.detail
   for(const [k,v] of Object.entries(shot.switches))assert.equal(config[k],v,name+' switch '+k)
   const light=engine.sun
   assert(light?.isDirectionalLight,name+' light')
@@ -58,6 +60,7 @@ for(const {shot,name} of JSON.parse(fs.readFileSync('shots.json','utf8'))){
     config,mirrors,sunStats:simple(api.stats.sun),bounce:simple(api.stats.lighting?.bounce),
     mirror:simple(api.stats.mirror),terrain:simple(api.stats.terrain),botany:simple(api.stats.botany),
     skin:simple(api.stats.skin),hair:simple(api.stats.hair),
+    ...(inspectDetail?{detail:simple(api.stats.detail)}:{}),
     geometry:simple(api.stats.geometry),materials:simple(api.stats.materials),png:name+'.png'})
 }
 fs.writeFileSync('counters.json',JSON.stringify(counters,(k,v)=>{

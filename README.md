@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 渲染 05.1 · 近看五官，拉远看轮廓
+
+[推拉人物镜头](outputs/Shanhai-Render-V-Detail.html#portrait) · [沿河跟拍](outputs/Shanhai-Render-V-Detail.html#run) · [静帧与实机验收](work/engine5/check/detail.md)
+
+拖动「人物视距」看面部和眼球的三角面数如何变化，关闭「面部分级」可以在同一距离看完整模型。实测 1080p 跟拍时整帧平均少提交 16.4% 的三角面。GPU 用时变化很小，尚未测出稳定提速。05 和 V10 仍可单独打开。
+
 ## 渲染 05 · 洄水滩的层岩、草木与人物
 
 [实时对照台](outputs/Shanhai-Render-V.html) · [实机数据与同步慢放](outputs/Shanhai-Research-VI.html) · [六秒跟拍](outputs/Shanhai-Render-V-River.mp4) · [三组实拍](work/engine5/frames/compare.jpg) · [实现与复验](work/engine5/README.md)
