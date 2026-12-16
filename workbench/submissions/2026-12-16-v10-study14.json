@@ -1,0 +1,81 @@
+[
+  {
+    "id": "s14-hunter",
+    "role": "character",
+    "slot": "hunter",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "双足形体 · 骨架到表皮",
+    "summary": "从肌束层叠加骨架，改变右肘角度和脊柱首段长度，再到表皮层观察连续轮廓。材质层可试四种基材。",
+    "ask": "改变骨长后，躯干、肩带和手臂的连接是否自然？",
+    "cover": "work/form2/frames/body.jpg",
+    "links": [
+      {
+        "label": "模型生成器",
+        "path": "outputs/Shanhai-Model-Lab.html#human"
+      },
+      {
+        "label": "穿衣实机",
+        "path": "outputs/Shanhai-Form-II.html#body"
+      },
+      {
+        "label": "同机位对照",
+        "path": "outputs/Shanhai-Form-II-Compare.html#body"
+      }
+    ]
+  },
+  {
+    "id": "s14-zheng",
+    "role": "character",
+    "slot": "zheng",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "四足形体 · 共用生成器",
+    "summary": "读取狰的骨点，生成脊背、胸腹与四肢。生成器隐藏头尾附件，完整实机保留五尾与皮毛。",
+    "ask": "前肢承重、脊背和后肢的体块关系，哪些地方还像基础形状拼接？",
+    "cover": "work/form2/frames/tails.jpg",
+    "links": [
+      {
+        "label": "模型生成器",
+        "path": "outputs/Shanhai-Model-Lab.html#zheng"
+      },
+      {
+        "label": "完整实机",
+        "path": "outputs/Shanhai-Form-II.html#tails"
+      },
+      {
+        "label": "同机位对照",
+        "path": "outputs/Shanhai-Form-II-Compare.html#tails"
+      }
+    ]
+  },
+  {
+    "id": "s14-qa",
+    "role": "qa",
+    "slot": "qa",
+    "version": "V10",
+    "date": "2026-12-16",
+    "title": "从体型配方到静态模型",
+    "summary": "检查两种体型的闭合曲面、骨骼传动、贴图投影与离线导出。保留 12 个机位的两版灰模与材质原图。",
+    "ask": "先在生成器切换体型，再看完整角色。最影响可信度的是轮廓、结构还是材质？",
+    "cover": "work/form2/frames/bc/tails.jpg",
+    "links": [
+      {
+        "label": "模型生成器",
+        "path": "outputs/Shanhai-Model-Lab.html#human"
+      },
+      {
+        "label": "生产与验收",
+        "path": "work/form2/README.md"
+      },
+      {
+        "label": "双足对照",
+        "path": "outputs/Shanhai-Form-II-Compare.html#body"
+      },
+      {
+        "label": "四足对照",
+        "path": "outputs/Shanhai-Form-II-Compare.html#tails"
+      }
+    ]
+  }
+]

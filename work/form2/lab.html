@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山海行 · 模型生成</title>
+<style>
+:root{color-scheme:dark;--paper:#ede9df;--tin:#9eabae;--line:#344245;--gold:#dfbd85;--night:#131e21;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--paper);background:var(--night)}
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:auto 1fr}button,select{color:inherit;font:inherit;cursor:pointer;background:#223033;border:1px solid #435155;padding:7px 11px;border-radius:5px}button:hover,select:hover{border-color:#a2b9b9;color:white}button[aria-pressed=true]{background:#364847;border-color:#84968d;color:#fff}button:disabled{opacity:.5;cursor:default}
+header,.row,.tabs,.bar,.tools{display:flex;align-items:center;gap:8px}header{padding:12px 24px;border-bottom:1px solid var(--line);gap:18px}header strong{font:600 22px/1.3 "Songti SC",serif;letter-spacing:4px}header span{padding-left:16px;border-left:1px solid var(--line);color:#c4cecb;letter-spacing:2px}
+small,.note{font-size:12px;color:var(--tin)}header small{margin-left:auto}main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 304px}
+#stage{overflow:hidden;position:relative;background:radial-gradient(ellipse closest-side at 50% 42%,#354749,#263638 75%,#1d2c2f 145%,#19272a 190%)}canvas{width:100%;height:100%;display:block;touch-action:none}
+.tabs,.tools,.bar,#status{position:absolute;z-index:1}.tabs{top:16px;left:20px;gap:0;background:#152225e0;border-radius:6px;padding:4px}.tabs button{padding:6px 16px;border-color:transparent;background:none;color:#b3c5c5}.tabs button[aria-pressed=true]{background:#405253;color:white}
+.tools{top:20px;right:20px}.tools button,.tools label{font-size:12px;background:#192729cd;color:#c2cdce;display:flex;align-items:center;gap:3px;border-radius:4px;padding:6px 8px}
+.bar{bottom:0;width:100%;padding:28px 20px 17px;justify-content:space-between;pointer-events:none;background:linear-gradient(transparent,#101d20b0);color:#bfcecd;font-size:12px;font-variant-numeric:tabular-nums}
+#status{left:50%;bottom:55px;transform:translateX(-50%);color:var(--gold);background:#152123e6;border-radius:4px;padding:6px 13px;white-space:nowrap}#status:empty{display:none}
+aside{overflow:auto;border-left:1px solid var(--line);padding:0 21px 16px}section{padding:15px 0;border-bottom:1px solid var(--line)}h2{font-weight:500;margin:0 0 12px;font-size:15px;letter-spacing:1px;color:#efece5}h2 b{font:12px monospace;color:var(--gold);margin-right:10px}
+.row>*{flex:1}.row{margin-top:10px}.row button{font-size:13px;white-space:nowrap}.row #glb{background:var(--gold);border-color:var(--gold);color:#201e18;font-weight:600}
+.control{display:grid;grid-template-columns:74px 1fr 44px;align-items:center;gap:6px;margin:10px 0;font-size:13px;color:#c5d0d0}
+input{accent-color:var(--gold);cursor:pointer}input[type=range]{width:100%;height:14px;margin:0}output{font:13px monospace;text-align:right;color:#ebd6b3}
+#legend{margin:10px 0 0;line-height:1.7;min-height:40px}#metrics{color:#a8cec6;font-variant-numeric:tabular-nums;font-size:12px;margin-top:11px}
+#stock{width:100%;font-size:13px}#settings:last-of-type{border:none}p{line-height:1.7;margin:9px 0 0}#reset{flex:.7}
+@media(max-height:750px) and (min-width:801px){header{padding:8px 20px}section{padding:10px 0}h2{margin-bottom:8px}.control{margin:7px 0}.row button{padding:6px 8px}aside{padding-bottom:8px}}
+@media(max-width:970px){.tools{top:70px}.bar small{display:none}}
+@media(max-width:800px){body{height:auto}header{padding:10px 16px}header small{display:none}main{display:block}#stage{height:60dvh;min-height:360px;position:sticky;top:0;z-index:2}aside{border:0}section{padding:12px 0}.tabs{top:10px;left:12px}.tabs button{padding:6px 10px}.tools{top:60px;right:12px}.bar{padding:14px;font-size:11px}#legend{min-height:0}}
+</style></head>
+<body>
+<header><strong>山海行</strong><span>模型生成</span><small>第一阶段　 /　 躯干与四肢研究</small></header>
+<main>
+<div id="stage">
+ <div class="tabs" aria-label="显示层"><button data-layer="bones">骨架</button><button data-layer="muscles">肌束</button><button data-layer="skin" aria-pressed="true">表皮</button><button data-layer="material">材质</button></div>
+ <div class="tools"><label><input id="overlay" type="checkbox">叠加骨架</label><button id="fit">视角复位</button></div>
+ <canvas id="model" aria-label="可旋转的三维形体"></canvas>
+ <div id="status" role="status">正在生成形体…</div>
+ <div class="bar"><span id="counts"></span><small>拖动旋转　滚轮缩放　右键平移</small></div>
+</div>
+<aside>
+ <section>
+  <h2><b>01</b>体型</h2>
+  <div class="row"><button data-id="human">行山者</button><button data-id="zheng">狰</button></div>
+  <p class="note" id="legend"></p>
+ </section>
+ <section>
+  <h2><b>02</b>骨骼与肌束</h2>
+  <label class="control">右肘屈曲<input id="angle" min="0" max="20" value="0" type="range"><output for="angle"></output></label>
+  <label class="control">右前臂长<input id="length" min="90" max="100" value="100" type="range"><output for="length"></output></label>
+  <label class="control">脊柱首段<input id="axial" min="96" max="104" value="100" type="range"><output for="axial"></output></label>
+  <label class="control">肌束半径<input id="mass" min="96" max="108" value="100" type="range"><output for="mass"></output></label>
+  <div class="row"><button id="bend">右肘屈曲 20°</button><button id="reset">还原形体</button></div>
+  <div id="metrics"></div>
+ </section>
+ <section>
+  <h2><b>03</b>表面材质</h2>
+  <select aria-label="选择基材" id="stock"><option value="twill">斜纹布</option><option value="hide">皮革</option><option value="metal">铜合金</option><option value="wool">毛料</option></select>
+  <label class="control">粗糙度倍率<input id="roughness" min="30" max="145" value="100" type="range"><output for="roughness"></output></label>
+  <label class="control">表层磨损<input id="wear" min="0" max="100" value="24" type="range"><output for="wear"></output></label>
+  <label class="control">湿润程度<input id="wet" min="0" max="100" value="10" type="range"><output for="wet"></output></label>
+ </section>
+ <section id="settings">
+  <h2><b>04</b>导出资产</h2>
+  <div class="row"><button id="json">保存配方</button><button id="glb">导出 GLB</button></div>
+  <p class="note">配方保留骨架、肌束和材质参数。GLB 仅含当前姿势的表皮和材质，不含动画。</p>
+ </section>
+</aside>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

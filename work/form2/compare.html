@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山海行 · 形体与材质 · 二次复核</title>
+<style>
+:root{color-scheme:dark;--gold:#eac48b;--line:#b4b6a735}
+*{box-sizing:border-box}
+body{background:#101a19;color:#f5efe1;width:min(94%,2520px);margin:0 auto;padding:clamp(24px,3vw,68px) 0;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+h1{font:500 clamp(28px,3.2vw,53px)/1.3 "Songti SC",serif;letter-spacing:.09em;margin:.23em 0 .36em}
+small{letter-spacing:.21em;color:var(--gold)}
+p{margin:0;color:#b4bfb5}
+.controls,.modes,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls{border-block:1px solid var(--line);justify-content:space-between;padding:15px 0;margin:24px 0 18px;gap:12px}
+nav+nav{border-left:1px solid var(--line);padding-left:10px}
+button{background:none;color:#e1e4da;cursor:pointer;border:0;border-radius:3px;padding:6px 13px;font:inherit}
+.modes{background:#080f0e;border:1px solid var(--line);padding:3px;border-radius:4px}
+button:hover,button:focus-visible{outline:1px solid var(--gold)}
+button[aria-pressed=true]{color:#122018;background:var(--gold)}
+main{display:grid;gap:1.3vw;grid-template-columns:1fr 1fr}
+figure{margin:0;min-width:0}
+figcaption{letter-spacing:.12em;color:#b4bfb5;margin-bottom:9px}
+figure+figure figcaption{color:var(--gold)}
+figure button,dialog button,img{display:block;width:100%;padding:0}
+figure button{cursor:zoom-in}
+dialog{padding:0;border:0;background:#070e0d;max-width:99vw;max-height:99vh}
+dialog button{cursor:zoom-out}
+dialog img{width:auto;max-width:99vw;max-height:91vh;object-fit:contain;margin:auto}
+dialog div{text-align:center;color:var(--gold);padding:8px}
+dialog::backdrop{background:#030807f5}
+#note{margin:16px 0 28px;font-size:16px;color:#e5ddcc}
+footer{font-size:12px;color:#94a695}a{color:inherit}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:18px}button{padding:5px 8px}nav+nav{border:0;padding:0}.controls{margin-top:16px;gap:4px}}
+</style>
+<header><small>山海行　／　第一阶段</small><h1>形体与材质</h1><p>两版用同一溪谷、光照和站姿。点击放大，按 B 在大图中切换版本，按 G 切换材质。</p></header>
+<div class="controls">
+<nav aria-label="行山者">行山者</nav>
+<nav aria-label="狰">狰</nav>
+<div class="modes"><button id="clay">灰模</button><button id="surface">材质</button></div>
+</div>
+<main>
+<figure><figcaption>A　上一轮</figcaption><button aria-label="放大上一轮"><img width="1920" style="height:auto" alt="上一轮实拍"></button></figure>
+<figure><figcaption>B　本轮</figcaption><button aria-label="放大本轮"><img width="1920" style="height:auto" alt="本轮实拍"></button></figure>
+</main>
+<p id="note"></p>
+<footer>1920 × 1080　原画布实拍　·　头部根据 Lee Perry-Smith / Infinite-Realities 的 <a href="https://github.com/keijiro/InfiniteScan">Infinite Scan</a> 改作。转换及调整由 Morgan McGuire、Guedis Cardenas、Keijiro Takahashi 完成。<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></footer>
+<dialog><button aria-label="收起大图"><img alt="实拍大图"></button><div></div></dialog>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const $=s=>document.querySelector(s)
+const data=JSON.parse($('#data').textContent)
+$('#data').remove()
+const dialog=$('dialog'),frames=[...document.querySelectorAll('figure img')]
+const views={
+ body:['全身','先看全身能否分清布、皮革和金属，再按 G 检查上臂、小腿与踝部轮廓。'],
+ back:['背影','同一背后视距，比较肩胛下的褶皱、下摆重叠和靴筒外缘。'],
+ drape:['肩背','留意肩带两侧的受力褶皱，观察布面在亮部与暗部的变化。'],
+ cloth:['衣襟','留意交领织带、围领折边与皮带的反光是否有区别。'],
+ ankle:['膝踝','从膝盖沿小腿看到脚踝。切换灰模看鞋头、后跟和鞋底的厚度。'],
+ hand:['掌指','比较护腕到手套的衔接与指关节皮面。'],
+ hunter:['面容','两版角色头部朝向相同，留意眼睑、面颊和发际。'],
+ tails:['全身','四个掌底沿用上一版位置。比较胸腰收放、膝跗和毛色分区。'],
+ front:['正面','留意肩的宽度和前肢之间的空间，切换材质看胸腹毛流。'],
+ zheng:['头颈','留意额头至颧部的毛色、斑纹方向与两颊层次。'],
+ eye:['眼鼻','观察眼周短毛和须根，查看轮廓是否被毛发盖住。'],
+ paws:['前掌','沿前腿看腕部收束和掌趾落地，按 G 看去掉毛发后的连接。']
+}
+const nav=document.querySelectorAll('nav')
+let mode='c',version=1,view
+for(const [i,[key,[name]]] of Object.entries(views).entries()){
+ const b=document.createElement('button')
+ b.textContent=name;b.dataset.view=key;b.onclick=()=>{location.hash=key}
+ nav[+(i>=7)].append(b)
+}
+function zoom(){
+ $('dialog img').src=frames[version].src
+ $('dialog div').textContent=(version?'B　本轮':'A　上一轮')+'　·　'+views[view][0]+'　·　'+(mode==='g'?'灰模':'材质')
+}
+function draw(){
+ const slug=location.hash.slice(1)
+ view=Object.hasOwn(views,slug)?slug:'body'
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===view)
+ $('#clay').setAttribute('aria-pressed',mode==='g')
+ $('#surface').setAttribute('aria-pressed',mode==='c')
+ $('#note').textContent=views[view][1]
+ frames.forEach((img,i)=>{img.src='data:image/jpeg;base64,'+data[(i?'b':'a')+mode+'/'+view]})
+ if(dialog.open)zoom()
+}
+frames.forEach((img,i)=>img.parentElement.onclick=()=>{version=i;zoom();dialog.showModal()})
+dialog.onclick=()=>dialog.close()
+$('#clay').onclick=()=>{mode='g';draw()}
+$('#surface').onclick=()=>{mode='c';draw()}
+window.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
+ if(e.code==='KeyB'){version=1-version;zoom();if(!dialog.open)dialog.showModal()}
+ if(e.code==='KeyG'){mode=mode==='g'?'c':'g';draw()}
+})
+window.addEventListener('hashchange',draw)
+draw()
+</script>
+</html>

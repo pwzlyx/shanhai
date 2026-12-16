@@ -6,6 +6,12 @@
 
 *卷二设计稿。V10 可玩部分是洄水滩、狰和断岳。*
 
+## 第一阶段 · 共用模型生成
+
+[打开模型生成器](outputs/Shanhai-Model-Lab.html#human) · [四足体型](outputs/Shanhai-Model-Lab.html#zheng) · [生产方法与测试](work/form2/README.md) · [完整角色对照](outputs/Shanhai-Form-II-Compare.html#body)
+
+下载模型生成器的单个 HTML 即可离线使用。切换骨架、肌束、表皮、材质，改变骨长或屈肘角度，保存 JSON 配方或静态 GLB。只生成躯干和四肢基础形体。头部、五尾和服饰请看完整角色对照。画质仍待复验，V10 继续作为稳定试玩。
+
 ## 第一阶段 · 同机位形体复核
 
 [全身对照](outputs/Shanhai-Form-I-Compare.html#body) · [行山者](outputs/Shanhai-Form-I.html#drape) · [狰](outputs/Shanhai-Form-I.html#tails) · [模型与验收](work/form1/README.md)

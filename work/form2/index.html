@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>山海行　·　形体与材质</title>
+<style>
+:root{color-scheme:dark;--paper:#fff5de;--gold:#eed1a1;--ink:#10211e;--serif:"Songti SC","STSong","Noto Serif SC",serif}
+*{box-sizing:border-box}body{margin:0;background:#101a17;color:var(--paper);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
+canvas,#cover,#fallback{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}
+#fallback{object-fit:contain}
+[hidden]{display:none!important}
+#cover{z-index:4;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 64%,#2e433d,#0d1816 76%);color:var(--gold)}
+#cover strong{font:normal 42px var(--serif);letter-spacing:.32em;margin-right:-.32em}#progress{letter-spacing:.18em;color:#c4cec2;font-size:13px;margin-top:24px;max-width:74vw;line-height:1.9;overflow-wrap:anywhere}
+#border{background:linear-gradient(180deg,#07110fd4 0%,#10181252 8%,transparent 20%,transparent 69%,#05100c50 82%,#05100bdd 100%);position:fixed;inset:0;pointer-events:none}
+body.clean #border,body.clean header,body.clean footer{display:none}
+header,footer{position:fixed;display:flex;align-items:center;justify-content:space-between;left:3.4%;right:3.4%;text-shadow:0 1px 9px #000b;pointer-events:none}
+header{top:25px}footer{bottom:30px;align-items:flex-end}
+nav,button,label,aside,summary,a,input{pointer-events:auto}
+.id,.tools,.caption,.shots,nav{display:flex;align-items:center}.id{gap:14px;white-space:nowrap}.id b{font:600 22px var(--serif);letter-spacing:.12em}
+.id small{font:14px var(--serif);letter-spacing:.23em;opacity:.9;border-left:1px solid #fff6;padding-left:18px}
+.seal{width:32px;height:36px;display:grid;place-items:center;background:#9e4029;color:#fff2d9;border:1px solid #d38963;border-radius:4px;box-shadow:0 0 0 2px #943522}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
+button{appearance:none;cursor:pointer;background:none;color:inherit;font:inherit;letter-spacing:.07em;border:0;text-shadow:inherit;line-height:1.5;white-space:nowrap;padding:7px 9px;border-radius:2px}
+button:hover,button:focus-visible{background:#171e1b77;color:white;outline:1px solid #ffffff80}nav button{font:600 17px var(--serif);letter-spacing:.2em;color:#fffbf1c9;position:relative}
+nav button[aria-pressed=true]{color:var(--gold)}
+nav button[aria-pressed=true]:after{content:"";display:block;position:absolute;bottom:-6px;height:1px;background:var(--gold);box-shadow:0 1px 3px #0007;left:7%;right:9%}
+.tools{gap:8px;font-size:13px}#show{position:fixed;right:18px;top:20px;background:#1119;color:white;opacity:0}#show:hover,#show:focus-visible{opacity:1}@media(hover:none){#show{opacity:.45}}
+.caption{gap:17px;margin-bottom:17px}.caption small{font:16px Georgia,serif;font-style:italic;color:var(--gold);letter-spacing:.12em}
+.caption h1{font:500 clamp(26px,2.8vw,43px) var(--serif);margin:0;letter-spacing:.16em}
+.shots{gap:6px;flex-wrap:wrap}.shots button{border:1px solid #f1e5c05e;border-radius:3px;padding:7px 12px;background:#0e151359;backdrop-filter:blur(8px);font-size:13px}
+.shots button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#19251f;text-shadow:none;font-weight:600}
+.right{text-align:right}.right p{font-size:12px;letter-spacing:.1em;margin:0;color:#e4e4d8}.right label{font-size:13px;display:inline-flex;align-items:center;gap:10px}.right div{margin-bottom:11px}input{width:94px;accent-color:#f7d7a0;cursor:pointer}output{width:40px;text-align:left;font-variant-numeric:tabular-nums}
+dialog{width:min(500px,91vw);border:1px solid #bbaa8180;border-radius:6px;background:#12221ef2;color:var(--paper);padding:24px 29px;box-shadow:0 14px 40px #0007}
+dialog::backdrop{background:#07110e85;backdrop-filter:blur(5px)}dialog p{line-height:1.8;color:#dde0d5}dialog h2{font:24px var(--serif);margin:6px 0 14px}dialog button{float:right;border:1px solid #dec69766}a{color:var(--gold)}
+@media(max-width:850px){.id small,.right p,.tools #reset{display:none}nav{gap:12px}.tools{gap:1px}.right div{display:grid;gap:3px}.id{gap:9px}.shots button{padding:6px 10px}}
+@media(max-width:620px){.id b{font-size:18px}.seal{transform:scale(.82)}nav{top:46px;width:100%;justify-content:center}footer{bottom:19px}.right label{display:none}.right div{display:flex;gap:6px;background:#10221a70;border-radius:4px}header{top:12px}.tools{font-size:12px}.shots{gap:5px}.right{position:absolute;bottom:86px;right:0}.shots button{padding:6px 8px}.caption{margin-bottom:12px}.caption h1{font-size:25px}.shots button{font-size:12px}#border{background:linear-gradient(180deg,#081310cb,transparent 24%,transparent 73%,#081310bc)}}
+
+.right section{display:flex;gap:16px;justify-content:flex-end}.right div{display:flex;gap:2px;border:1px solid #eee4;border-radius:4px;padding:3px;background:#0b181bd6}.right button{padding:7px 13px;font-size:13px}.right button[aria-pressed=true]{background:#ecd1a2;color:#221c16;text-shadow:none}
+@media(max-width:990px){.right{position:absolute;bottom:114px;right:0}.right button{padding:5px 8px}.right p{display:none}.right section{gap:6px}}
+@media(max-width:620px){.right{bottom:132px}.right button{font-size:12px}}
+</style></head>
+<body>
+<canvas aria-label="形体与材质，拖动环看，滚轮推拉，右键平移"></canvas><img id="fallback" alt="已保存的实机画面" hidden>
+<div id="border"></div>
+<header>
+<div class="id"><span class="seal"><svg width="26" height="28" viewBox="0 0 30 32" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5"><path d="M4 5L4 26L26 26L26 5M8 6L8 20L22 20L22 6M15 3V24M2 13L6 13M24 13L28 13M9 29L21 29"/></svg></span><b>山海行</b><small>形体与材质</small></div>
+<nav aria-label="观察对象"><button data-topic="zheng">狰</button><button data-topic="hunter">行山者</button></nav>
+<div class="tools"><button id="reset" title="恢复此机位（0）">复位</button><button id="clean" title="隐藏界面（H）">净屏</button><button id="help">说明</button></div>
+</header>
+<footer><div><div class="caption"><small id="number">01</small><h1 id="title">形体与材质</h1></div><div class="shots" aria-label="预设机位"></div></div>
+<div class="right"><section><div><button id="old">A 上一轮</button><button id="new">B 本轮</button></div><div><button id="clay">灰模</button><button id="color">材质</button></div></section>
+<p>B 切换版本　·　G 切换材质　·　拖动环看　·　滚轮推拉</p></div></footer>
+<button id="show" hidden>显示界面</button>
+<dialog><button id="close">关闭</button><h2>山海行　·　形体与材质</h2>
+<p id="mode">两版共用原版溪谷、晨光、曝光和预设机位。切换版本与材质时保留你的观察角度。切换至灰模会去掉毛条、花纹与领饰，保留主体轮廓。人物的站姿与头部朝向、狰的掌位与五尾均保持一致。</p>
+<p id="controls">B 切换上一轮与本轮，G 在灰模和材质间切换。左键拖动旋转，右键平移，滚轮推拉。WASD 移动相机，Q、E 升降。1、2 切换主体，0 复位，H 净屏，P 保存当前实机画面。</p>
+<p>山海行原创设计与开发。头部据 Lee Perry-Smith（Infinite-Realities / Triplegangers）的 <a target="_blank" rel="noopener" href="https://github.com/keijiro/InfiniteScan">Infinite Scan</a> 改作，Morgan McGuire、Guedis Cardenas 及 Keijiro Takahashi 转制，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。地表、岩木、林草与环境光来自 <a target="_blank" rel="noopener" href="https://polyhaven.com/license">Poly Haven</a>。页面可完全离线使用。</p>
+</dialog>
+<div id="cover"><strong>形体与材质</strong><div id="progress" role="status">正在载入原版溪谷</div></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>
